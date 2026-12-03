@@ -73,6 +73,22 @@ export const navigation: NavGroup[] = [
           },
         ],
       },
+      {
+        title: 'Report Program Generator',
+        children: [
+          { slug: 'rpg/overview', title: '總覽、平台與版本演進' },
+          { slug: 'rpg/fixed-format', title: '固定格式規格表' },
+          { slug: 'rpg/free-format', title: '自由格式語法' },
+          { slug: 'rpg/file-io-indicators', title: '檔案 I/O、指示器與 RPG Cycle' },
+          { slug: 'rpg/ile-procedures', title: '子程序、原型與 ILE 模組化' },
+          { slug: 'rpg/embedded-sql', title: '嵌入式 SQL（SQLRPGLE）' },
+          { slug: 'rpg/dds', title: 'DDS：檔案、螢幕與報表' },
+          { slug: 'rpg/java-mapping', title: 'Java ↔ RPG 對照' },
+          { slug: 'rpg/reading-legacy', title: '讀懂舊程式' },
+          { slug: 'rpg/documentation', title: '撰寫程式文件' },
+          { slug: 'rpg/study-plan-cheatsheet', title: '學習計畫、資源與速查' },
+        ],
+      },
     ],
   },
   {
