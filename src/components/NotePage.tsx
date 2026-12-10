@@ -12,7 +12,7 @@ function Md({ children }: { children: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeHighlight]}
+      rehypePlugins={[[rehypeHighlight, { aliases: { xml: ['jsp'] } }]]}
       components={{
         // 外部連結（如 LeetCode 官方題目）另開新分頁
         a: ({ node: _node, href, ...props }) => {

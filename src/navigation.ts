@@ -96,6 +96,25 @@ export const navigation: NavGroup[] = [
     title: '語言框架',
     items: [
       {
+        title: 'JSP',
+        children: [
+          { slug: 'jsp/overview', title: '總覽、運作原理與專案建置' },
+          { slug: 'jsp/syntax', title: '基本語法、隱含物件與作用域' },
+          { slug: 'jsp/el-jstl', title: 'EL 與 JSTL' },
+          { slug: 'jsp/custom-tags', title: '自訂標籤與版型共用' },
+          { slug: 'jsp/servlet-mvc', title: 'Servlet 與 MVC Model 2' },
+          {
+            title: '案例',
+            children: [
+              { slug: 'jsp/case-crud', title: '商品管理 CRUD' },
+              { slug: 'jsp/case-auth', title: '登入、權限與 CSRF' },
+            ],
+          },
+          { slug: 'jsp/spring-mvc', title: 'Spring MVC 整合 JSP' },
+          { slug: 'jsp/pitfalls-interview', title: '常見錯誤、維護舊系統與面試題' },
+        ],
+      },
+      {
         title: 'Spring/Spring Boot',
         children: [
           {
