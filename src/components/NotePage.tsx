@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import { getNote } from '../notes'
+import { getTool } from '../tools/registry'
 import { findItem } from '../navigation'
 import { parseNote, plainTitle } from '../markdown'
 
@@ -120,8 +121,12 @@ function NoteView({ md }: { md: string }) {
 
 export default function NotePage() {
   const { group = '', '*': slug = '' } = useParams()
+  const Tool = getTool(group, slug)
   const md = getNote(group, slug)
   const title = findItem(group, slug)?.title
+
+  // 工具頁不是 Markdown，直接渲染對應的互動元件
+  if (Tool) return <Tool key={`${group}/${slug}`} />
 
   if (md === undefined) {
     return (

@@ -10,6 +10,7 @@ const ICONS: Record<string, string> = {
   cloud: '☁',
   engineering: '◎',
   interview: '✎',
+  tools: '⚙\uFE0E',
 }
 
 /** 子樹（含更深層）裡是否有項目對應目前網址 */

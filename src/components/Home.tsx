@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { firstSlug, navigation } from '../navigation'
 import { getNote } from '../notes'
+import { getTool } from '../tools/registry'
 
 export default function Home() {
   return (
@@ -40,7 +41,8 @@ export default function Home() {
               <ul>
                 {g.items.map((it) => {
                   const slug = firstSlug([it])
-                  const written = slug !== undefined && getNote(g.id, slug) !== undefined
+                  const written =
+                    slug !== undefined && (getNote(g.id, slug) !== undefined || getTool(g.id, slug) !== undefined)
                   return (
                     <li key={it.title}>
                       {slug && written ? (

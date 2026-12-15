@@ -14,6 +14,7 @@ export interface NavGroup {
 }
 
 // 擴充分類：在這裡新增 group / item，再到 src/notes/<id>/<slug>.md 寫筆記即可
+// 互動工具頁（例如 tools 分類）則改到 src/tools/registry.ts 註冊元件
 export const navigation: NavGroup[] = [
   {
     id: 'languages',
@@ -352,6 +353,16 @@ export const navigation: NavGroup[] = [
         ],
       },
       { slug: 'behavior-interview', title: 'Behavior Interview' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: '工具',
+    items: [
+      {
+        title: 'SQL產生器',
+        children: [{ slug: 'sql-generator/oracle-table', title: 'Oracle 資料表' }],
+      },
     ],
   },
 ]
