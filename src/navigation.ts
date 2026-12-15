@@ -365,6 +365,45 @@ export const navigation: NavGroup[] = [
       },
     ],
   },
+  {
+    id: 'examples',
+    title: '範例',
+    items: [
+      {
+        title: '規格文件',
+        children: [
+          { slug: 'spec/overview', title: '總覽：規格文件一覽' },
+          {
+            title: '需求規劃',
+            children: [
+              { slug: 'spec/prd', title: '產品需求文件（PRD）' },
+              { slug: 'spec/srs', title: '軟體需求規格書（SRS）' },
+            ],
+          },
+          {
+            title: '系統設計',
+            children: [
+              { slug: 'spec/sa', title: '系統分析文件（SA）' },
+              { slug: 'spec/sdd', title: '系統設計文件（SDD）' },
+              { slug: 'spec/screen-oracle-table', title: '畫面說明' },
+              { slug: 'spec/adr', title: '架構決策紀錄（ADR）' },
+            ],
+          },
+          {
+            title: '開發串接',
+            children: [
+              { slug: 'spec/api-spec', title: 'API 規格書' },
+              { slug: 'spec/db-design', title: '資料庫設計文件' },
+            ],
+          },
+          {
+            title: '測試維運',
+            children: [{ slug: 'spec/test-plan', title: '測試計畫與案例' }],
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 /** 找出第一個有 slug 的頁面（首頁導向用） */

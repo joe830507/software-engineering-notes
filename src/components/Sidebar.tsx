@@ -11,6 +11,7 @@ const ICONS: Record<string, string> = {
   engineering: '◎',
   interview: '✎',
   tools: '⚙\uFE0E',
+  examples: '▦',
 }
 
 /** 子樹（含更深層）裡是否有項目對應目前網址 */
