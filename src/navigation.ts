@@ -402,6 +402,28 @@ export const navigation: NavGroup[] = [
           },
         ],
       },
+      {
+        title: 'UML 圖',
+        children: [
+          { slug: 'uml/overview', title: '總覽：UML 常見圖' },
+          {
+            title: '行為圖',
+            children: [
+              { slug: 'uml/use-case', title: '使用案例圖' },
+              { slug: 'uml/sequence', title: '循序圖' },
+              { slug: 'uml/activity', title: '活動圖' },
+              { slug: 'uml/state-machine', title: '狀態機圖' },
+            ],
+          },
+          {
+            title: '結構圖',
+            children: [
+              { slug: 'uml/class', title: '類別圖' },
+              { slug: 'uml/component', title: '元件圖' },
+            ],
+          },
+        ],
+      },
     ],
   },
 ]

@@ -170,7 +170,25 @@ a { color: var(--accent); }
 }
 .note blockquote p { margin: .3em 0; }
 
+/*
+ * 程式碼與文字圖用的等寬字。
+ * 頁面是 zh-Hant，瀏覽器預設的 monospace 會選中文字型，框線字元（─│┌）變成兩格寬，文字圖對不齊。
+ * 改成英數與框線用西文等寬字（一格），中文另外放大到剛好兩格（Consolas 0.55em → 1.1em、Menlo 0.6em → 1.2em）。
+ */
+@font-face {
+  font-family: 'Mono CJK Win';
+  src: local('Microsoft JhengHei'), local('Microsoft JhengHei UI');
+  size-adjust: 109.96%;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFE6;
+}
+@font-face {
+  font-family: 'Mono CJK Mac';
+  src: local('PingFang TC'), local('PingFangTC-Regular');
+  size-adjust: 120.41%;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FF60, U+FFE0-FFE6;
+}
 .note pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: .85em; }
+.note pre, .note pre code { font-family: Consolas, 'Mono CJK Win', Menlo, 'Mono CJK Mac', monospace; }
 .note pre code { background: none; padding: 0; border: 0; }
 .note :not(pre) > code {
   background: rgba(140, 197, 164, .1); color: var(--accent-strong);
