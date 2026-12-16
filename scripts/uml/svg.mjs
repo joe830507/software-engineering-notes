@@ -286,6 +286,14 @@ function marker(from, to, kind, color) {
       return `<polygon points="${pt(0, 0)} ${pt(-9, -6)} ${pt(-18, 0)} ${pt(-9, 6)}" fill="${color}" stroke="${color}" stroke-width="1.2"/>`
     case 'odiamond':
       return `<polygon points="${pt(0, 0)} ${pt(-9, -6)} ${pt(-18, 0)} ${pt(-9, 6)}" fill="${C.bg}" stroke="${color}" stroke-width="1.4"/>`
+    // ERD 鴨掌表示法
+    case 'one': // 恰好一個 ||
+      return `<path d="M${pt(-8, -8)} L${pt(-8, 8)} M${pt(-14, -8)} L${pt(-14, 8)}" stroke="${color}" stroke-width="1.6"/>`
+    case 'zmany': // 零或多個 ○<
+      return `<path d="M${pt(-14, 0)} L${pt(0, -8)} M${pt(-14, 0)} L${pt(0, 8)}" stroke="${color}" stroke-width="1.6"/>` +
+        `<circle cx="${pt(-20, 0).split(',')[0]}" cy="${pt(-20, 0).split(',')[1]}" r="5" fill="${C.bg}" stroke="${color}" stroke-width="1.6"/>`
+    case 'omany': // 一或多個 |<
+      return `<path d="M${pt(-14, 0)} L${pt(0, -8)} M${pt(-14, 0)} L${pt(0, 8)} M${pt(-19, -8)} L${pt(-19, 8)}" stroke="${color}" stroke-width="1.6"/>`
     default:
       return ''
   }

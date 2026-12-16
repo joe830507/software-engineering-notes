@@ -15,30 +15,7 @@
 
 ### ERD
 
-```text
-┌──────────────────┐ 1    * ┌──────────────────────┐ 1    * ┌───────────────────┐
-│ SG_USER          ├───────<│ SG_TEMPLATE          ├───────<│ SG_TEMPLATE_TAG   │
-├──────────────────┤  owns  ├──────────────────────┤        ├───────────────────┤
-│ PK USER_ID       │        │ PK TEMPLATE_ID       │        │ PK,FK TEMPLATE_ID │
-│    USER_NAME     │        │ FK OWNER_ID          │        │ PK    TAG_NAME    │
-│    EMAIL         │        │    TEMPLATE_NAME     │        └───────────────────┘
-│    CREATED_AT    │        │    DESCRIPTION       │
-│    LAST_LOGIN_AT │        │    VISIBILITY        │
-└─────────┬────────┘        │    DEFINITION (JSON) │
-          │ 1               │    FAVORITE_COUNT    │
-          │                 │    VERSION_NO        │
-          │                 │    CREATED_AT        │
-          │                 │    UPDATED_AT        │
-          │                 │    DELETED_AT        │
-          │                 └───────────┬──────────┘
-          │                             │ 1
-          │ *                           │ *
-┌─────────┴─────────────────────────────┴────────┐
-│ SG_TEMPLATE_FAVORITE                           │
-├────────────────────────────────────────────────┤
-│ PK,FK TEMPLATE_ID   PK,FK USER_ID   CREATED_AT │
-└────────────────────────────────────────────────┘
-```
+![ERD：範本庫](uml/db-erd.svg)
 
 | 關聯 | 基數 | 說明 |
 |---|---|---|
