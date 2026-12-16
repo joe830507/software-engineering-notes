@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="640" viewBox="0 0 920 640" role="img" aria-label="SDD 部署架構">
+<title>SDD 部署架構</title>
+<rect x="0.5" y="0.5" width="919" height="639" rx="12" fill="#14191b" stroke="#33403f"/>
+<rect x="30" y="23" width="52" height="26" rx="13" fill="#8cc5a4" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="56" y="36" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">v1.0</text>
+<polygon points="40,70 50,60 250,60 240,70" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="240,70 250,60 250,124 240,134" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="40" y="70" width="200" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="140" y="93" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">瀏覽器</text>
+<text x="140" y="113" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«device»</text>
+<polygon points="360,70 370,60 610,60 600,70" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="600,70 610,60 610,124 600,134" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="360" y="70" width="240" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="480" y="93" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">GitHub Pages</text>
+<text x="480" y="113" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">靜態檔案</text>
+<path d="M240,102 L360,102" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="360,102 349,97 349,107" fill="#a9bcb4"/>
+<text x="40" y="158" font-size="13" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">所有運算在瀏覽器完成，資料只存 localStorage</text>
+<line x1="30" y1="190" x2="890" y2="190" stroke="#33403f" stroke-dasharray="6 5"/>
+<rect x="30" y="209" width="52" height="26" rx="13" fill="#8cc5a4" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="56" y="222" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">v1.1</text>
+<polygon points="40,256 50,246 250,246 240,256" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="240,256 250,246 250,310 240,320" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="40" y="256" width="200" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="140" y="279" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">瀏覽器</text>
+<text x="140" y="299" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«device»</text>
+<polygon points="360,256 370,246 610,246 600,256" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="600,256 610,246 610,310 600,320" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="360" y="256" width="240" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="480" y="279" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">GitHub Pages</text>
+<text x="480" y="299" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">靜態檔案</text>
+<polygon points="360,366 370,356 610,356 600,366" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="600,366 610,356 610,420 600,430" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="360" y="366" width="240" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="480" y="389" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">公司 SSO</text>
+<text x="480" y="409" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">取得 Access Token</text>
+<polygon points="360,476 370,466 610,466 600,476" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="600,476 610,466 610,530 600,540" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="360" y="476" width="240" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="480" y="508" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">API Gateway</text>
+<polygon points="668,466 678,456 898,456 888,466" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="888,466 898,456 898,520 888,530" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="668" y="466" width="220" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="778" y="498" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif"></text>
+<polygon points="660,476 670,466 890,466 880,476" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="880,476 890,466 890,530 880,540" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="660" y="476" width="220" height="64" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="770" y="499" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">template-service</text>
+<text x="770" y="519" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Spring Boot × 2 個實例</text>
+<polygon points="660,572 670,562 890,562 880,572" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<polygon points="880,572 890,562 890,612 880,622" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="660" y="572" width="220" height="50" rx="0" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="770" y="588" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Oracle 19c</text>
+<text x="770" y="608" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">SG_ 系列資料表</text>
+<path d="M240,288 L360,288" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="360,288 349,283 349,293" fill="#a9bcb4"/>
+<path d="M140,320 L140,398 L360,398" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="360,398 349,393 349,403" fill="#a9bcb4"/>
+<path d="M140,398 L140,508 L360,508" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="360,508 349,503 349,513" fill="#a9bcb4"/>
+<path d="M600,508 L660,508" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="660,508 649,503 649,513" fill="#a9bcb4"/>
+<path d="M770,540 L770,572" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="770,572 775,561 765,561" fill="#a9bcb4"/>
+<rect x="276.8" y="76.9" width="46.400000000000006" height="22.2" rx="4" fill="#14191b"/>
+<text x="300" y="88" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">HTTPS</text>
+<rect x="276.8" y="262.9" width="46.400000000000006" height="22.2" rx="4" fill="#14191b"/>
+<text x="300" y="274" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">HTTPS</text>
+<rect x="230.44" y="372.9" width="39.120000000000005" height="22.2" rx="4" fill="#14191b"/>
+<text x="250" y="384" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">OIDC</text>
+<rect x="172.19999999999996" y="482.9" width="155.60000000000008" height="22.2" rx="4" fill="#14191b"/>
+<text x="250" y="494" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">HTTPS + Bearer Token</text>
+<text x="800" y="556" font-size="13" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">JDBC</text>
+</svg>

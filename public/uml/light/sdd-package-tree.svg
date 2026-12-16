@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216" role="img" aria-label="SDD 後端套件結構">
+<title>SDD 後端套件結構</title>
+<rect x="0.5" y="0.5" width="759" height="215" rx="12" fill="#ffffff" stroke="#c4cec9"/>
+<path d="M36,29 L42,29 L44,32 L52,32 L52,43 L36,43 Z" fill="#3d7a59" stroke="#3d7a59" stroke-width="1"/>
+<text x="60" y="36" font-size="13.5" text-anchor="start" dominant-baseline="central" fill="#1d2421" font-weight="700" font-family="Consolas, Menlo, 'Courier New', monospace">com.example.sqlgen.template</text>
+<path d="M44,46 L44,68 L58,68" fill="none" stroke="#86a597" stroke-width="1.2"/>
+<path d="M62,61 L68,61 L70,64 L78,64 L78,75 L62,75 Z" fill="#3d7a59" stroke="#3d7a59" stroke-width="1"/>
+<text x="86" y="68" font-size="13.5" text-anchor="start" dominant-baseline="central" fill="#1d2421" font-weight="700" font-family="Consolas, Menlo, 'Courier New', monospace">api/</text>
+<line x1="124.4" y1="68" x2="200" y2="68" stroke="#c4cec9" stroke-dasharray="2 4"/>
+<text x="210" y="68" font-size="13" text-anchor="start" dominant-baseline="central" fill="#5d6a64" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">TemplateController、TemplateRequest/Response、ExceptionHandler</text>
+<path d="M44,46 L44,100 L58,100" fill="none" stroke="#86a597" stroke-width="1.2"/>
+<path d="M62,93 L68,93 L70,96 L78,96 L78,107 L62,107 Z" fill="#3d7a59" stroke="#3d7a59" stroke-width="1"/>
+<text x="86" y="100" font-size="13.5" text-anchor="start" dominant-baseline="central" fill="#1d2421" font-weight="700" font-family="Consolas, Menlo, 'Courier New', monospace">application/</text>
+<line x1="189.2" y1="100" x2="200" y2="100" stroke="#c4cec9" stroke-dasharray="2 4"/>
+<text x="210" y="100" font-size="13" text-anchor="start" dominant-baseline="central" fill="#5d6a64" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">TemplateService（交易邊界、權限檢查）</text>
+<path d="M44,46 L44,132 L58,132" fill="none" stroke="#86a597" stroke-width="1.2"/>
+<path d="M62,125 L68,125 L70,128 L78,128 L78,139 L62,139 Z" fill="#3d7a59" stroke="#3d7a59" stroke-width="1"/>
+<text x="86" y="132" font-size="13.5" text-anchor="start" dominant-baseline="central" fill="#1d2421" font-weight="700" font-family="Consolas, Menlo, 'Courier New', monospace">domain/</text>
+<line x1="148.7" y1="132" x2="200" y2="132" stroke="#c4cec9" stroke-dasharray="2 4"/>
+<text x="210" y="132" font-size="13" text-anchor="start" dominant-baseline="central" fill="#5d6a64" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Template、TemplateDefinition、Visibility、TemplatePolicy</text>
+<path d="M44,46 L44,164 L58,164" fill="none" stroke="#86a597" stroke-width="1.2"/>
+<path d="M62,157 L68,157 L70,160 L78,160 L78,171 L62,171 Z" fill="#3d7a59" stroke="#3d7a59" stroke-width="1"/>
+<text x="86" y="164" font-size="13.5" text-anchor="start" dominant-baseline="central" fill="#1d2421" font-weight="700" font-family="Consolas, Menlo, 'Courier New', monospace">infra/</text>
+<line x1="140.6" y1="164" x2="200" y2="164" stroke="#c4cec9" stroke-dasharray="2 4"/>
+<text x="210" y="164" font-size="13" text-anchor="start" dominant-baseline="central" fill="#5d6a64" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">TemplateRepository（JdbcClient）、TagRepository、FavoriteRepository</text>
+</svg>

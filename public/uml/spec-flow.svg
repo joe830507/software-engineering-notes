@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="610" viewBox="0 0 820 610" role="img" aria-label="規格文件由上而下的推導">
+<title>規格文件由上而下的推導</title>
+<rect x="0.5" y="0.5" width="819" height="609" rx="12" fill="#14191b" stroke="#33403f"/>
+<rect x="40" y="25" width="140" height="50" rx="12" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="110" y="50" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">PRD</text>
+<text x="210" y="40" font-size="15" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">為什麼做？給誰用？做哪些功能？</text>
+<text x="210" y="63" font-size="13" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">產出：商業目標、使用者、功能清單</text>
+<rect x="40" y="115" width="140" height="50" rx="12" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="110" y="140" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">SRS</text>
+<text x="210" y="130" font-size="15" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">系統「必須」做到什麼？做到多好？</text>
+<text x="210" y="153" font-size="13" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">產出：可驗證的需求條目</text>
+<rect x="40" y="205" width="140" height="50" rx="12" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="110" y="230" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">SA</text>
+<text x="210" y="220" font-size="15" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">業務規則是什麼？系統邊界在哪？流程怎麼走？</text>
+<text x="210" y="243" font-size="13" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">產出：用例、流程、業務規則</text>
+<rect x="40" y="295" width="140" height="50" rx="12" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="110" y="320" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">SDD</text>
+<text x="210" y="310" font-size="15" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">用什麼架構、拆成哪些模組、怎麼實作？</text>
+<text x="210" y="333" font-size="13" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">拆成以下四份設計文件</text>
+<rect x="40" y="530" width="140" height="50" rx="12" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="110" y="555" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Test</text>
+<text x="210" y="545" font-size="15" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">怎麼證明上面每一條都做到了？</text>
+<text x="210" y="568" font-size="13" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">產出：測試計畫與測試案例</text>
+<path d="M110,75 L110,115" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="110,115 115,104 105,104" fill="#a9bcb4"/>
+<path d="M110,165 L110,205" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="110,205 115,194 105,194" fill="#a9bcb4"/>
+<path d="M110,255 L110,295" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="110,295 115,284 105,284" fill="#a9bcb4"/>
+<path d="M110,345 L110,530" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="110,530 115,519 105,519" fill="#a9bcb4"/>
+<path d="M150,345 L150,395 L725,395" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M290,395 L290,415" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="290,415 295,404 285,404" fill="#a9bcb4"/>
+<rect x="225" y="415" width="130" height="82" rx="8" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="290" y="437" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">畫面說明</text>
+<text x="290" y="461" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">每個畫面長怎樣</text>
+<text x="290" y="479" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">按鈕和規則</text>
+<path d="M435,395 L435,415" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="435,415 440,404 430,404" fill="#a9bcb4"/>
+<rect x="370" y="415" width="130" height="82" rx="8" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="435" y="437" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">ADR</text>
+<text x="435" y="461" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">為什麼選這個方案</text>
+<text x="435" y="479" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">而不是另一個</text>
+<path d="M580,395 L580,415" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="580,415 585,404 575,404" fill="#a9bcb4"/>
+<rect x="515" y="415" width="130" height="82" rx="8" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="580" y="437" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">API Spec</text>
+<text x="580" y="461" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">服務之間</text>
+<text x="580" y="479" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">怎麼溝通</text>
+<path d="M725,395 L725,415" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="725,415 730,404 720,404" fill="#a9bcb4"/>
+<rect x="660" y="415" width="130" height="82" rx="8" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="725" y="437" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">DB Design</text>
+<text x="725" y="461" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">資料怎麼存</text>
+</svg>

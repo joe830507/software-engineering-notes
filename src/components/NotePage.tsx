@@ -7,6 +7,7 @@ import { getNote } from '../notes'
 import { getTool } from '../tools/registry'
 import { findItem } from '../navigation'
 import { parseNote, plainTitle } from '../markdown'
+import WordView from './WordView'
 
 function Md({ children }: { children: string }) {
   if (!children) return null
@@ -124,6 +125,11 @@ export default function NotePage() {
   const Tool = getTool(group, slug)
   const md = getNote(group, slug)
   const title = findItem(group, slug)?.title
+  const [view, setViewState] = useState<View>(() => (localStorage.getItem(VIEW_KEY) === 'word' ? 'word' : 'web'))
+  const setView = (v: View) => {
+    setViewState(v)
+    localStorage.setItem(VIEW_KEY, v)
+  }
 
   // 工具頁不是 Markdown，直接渲染對應的互動元件
   if (Tool) return <Tool key={`${group}/${slug}`} />
@@ -136,10 +142,37 @@ export default function NotePage() {
       </article>
     )
   }
+  // 規格文件範例可切換成 Word 版面，方便貼到 Word
+  const wordable = group === 'examples' && slug.startsWith('spec/')
   return (
     <article className="note">
+      {wordable && <ViewSwitch view={view} onChange={setView} />}
       {/* 以路徑當 key，換頁時 tab 狀態自動重置 */}
-      <NoteView key={`${group}/${slug}`} md={md} />
+      {wordable && view === 'word' ? (
+        <WordView key={`${group}/${slug}`} md={md} />
+      ) : (
+        <NoteView key={`${group}/${slug}`} md={md} />
+      )}
     </article>
+  )
+}
+
+type View = 'web' | 'word'
+const VIEW_KEY = 'spec-view'
+
+function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  return (
+    <div className="view-switch" role="tablist" aria-label="檢視方式">
+      {(
+        [
+          ['web', '網頁檢視'],
+          ['word', 'Word 檢視'],
+        ] as const
+      ).map(([v, label]) => (
+        <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'active' : ''} onClick={() => onChange(v)}>
+          {label}
+        </button>
+      ))}
+    </div>
   )
 }

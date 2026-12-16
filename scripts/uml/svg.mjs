@@ -1,7 +1,7 @@
 // 產生 UML 圖用的極簡 SVG 工具：節點、連線、標籤都以座標手動擺放。
 // 顏色與本站深色主題一致；字型使用系統字，SVG 以 <img> 嵌入時也能顯示中文。
 
-export const C = {
+export const DARK = {
   bg: '#14191b',
   panel: '#1a2124',
   lane: '#182022',
@@ -17,6 +17,28 @@ export const C = {
   accent: '#b0dcc4',
   warn: '#e0b878',
 }
+
+/** 白底版本：給 Word 檢視與複製到 Word 使用 */
+export const LIGHT = {
+  bg: '#ffffff',
+  panel: '#f6f8f7',
+  lane: '#fbfcfb',
+  laneHead: '#edf2ef',
+  border: '#c4cec9',
+  node: '#f0f6f2',
+  nodeAlt: '#e2ece6',
+  stroke: '#3d7a59',
+  strokeSoft: '#86a597',
+  line: '#4b5a54',
+  text: '#1d2421',
+  muted: '#5d6a64',
+  accent: '#2c6a4a',
+  warn: '#9a6510',
+}
+
+/** 目前使用的配色；build.mjs 以 useTheme 切換 */
+export const C = { ...DARK }
+export const useTheme = (theme) => Object.assign(C, theme)
 
 const FONT = `system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif`
 const MONO = `Consolas, Menlo, 'Courier New', monospace`

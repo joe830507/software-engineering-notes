@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="580" viewBox="0 0 860 580" role="img" aria-label="畫面配置：Oracle 資料表產生器">
+<title>畫面配置：Oracle 資料表產生器</title>
+<rect x="0.5" y="0.5" width="859" height="579" rx="12" fill="#14191b" stroke="#33403f"/>
+<rect x="20" y="20" width="820" height="540" rx="12" fill="#1a2124" stroke="#33403f" stroke-width="1.4"/>
+<text x="44" y="48" font-size="18" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Oracle 資料表產生器</text>
+<line x1="20" y1="70" x2="840" y2="70" stroke="#33403f"/>
+<text x="44" y="94" font-size="15" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">① 資料表設定</text>
+<rect x="44" y="110" width="250" height="30" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="54" y="125" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Schema</text>
+<rect x="304" y="110" width="250" height="30" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="314" y="125" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">資料表名稱＊</text>
+<rect x="564" y="110" width="250" height="30" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="574" y="125" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">資料表空間</text>
+<rect x="44" y="150" width="250" height="30" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="54" y="165" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">資料表說明（COMMENT）</text>
+<rect x="304" y="150" width="250" height="30" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="314" y="165" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">主鍵約束名稱</text>
+<rect x="564" y="150" width="250" height="30" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="574" y="165" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">目標版本　▾</text>
+<rect x="46" y="195" width="14" height="14" rx="3" fill="#8cc5a4" stroke="#6f8f82" stroke-width="1.2"/>
+<path d="M49,202 L52,205 L57,198" fill="none" stroke="#14191b" stroke-width="2"/>
+<text x="68" y="202" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">名稱轉大寫</text>
+<rect x="176" y="195" width="14" height="14" rx="3" fill="#14191b" stroke="#6f8f82" stroke-width="1.2"/>
+<text x="198" y="202" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">加上雙引號</text>
+<rect x="306" y="195" width="14" height="14" rx="3" fill="#14191b" stroke="#6f8f82" stroke-width="1.2"/>
+<text x="328" y="202" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">先刪除舊表</text>
+<rect x="436" y="195" width="14" height="14" rx="3" fill="#14191b" stroke="#6f8f82" stroke-width="1.2"/>
+<text x="458" y="202" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">IF NOT EXISTS</text>
+<line x1="44" y1="228" x2="816" y2="228" stroke="#33403f"/>
+<text x="44" y="254" font-size="15" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">② 欄位（N）</text>
+<rect x="742" y="240" width="74" height="28" rx="6" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="779" y="254" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">全部重設</text>
+<rect x="660" y="240" width="74" height="28" rx="6" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="697" y="254" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">載入範例</text>
+<rect x="558.5" y="240" width="93.5" height="28" rx="6" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="605.25" y="254" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">＋ 新增欄位</text>
+<rect x="44" y="276" width="772" height="30" rx="0" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<rect x="44" y="306" width="772" height="34" rx="0" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="60" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">#</text>
+<text x="60" y="323" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">1</text>
+<text x="118" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">名稱</text>
+<text x="118" y="323" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">ID</text>
+<line x1="76" y1="276" x2="76" y2="340" stroke="#33403f"/>
+<text x="202" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">型別</text>
+<text x="202" y="323" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">NUMBER</text>
+<line x1="160" y1="276" x2="160" y2="340" stroke="#33403f"/>
+<text x="270" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">長度</text>
+<text x="270" y="323" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">10</text>
+<line x1="244" y1="276" x2="244" y2="340" stroke="#33403f"/>
+<text x="322" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">小數</text>
+<line x1="296" y1="276" x2="296" y2="340" stroke="#33403f"/>
+<text x="367" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">PK</text>
+<rect x="360" y="316" width="14" height="14" rx="3" fill="#8cc5a4" stroke="#6f8f82" stroke-width="1.2"/>
+<path d="M363,323 L366,326 L371,319" fill="none" stroke="#14191b" stroke-width="2"/>
+<line x1="348" y1="276" x2="348" y2="340" stroke="#33403f"/>
+<text x="405" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">NN</text>
+<rect x="398" y="316" width="14" height="14" rx="3" fill="#8cc5a4" stroke="#6f8f82" stroke-width="1.2"/>
+<path d="M401,323 L404,326 L409,319" fill="none" stroke="#14191b" stroke-width="2"/>
+<line x1="386" y1="276" x2="386" y2="340" stroke="#33403f"/>
+<text x="443" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">UQ</text>
+<rect x="436" y="316" width="14" height="14" rx="3" fill="#14191b" stroke="#6f8f82" stroke-width="1.2"/>
+<line x1="424" y1="276" x2="424" y2="340" stroke="#33403f"/>
+<text x="501" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">預設值</text>
+<line x1="462" y1="276" x2="462" y2="340" stroke="#33403f"/>
+<text x="580" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">說明</text>
+<text x="580" y="323" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">主鍵</text>
+<line x1="540" y1="276" x2="540" y2="340" stroke="#33403f"/>
+<text x="718" y="291" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">操作</text>
+<rect x="628" y="312" width="44" height="22" rx="4" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="650" y="323" font-size="11.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">進階</text>
+<rect x="680" y="312" width="26" height="22" rx="4" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="693" y="323" font-size="11.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">↑</text>
+<rect x="712" y="312" width="26" height="22" rx="4" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="725" y="323" font-size="11.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">↓</text>
+<rect x="744" y="312" width="26" height="22" rx="4" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="757" y="323" font-size="11.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">⧉</text>
+<rect x="776" y="312" width="26" height="22" rx="4" fill="#222b30" stroke="#33403f" stroke-width="1"/>
+<text x="789" y="323" font-size="11.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">✕</text>
+<line x1="620" y1="276" x2="620" y2="340" stroke="#33403f"/>
+<rect x="60" y="340" width="756" height="28" rx="0" fill="none" stroke="#33403f" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="72" y="354" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">└ 進階設定列（按「進階」展開）</text>
+<line x1="44" y1="392" x2="816" y2="392" stroke="#33403f"/>
+<text x="44" y="418" font-size="15" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">③ 產生結果</text>
+<rect x="732" y="404" width="84" height="28" rx="6" fill="#8cc5a4" stroke="#8cc5a4" stroke-width="1"/>
+<text x="774" y="418" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">下載 .sql</text>
+<rect x="647" y="404" width="77" height="28" rx="6" fill="#8cc5a4" stroke="#8cc5a4" stroke-width="1"/>
+<text x="685.5" y="418" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">複製 SQL</text>
+<rect x="44" y="440" width="772" height="28" rx="5" fill="#14191b" stroke="#e0b878" stroke-width="1"/>
+<text x="56" y="454" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#e0b878" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">⚠ 錯誤／提醒清單</text>
+<rect x="44" y="476" width="772" height="70" rx="5" fill="#14191b" stroke="#33403f" stroke-width="1"/>
+<text x="58" y="492" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">CREATE TABLE EMPLOYEE (</text>
+<text x="58" y="510" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">    ID    NUMBER(10)    NOT NULL,</text>
+<text x="58" y="528" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">    …</text>
+<text x="808" y="534" font-size="11.5" text-anchor="end" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">SQL 預覽（語法上色）</text>
+</svg>

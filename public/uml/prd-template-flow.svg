@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="230" viewBox="0 0 860 230" role="img" aria-label="PRD v1.1 流程：從範本建表">
+<title>PRD v1.1 流程：從範本建表</title>
+<rect x="0.5" y="0.5" width="859" height="229" rx="12" fill="#14191b" stroke="#33403f"/>
+<rect x="25" y="40" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="43" cy="66" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="43" y="66" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">1</text>
+<text x="131" y="66" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">登入</text>
+<rect x="235" y="40" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="253" cy="66" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="253" y="66" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">2</text>
+<text x="341" y="66" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">範本庫</text>
+<rect x="445" y="40" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="463" cy="66" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="463" y="66" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">3</text>
+<text x="551" y="66" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">搜尋（關鍵字／標籤）</text>
+<rect x="655" y="40" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="673" cy="66" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="673" y="66" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">4</text>
+<text x="761" y="66" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">預覽 SQL</text>
+<rect x="25" y="150" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="43" cy="176" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="43" y="176" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">5</text>
+<text x="131" y="176" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">「用這個範本開始」</text>
+<rect x="235" y="150" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="253" cy="176" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="253" y="176" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">6</text>
+<text x="341" y="176" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">載入到產生器</text>
+<rect x="445" y="150" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="463" cy="176" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="463" y="176" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">7</text>
+<text x="551" y="176" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">修改表名與欄位</text>
+<rect x="655" y="150" width="180" height="52" rx="10" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<circle cx="673" cy="176" r="11" fill="#8cc5a4" stroke="none" stroke-width="1.4"/>
+<text x="673" y="176" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#14191b" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">8</text>
+<text x="761" y="176" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">複製 SQL</text>
+<path d="M205,66 L235,66" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="235,66 224,61 224,71" fill="#a9bcb4"/>
+<path d="M415,66 L445,66" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="445,66 434,61 434,71" fill="#a9bcb4"/>
+<path d="M625,66 L655,66" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="655,66 644,61 644,71" fill="#a9bcb4"/>
+<path d="M745,92 L745,121 L115,121 L115,150" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="115,150 120,139 110,139" fill="#a9bcb4"/>
+<path d="M205,176 L235,176" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="235,176 224,171 224,181" fill="#a9bcb4"/>
+<path d="M415,176 L445,176" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="445,176 434,171 434,181" fill="#a9bcb4"/>
+<path d="M625,176 L655,176" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="655,176 644,171 644,181" fill="#a9bcb4"/>
+</svg>

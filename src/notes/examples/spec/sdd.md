@@ -26,22 +26,7 @@
 
 ### 部署架構
 
-```text
-v1.0
-  瀏覽器 ──HTTPS──▶ GitHub Pages（靜態檔案）
-  └ 所有運算在瀏覽器完成，資料只存 localStorage
-
-v1.1
-  瀏覽器 ──HTTPS──▶ GitHub Pages（靜態檔案）
-     │
-     ├──OIDC──▶ 公司 SSO（取得 Access Token）
-     │
-     └──HTTPS + Bearer Token──▶ API Gateway
-                                   ▼
-                          template-service（Spring Boot，2 個實例）
-                                   ▼
-                          Oracle 19c（SG_ 系列資料表）
-```
+![部署架構](uml/sdd-deploy.svg)
 
 ### 分層
 
@@ -57,19 +42,7 @@ v1.1
 
 ### 前端檔案結構
 
-```text
-src/
-├─ navigation.ts                 側邊欄設定；tools 分類指向工具頁
-├─ components/
-│  └─ NotePage.tsx               先查工具註冊表，找到就渲染工具，否則讀 Markdown
-└─ tools/
-   ├─ registry.ts                「group/slug」→ 元件
-   ├─ tools.css                  工具頁共用樣式
-   └─ oracle-table/
-      ├─ generate.ts             型別表、generateSql、validate（無 React 依賴）
-      ├─ OracleTableGenerator.tsx 畫面
-      └─ templateApi.ts          （v1.1）範本 API 用戶端
-```
+![前端檔案結構](uml/sdd-frontend-tree.svg)
 
 ### 工具註冊機制
 
@@ -209,13 +182,7 @@ interface Column {
 
 ### 套件結構
 
-```text
-com.example.sqlgen.template
-├─ api/          TemplateController、TemplateRequest/Response、ExceptionHandler
-├─ application/  TemplateService（交易邊界、權限檢查）
-├─ domain/       Template、TemplateDefinition、Visibility、TemplatePolicy
-└─ infra/        TemplateRepository（JdbcClient）、TagRepository、FavoriteRepository
-```
+![後端套件結構](uml/sdd-package-tree.svg)
 
 - **權限集中在 `TemplatePolicy`**：`canView(user, template)`、`canEdit(user, template)`，Controller 不寫權限判斷。
 - **定義內容不解析**：後端只驗證 JSON 結構與大小（NFR-023），不重新產生 SQL；SQL 產生邏輯只存在前端一份（ADR-001）。

@@ -290,3 +290,53 @@ a { color: var(--accent); }
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }
+
+/* ===== 規格文件：網頁／Word 檢視切換 ===== */
+.view-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+.view-switch button { padding: 5px 14px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; }
+.view-switch button:hover { color: var(--fg); }
+.view-switch button.active { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
+
+.word-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+.word-hint { font-size: 14px; color: var(--muted); }
+.word-copy {
+  flex-shrink: 0; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: #0f1a14; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.word-copy:disabled { opacity: .7; cursor: default; }
+
+/* Word 的灰色桌面 + A4 白紙（210mm ≈ 794px，邊界 2.54cm ≈ 96px） */
+.word-desk { background: #3b4144; border-radius: 12px; padding: 28px 20px; overflow-x: auto; }
+.note .word-page {
+  width: 794px; min-height: 1123px; margin: 0 auto; padding: 96px; box-sizing: border-box;
+  background: #fff; color: #000; box-shadow: 0 3px 14px rgba(0, 0, 0, .45);
+  font-family: Calibri, 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  font-size: 12pt; line-height: 1.5; letter-spacing: 0;
+}
+.note .word-page h1 { font-size: 20pt; font-weight: 700; color: #000; text-align: center; margin: 0 0 18pt; line-height: 1.3; }
+.note .word-page h2 { font-size: 16pt; font-weight: 700; color: #1f3864; margin: 18pt 0 8pt; padding: 0; border: 0; line-height: 1.3; }
+.note .word-page h3 { font-size: 13pt; font-weight: 700; color: #1f3864; margin: 12pt 0 6pt; line-height: 1.3; }
+.note .word-page p, .note .word-page li { color: #000; margin: 0 0 6pt; }
+.note .word-page strong { color: #000; }
+.note .word-page a { color: #0563c1; }
+.note .word-page ul, .note .word-page ol { margin: 0 0 6pt; padding-left: 24pt; }
+.note .word-page blockquote {
+  margin: 6pt 0 10pt; padding: 6pt 10pt; border-radius: 0;
+  background: #f2f6fc; border: 0; border-left: 3pt solid #4472c4; color: #000;
+}
+.note .word-page blockquote p { margin: 0; }
+.note .word-page table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 6pt 0 10pt; }
+.note .word-page th, .note .word-page td { border: 1px solid #000; padding: 4pt 6pt; color: #000; background: #fff; vertical-align: top; }
+.note .word-page th { background: #d9e2f3; font-weight: 700; }
+.note .word-page tr:nth-child(even) td { background: #fff; }
+.note .word-page pre {
+  background: #f2f2f2; border: 1px solid #bfbfbf; border-radius: 0; padding: 6pt 8pt; margin: 6pt 0 10pt;
+  font-size: 9.5pt; line-height: 1.35; color: #000; white-space: pre; overflow-x: auto;
+}
+.note .word-page pre code { color: #000; }
+.note .word-page :not(pre) > code {
+  font-family: Consolas, 'Courier New', monospace; font-size: 10.5pt;
+  background: #f2f2f2; color: #000; padding: 0 2pt; border-radius: 0;
+}
+.note .word-page img { max-width: 100%; margin: 8pt auto; }
+@media (max-width: 900px) { .word-toolbar { flex-direction: column; align-items: stretch; } }

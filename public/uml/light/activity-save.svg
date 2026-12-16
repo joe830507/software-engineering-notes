@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="900" viewBox="0 0 920 900" role="img" aria-label="活動圖：儲存範本（泳道）">
+<title>活動圖：儲存範本（泳道）</title>
+<rect x="0.5" y="0.5" width="919" height="899" rx="12" fill="#ffffff" stroke="#c4cec9"/>
+<rect x="20" y="20" width="879" height="48" rx="0" fill="#f6f8f7" stroke="#c4cec9" stroke-width="1"/>
+<text x="459.5" y="44" font-size="17" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">儲存範本活動圖</text>
+<rect x="20" y="68" width="293" height="812" rx="0" fill="#fbfcfb" stroke="#c4cec9" stroke-width="1"/>
+<rect x="20" y="68" width="293" height="44" rx="0" fill="#edf2ef" stroke="#c4cec9" stroke-width="1"/>
+<text x="166.5" y="90" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#2c6a4a" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">使用者</text>
+<rect x="313" y="68" width="293" height="812" rx="0" fill="#fbfcfb" stroke="#c4cec9" stroke-width="1"/>
+<rect x="313" y="68" width="293" height="44" rx="0" fill="#edf2ef" stroke="#c4cec9" stroke-width="1"/>
+<text x="459.5" y="90" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#2c6a4a" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">產生器（前端）</text>
+<rect x="606" y="68" width="293" height="812" rx="0" fill="#fbfcfb" stroke="#c4cec9" stroke-width="1"/>
+<rect x="606" y="68" width="293" height="44" rx="0" fill="#edf2ef" stroke="#c4cec9" stroke-width="1"/>
+<text x="752.5" y="90" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#2c6a4a" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">範本服務（後端）</text>
+<circle cx="166.5" cy="160" r="10" fill="#1d2421" stroke="none" stroke-width="1.4"/>
+<rect x="101.5" y="205.85" width="130" height="38.3" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="166.5" y="225" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">按「存成範本」</text>
+<rect x="394.5" y="195.7" width="130" height="58.6" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="459.5" y="214.85" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">顯示對話框</text>
+<text x="459.5" y="235.15" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">預帶資料表名稱</text>
+<rect x="101.5" y="290.7" width="130" height="58.6" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="166.5" y="309.85" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">填寫名稱、標籤</text>
+<text x="166.5" y="330.15000000000003" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">選擇公開或私人</text>
+<rect x="366.78" y="400.85" width="185.44000000000008" height="38.3" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="459.5" y="420" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">送出 POST /templates</text>
+<rect x="674.06" y="390.7" width="156.88000000000002" height="58.6" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="752.5" y="409.85" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">驗證 Token 與格式</text>
+<text x="752.5" y="430.15000000000003" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">查詢同名範本</text>
+<polygon points="752.5,498 769.5,515 752.5,532 735.5,515" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="777.5" y="515" font-size="13" text-anchor="start" dominant-baseline="central" fill="#2c6a4a" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">同名？（BR-20）</text>
+<rect x="387.5" y="495.85" width="144" height="38.3" rx="12" fill="#e2ece6" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="459.5" y="515" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">提示「名稱重複」</text>
+<rect x="701.5" y="580.7" width="102" height="58.6" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="752.5" y="599.85" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">交易內寫入</text>
+<text x="752.5" y="620.15" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">範本與標籤</text>
+<rect x="683.3" y="680.85" width="138.40000000000003" height="38.3" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="752.5" y="700" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">回 201 與 ETag</text>
+<rect x="378.82" y="680.85" width="161.36" height="38.3" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="459.5" y="700" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">記住範本 id 與版本</text>
+<rect x="394.5" y="760.85" width="130" height="38.3" rx="12" fill="#f0f6f2" stroke="#3d7a59" stroke-width="1.4"/>
+<text x="459.5" y="780" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#1d2421" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">顯示「已儲存」</text>
+<circle cx="459.5" cy="845" r="12" fill="none" stroke="#1d2421" stroke-width="2"/>
+<circle cx="459.5" cy="845" r="7" fill="#1d2421" stroke="none" stroke-width="1.4"/>
+<path d="M166.5,170 L166.5,205.85" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="166.5,205.85 171.5,194.85 161.5,194.85" fill="#4b5a54"/>
+<path d="M231.5,225 L394.5,225" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="394.5,225 383.5,220 383.5,230" fill="#4b5a54"/>
+<path d="M459.5,254.29999999999998 L459.5,320 L231.5,320" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="231.5,320 242.5,325 242.5,315" fill="#4b5a54"/>
+<path d="M166.5,349.3 L166.5,420 L366.78,420" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="366.78,420 355.78,415 355.78,425" fill="#4b5a54"/>
+<path d="M552.22,420 L674.06,420" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="674.06,420 663.06,415 663.06,425" fill="#4b5a54"/>
+<path d="M752.5,449.3 L752.5,498" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="752.5,498 757.5,487 747.5,487" fill="#4b5a54"/>
+<path d="M735.5,515 L531.5,515" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="531.5,515 542.5,520 542.5,510" fill="#4b5a54"/>
+<path d="M387.5,515 L48,515 L48,320 L101.5,320" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="101.5,320 90.5,315 90.5,325" fill="#4b5a54"/>
+<path d="M752.5,532 L752.5,580.7" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="752.5,580.7 757.5,569.7 747.5,569.7" fill="#4b5a54"/>
+<path d="M752.5,639.3000000000001 L752.5,680.85" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="752.5,680.85 757.5,669.85 747.5,669.85" fill="#4b5a54"/>
+<path d="M683.3,700 L540.1800000000001,700" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="540.18,700 551.18,705 551.18,695" fill="#4b5a54"/>
+<path d="M459.5,719.15 L459.5,760.85" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="459.5,760.85 464.5,749.85 454.5,749.85" fill="#4b5a54"/>
+<path d="M459.5,799.15 L459.5,833" fill="none" stroke="#4b5a54" stroke-width="1.4"/>
+<polygon points="459.5,833 464.5,822 454.5,822" fill="#4b5a54"/>
+<rect x="614.72" y="491.9" width="37.56" height="22.2" rx="4" fill="#ffffff"/>
+<text x="633.5" y="503" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2c6a4a" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">[是]</text>
+<text x="58" y="470" font-size="12" text-anchor="start" dominant-baseline="central" fill="#5d6a64" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">修改名稱後重新送出</text>
+<rect x="755.72" y="538.9" width="37.56" height="22.2" rx="4" fill="#ffffff"/>
+<text x="774.5" y="550" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#2c6a4a" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">[否]</text>
+</svg>
