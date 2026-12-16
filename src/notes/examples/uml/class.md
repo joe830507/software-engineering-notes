@@ -41,10 +41,10 @@
 
 | 關係 | 畫法 | 意義 | 程式對應 |
 |---|---|---|---|
-| 依賴（Dependency） | 虛線 + 開放箭頭 `╌╌╌►` | 暫時用到：參數、區域變數、回傳值 | `validate(t: TableDef)` |
-| 關聯（Association） | 實線 `────►` | 長期持有對方的參照 | 欄位 `private Repository repo` |
-| 聚合（Aggregation） | 空心菱形 `◊────` | 整體與部分，部分**可以獨立存在** | 方言引用共用的型別表 |
-| 組成（Composition） | 實心菱形 `♦────` | 整體與部分，部分**隨整體消滅** | 資料表與它的欄位 |
+| 依賴（Dependency） | 虛線 + 開放箭頭 `╌╌╌▶` | 暫時用到：參數、區域變數、回傳值 | `validate(t: TableDef)` |
+| 關聯（Association） | 實線 `────▶` | 長期持有對方的參照 | 欄位 `private Repository repo` |
+| 聚合（Aggregation） | 空心菱形 `◇────` | 整體與部分，部分**可以獨立存在** | 方言引用共用的型別表 |
+| 組成（Composition） | 實心菱形 `◆────` | 整體與部分，部分**隨整體消滅** | 資料表與它的欄位 |
 | 一般化（Generalization） | 實線 + 空心三角形 `────▷` | 繼承 | `extends` |
 | 實現（Realization） | 虛線 + 空心三角形 `╌╌╌▷` | 實作介面 | `implements` |
 
@@ -54,91 +54,22 @@
 
 ### 前端資料結構
 
-```text
-┌─────────────────────────────┐ 1          0..* ┌─────────────────────────────┐
-│ «interface»                 │                 │ «interface»                 │
-│ TableDef                    │♦───────────────►│ Column                      │
-├─────────────────────────────┤     columns     ├─────────────────────────────┤
-│ + schema: string            │                 │ + id: string                │
-│ + name: string              │                 │ + name: string              │
-│ + version: number           │                 │ + type: string              │
-│ + upper: boolean            │                 │ + size: string              │
-│ + quote: boolean            │                 │ + pk: boolean               │
-│ + columns: Column[]         │                 │ + identity: Identity        │
-│ ...                         │                 │ ...                         │
-└─────────────────────────────┘                 └──────────────┬──────────────┘
-               ▲                                               ┆
-               ┆ «use»                                         ┆ type = TypeSpec.name
-               ┆                                               ▼
-┌──────────────┴──────────────┐ 1             * ┌─────────────────────────────┐
-│ «interface»                 │                 │ «interface»                 │
-│ Dialect                (v2) │◊───────────────►│ TypeSpec                    │
-├─────────────────────────────┤      types      ├─────────────────────────────┤
-│ + id: DialectId             │                 │ + name: string              │
-│ + types: TypeSpec[]         │                 │ + args: ArgKind             │
-├─────────────────────────────┤                 │ + max?: number              │
-│ + generate(t): string       │                 │ + lob?: boolean             │
-│ + validate(t): Issue[]      │╌╌╌╌╌╌╌╌┐        │ + since?: number            │
-└─────────────────────────────┘        ┆        └─────────────────────────────┘
-               ∆                       ┆ «create»
-               ┆                       ▼
-       ┌╌╌╌╌╌╌╌┴╌╌╌╌╌╌╌┐             ┌───────────────────────┐
-       ┆               ┆             │ «interface»           │
-┌──────┴────────┐ ┌────┴─────────┐   │ Issue                 │
-│ OracleDialect │ │ MySqlDialect │   ├───────────────────────┤
-└───────────────┘ └──────────────┘   │ + level: error | warn │
-                                     │ + msg: string         │
-                                     └───────────────────────┘
-```
+![類別圖：前端資料結構](uml/class-frontend.svg)
 
 | 關係 | 種類 | 為什麼這樣畫 |
 |---|---|---|
-| TableDef ♦── Column | 組成，`1` 對 `0..*` | 欄位不能脫離資料表存在；刪掉資料表，欄位一起消失。新表可以沒有欄位，所以是 `0..*` |
-| Column ╌╌► TypeSpec | 依賴 | `Column.type` 只存型別名稱字串，用到時才以 `typeSpec(name)` 查表，不持有物件參照 |
-| Dialect ◊── TypeSpec | 聚合 | 方言引用一份型別表；型別表是獨立的常數，不屬於某個方言實例 |
-| Dialect ╌╌► TableDef | 依賴 «use» | `generate`、`validate` 以參數接收 `TableDef`，不保存 |
-| Dialect ╌╌► Issue | 依賴 «create» | `validate` 產生並回傳 `Issue` |
+| TableDef ◆── Column | 組成，`1` 對 `0..*` | 欄位不能脫離資料表存在；刪掉資料表，欄位一起消失。新表可以沒有欄位，所以是 `0..*` |
+| Column ╌╌▶ TypeSpec | 依賴 | `Column.type` 只存型別名稱字串，用到時才以 `typeSpec(name)` 查表，不持有物件參照 |
+| Dialect ◇── TypeSpec | 聚合 | 方言引用一份型別表；型別表是獨立的常數，不屬於某個方言實例 |
+| Dialect ╌╌▶ TableDef | 依賴 «use» | `generate`、`validate` 以參數接收 `TableDef`，不保存 |
+| Dialect ╌╌▶ Issue | 依賴 «create» | `validate` 產生並回傳 `Issue` |
 | OracleDialect ╌╌▷ Dialect | 實現 | v2.0 把 Oracle 邏輯抽成介面的一個實作，見 [SDD 擴充其他方言](#/examples/spec/sdd) |
 
 > v1.0 還沒有 `Dialect`：`generateSql`、`validate` 是 `generate.ts` 的頂層函式。類別圖可以同時畫「現況」與「規劃」，但要像圖上的 `(v2)` 一樣標清楚，避免讀者以為已經實作。
 
 ### 後端範本模組
 
-```text
-┌──────────────────────────┐     ┌──────────────────────────┐       ┌──────────────────────────┐
-│ TemplateController       │────►│ TemplateService          │──────►│ «interface»              │
-├──────────────────────────┤     ├──────────────────────────┤       │ TemplateRepository       │
-│ + create(req)            │     │ + create(user, req)      │       ├──────────────────────────┤
-│ + update(id, req, etag)  │     │ + update(user, id, req,  │       │ + findById(id)           │
-│ + delete(id)             │     │          version)        │       │ + insert(t): long        │
-└──────────────────────────┘     │ + delete(user, id)       │       │ + update(t, ver): int    │
-                                 └─────┬──────────────┬─────┘       └──────────────────────────┘
-                                       │              ┆                           ∆
-                                       ▼              ┆ «use»                     ┆
-                     ┌──────────────────────────┐     ┆             ┌─────────────┴────────────┐
-                     │ TemplatePolicy           │     ┆             │ JdbcTemplateRepository   │
-                     ├──────────────────────────┤     ┆             ├──────────────────────────┤
-                     │ + canView(user, t): bool │     ┆             │ - jdbc: JdbcClient       │
-                     │ + canEdit(user, t): bool │     ┆             └──────────────────────────┘
-                     └──────────────────────────┘     ┆
-                                                      ▼
-┌──────────────────────────┐  1           1 ┌──────────────────────────────┐
-│ TemplateDefinition       │◄──────────────♦│ Template                     │
-├──────────────────────────┤   definition   ├──────────────────────────────┤
-│ - json: String           │                │ - id: long                   │
-├──────────────────────────┤                │ - ownerId: String            │
-│ + schemaVersion(): int   │                │ - name: String               │
-│ + sizeInBytes(): int     │                │ - visibility: Visibility     │
-└──────────────────────────┘                │ - tags: List<String>         │
-                                            │ - versionNo: int             │
-┌──────────────────────────┐                │ - deletedAt: Instant         │
-│ «enumeration»            │            1   ├──────────────────────────────┤
-│ Visibility               │◄───────────────│ + state(): TemplateState     │
-├──────────────────────────┤   visibility   │ + changeVisibility(v)        │
-│ PUBLIC                   │                │ + markDeleted(now)           │
-│ PRIVATE                  │                └──────────────────────────────┘
-└──────────────────────────┘
-```
+![類別圖：後端範本模組](uml/class-backend.svg)
 
 | 類別 | 職責 | 設計重點 |
 |---|---|---|
@@ -209,8 +140,8 @@ class MySqlDialect implements Dialect
 依序問三個問題：
 
 1. **它們是「整體與部分」嗎？** 不是 → 關聯（或只是依賴）。
-2. **整體消失時，部分也一起消失嗎？** 是 → 組成 `♦`。
-3. **部分能被多個整體共用、或獨立存在嗎？** 是 → 聚合 `◊`。
+2. **整體消失時，部分也一起消失嗎？** 是 → 組成 `◆`。
+3. **部分能被多個整體共用、或獨立存在嗎？** 是 → 聚合 `◇`。
 
 > 拿不準時就畫關聯。聚合與組成的差別常引起爭論，但對實作影響最大的其實是**多重性**與**箭頭方向**（誰持有誰的參照）。
 

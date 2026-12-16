@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700" role="img" aria-label="狀態機圖：範本的生命週期">
+<title>狀態機圖：範本的生命週期</title>
+<rect x="0.5" y="0.5" width="699" height="699" rx="12" fill="#14191b" stroke="#33403f"/>
+<circle cx="340" cy="40" r="10" fill="#e6ebe7" stroke="none" stroke-width="1.4"/>
+<rect x="80" y="100" width="520" height="300" rx="18" fill="#1a2124" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="104" y="122" font-size="15" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">有效</text>
+<line x1="80" y1="140" x2="600" y2="140" stroke="#6f8f82" stroke-width="1"/>
+<polygon points="340,165 355,180 340,195 325,180" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="130" y="238" width="160" height="64" rx="16" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="210" y="260" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">私人</text>
+<text x="210" y="282" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">PRIVATE</text>
+<rect x="390" y="238" width="160" height="64" rx="16" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="470" y="260" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">公開</text>
+<text x="470" y="282" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">PUBLIC</text>
+<path d="M340,50 L340,100" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M340,100 L340,165" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="340,165 345,154 335,154" fill="#a9bcb4"/>
+<path d="M325,180 L210,180 L210,238" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="210,238 215,227 205,227" fill="#a9bcb4"/>
+<path d="M355,180 L470,180 L470,238" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="470,238 475,227 465,227" fill="#a9bcb4"/>
+<path d="M290,258 L390,258" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="390,258 379,253 379,263" fill="#a9bcb4"/>
+<path d="M390,282 L290,282" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="290,282 301,287 301,277" fill="#a9bcb4"/>
+<path d="M180,302 L180,332 L240,332 L240,302" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="240,302 235,313 245,313" fill="#a9bcb4"/>
+<path d="M440,302 L440,332 L500,332 L500,302" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="500,302 495,313 505,313" fill="#a9bcb4"/>
+<rect x="260" y="468" width="160" height="64" rx="16" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="340" y="490" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">已刪除</text>
+<text x="340" y="512" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">DELETED</text>
+<path d="M340,400 L340,468" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="340,468 345,457 335,457" fill="#a9bcb4"/>
+<path d="M420,488 L460,488 L460,512 L420,512" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="420,512 431,517 431,507" fill="#a9bcb4"/>
+<circle cx="340" cy="640" r="12" fill="none" stroke="#e6ebe7" stroke-width="2"/>
+<circle cx="340" cy="640" r="7" fill="#e6ebe7" stroke="none" stroke-width="1.4"/>
+<path d="M340,532 L340,628" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="340,628 345,617 335,617" fill="#a9bcb4"/>
+<rect x="345" y="58.9" width="159.76000000000008" height="22.2" rx="4" fill="#14191b"/>
+<text x="350" y="70" font-size="13" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">儲存 / VERSION_NO = 1</text>
+<rect x="217.24" y="156.9" width="75.52000000000001" height="22.2" rx="4" fill="#1a2124"/>
+<text x="255" y="168" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">[PRIVATE]</text>
+<rect x="390.88" y="156.9" width="68.24000000000001" height="22.2" rx="4" fill="#1a2124"/>
+<text x="425" y="168" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">[PUBLIC]</text>
+<rect x="309" y="233.9" width="62" height="22.2" rx="4" fill="#1a2124"/>
+<text x="340" y="245" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">改為公開</text>
+<rect x="309" y="284.9" width="62" height="22.2" rx="4" fill="#1a2124"/>
+<text x="340" y="296" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">改為私人</text>
+<rect x="148.99999999999997" y="334.5" width="122.00000000000006" height="39" rx="4" fill="#1a2124"/>
+<text x="210" y="345.25" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">修改 [版本相符]</text>
+<text x="210" y="362.75" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">/ VERSION_NO + 1</text>
+<rect x="409" y="334.5" width="122.00000000000006" height="39" rx="4" fill="#1a2124"/>
+<text x="470" y="345.25" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">修改 [版本相符]</text>
+<text x="470" y="362.75" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">/ VERSION_NO + 1</text>
+<rect x="347" y="422.9" width="248.16" height="22.2" rx="4" fill="#14191b"/>
+<text x="352" y="434" font-size="13" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">刪除 [是擁有者] / DELETED_AT = now</text>
+<rect x="467" y="488.9" width="148.84" height="22.2" rx="4" fill="#14191b"/>
+<text x="472" y="500" font-size="13" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">刪除 / 無動作（冪等）</text>
+<rect x="347" y="574.9" width="195.64000000000004" height="22.2" rx="4" fill="#14191b"/>
+<text x="352" y="586" font-size="13" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">after(30 天) / 排程實體刪除</text>
+</svg>

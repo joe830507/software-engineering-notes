@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="800" viewBox="0 0 860 800" role="img" aria-label="類別圖：前端資料結構">
+<title>類別圖：前端資料結構</title>
+<rect x="0.5" y="0.5" width="859" height="799" rx="12" fill="#14191b" stroke="#33403f"/>
+<rect x="40" y="40" width="260" height="204" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="40.7" y="40.7" width="258.6" height="49.3" rx="6" fill="#222b30"/>
+<text x="170" y="55" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«interface»</text>
+<text x="170" y="74" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">TableDef</text>
+<line x1="40" y1="90" x2="300" y2="90" stroke="#8cc5a4" stroke-width="1.2"/>
+<text x="52" y="107" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ schema: string</text>
+<text x="52" y="127" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ name: string</text>
+<text x="52" y="147" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ version: number</text>
+<text x="52" y="167" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ upper: boolean</text>
+<text x="52" y="187" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ quote: boolean</text>
+<text x="52" y="207" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ columns: Column[]</text>
+<text x="52" y="227" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">…</text>
+<rect x="560" y="40" width="260" height="204" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="560.7" y="40.7" width="258.6" height="49.3" rx="6" fill="#222b30"/>
+<text x="690" y="55" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«interface»</text>
+<text x="690" y="74" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Column</text>
+<line x1="560" y1="90" x2="820" y2="90" stroke="#8cc5a4" stroke-width="1.2"/>
+<text x="572" y="107" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ id: string</text>
+<text x="572" y="127" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ name: string</text>
+<text x="572" y="147" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ type: string</text>
+<text x="572" y="167" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ size: string</text>
+<text x="572" y="187" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ pk: boolean</text>
+<text x="572" y="207" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ identity: Identity</text>
+<text x="572" y="227" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">…</text>
+<rect x="40" y="340" width="260" height="158" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="40.7" y="340.7" width="258.6" height="49.3" rx="6" fill="#222b30"/>
+<text x="170" y="355" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«interface»</text>
+<text x="170" y="374" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Dialect  (v2.0)</text>
+<line x1="40" y1="390" x2="300" y2="390" stroke="#8cc5a4" stroke-width="1.2"/>
+<text x="52" y="407" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ id: DialectId</text>
+<text x="52" y="427" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ types: TypeSpec[]</text>
+<line x1="40" y1="444" x2="300" y2="444" stroke="#8cc5a4" stroke-width="1.2"/>
+<text x="52" y="461" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ generate(t): string</text>
+<text x="52" y="481" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ validate(t): Issue[]</text>
+<rect x="560" y="340" width="260" height="164" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="560.7" y="340.7" width="258.6" height="49.3" rx="6" fill="#222b30"/>
+<text x="690" y="355" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«interface»</text>
+<text x="690" y="374" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">TypeSpec</text>
+<line x1="560" y1="390" x2="820" y2="390" stroke="#8cc5a4" stroke-width="1.2"/>
+<text x="572" y="407" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ name: string</text>
+<text x="572" y="427" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ args: ArgKind</text>
+<text x="572" y="447" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ max?: number</text>
+<text x="572" y="467" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ lob?: boolean</text>
+<text x="572" y="487" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ since?: number</text>
+<rect x="360" y="600" width="220" height="104" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="360.7" y="600.7" width="218.6" height="49.3" rx="6" fill="#222b30"/>
+<text x="470" y="615" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«interface»</text>
+<text x="470" y="634" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Issue</text>
+<line x1="360" y1="650" x2="580" y2="650" stroke="#8cc5a4" stroke-width="1.2"/>
+<text x="372" y="667" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ level: 'error' | 'warn'</text>
+<text x="372" y="687" font-size="13" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">+ msg: string</text>
+<rect x="20" y="660" width="140" height="44" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="20.7" y="660.7" width="138.6" height="33.3" rx="6" fill="#222b30"/>
+<text x="90" y="677" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">OracleDialect</text>
+<line x1="20" y1="694" x2="160" y2="694" stroke="#8cc5a4" stroke-width="1.2"/>
+<rect x="180" y="660" width="140" height="44" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="180.7" y="660.7" width="138.6" height="33.3" rx="6" fill="#222b30"/>
+<text x="250" y="677" font-size="15" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">MySqlDialect</text>
+<line x1="180" y1="694" x2="320" y2="694" stroke="#8cc5a4" stroke-width="1.2"/>
+<path d="M300,142 L560,142" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="549,136 560,142 549,148" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="300,142 309,148 318,142 309,136" fill="#a9bcb4" stroke="#a9bcb4" stroke-width="1.2"/>
+<path d="M690,244 L690,340" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="696,329 690,340 684,329" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M170,340 L170,244" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="164,255 170,244 176,255" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M300,380 L560,380" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="549,374 560,380 549,386" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="300,380 309,386 318,380 309,374" fill="#14191b" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M300,474 L470,474 L470,600" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="476,589 470,600 464,589" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M90,660 L90,625 L170,625 L170,498" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="170,498 162,512 178,512" fill="#14191b" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M250,660 L250,625 L170,625" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="326" y="126" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">1</text>
+<text x="530" y="126" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">0..*</text>
+<rect x="397.7" y="146.9" width="64.6" height="22.2" rx="4" fill="#14191b"/>
+<text x="430" y="158" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">columns</text>
+<rect x="695" y="281.25" width="159.99999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="700" y="292" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">type = TypeSpec.name</text>
+<rect x="175" y="281.25" width="45" height="21.5" rx="4" fill="#14191b"/>
+<text x="180" y="292" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«use»</text>
+<text x="326" y="364" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">1</text>
+<text x="542" y="364" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">*</text>
+<rect x="405.5" y="384.9" width="49" height="22.2" rx="4" fill="#14191b"/>
+<text x="430" y="396" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">types</text>
+<rect x="475" y="503.25" width="66" height="21.5" rx="4" fill="#14191b"/>
+<text x="480" y="514" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«create»</text>
+</svg>

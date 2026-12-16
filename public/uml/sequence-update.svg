@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="940" viewBox="0 0 1050 940" role="img" aria-label="循序圖：覆蓋範本（PUT）與版本衝突">
+<title>循序圖：覆蓋範本（PUT）與版本衝突</title>
+<rect x="0.5" y="0.5" width="1049" height="939" rx="12" fill="#14191b" stroke="#33403f"/>
+<line x1="90" y1="74" x2="90" y2="920" stroke="#6f8f82" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="260" y1="74" x2="260" y2="920" stroke="#6f8f82" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="430" y1="74" x2="430" y2="920" stroke="#6f8f82" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="600" y1="74" x2="600" y2="920" stroke="#6f8f82" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="770" y1="74" x2="770" y2="920" stroke="#6f8f82" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="940" y1="74" x2="940" y2="920" stroke="#6f8f82" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="50" y="20" width="80" height="58" fill="#14191b"/>
+<circle cx="90" cy="30" r="7" fill="none" stroke="#e6ebe7" stroke-width="1.5"/>
+<path d="M90,37 L90,54 M78,43 L102,43 M90,54 L81,66 M90,54 L99,66" fill="none" stroke="#e6ebe7" stroke-width="1.5"/>
+<text x="90" y="78" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Member</text>
+<rect x="205" y="27" width="110" height="44" rx="6" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="260" y="49" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Editor</text>
+<rect x="372.88" y="27" width="114.24000000000002" height="44" rx="6" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="430" y="49" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">templateApi</text>
+<rect x="545" y="27" width="110" height="44" rx="6" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="600" y="49" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Controller</text>
+<rect x="715" y="27" width="110" height="44" rx="6" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="770" y="49" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Service</text>
+<path d="M892,33 L892,65 A48,9 0 0 0 988,65 L988,33" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<ellipse cx="940" cy="33" rx="48" ry="9" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="940" y="54" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Oracle</text>
+<path d="M92,134 L258,134" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="258,134 247,129 247,139" fill="#a9bcb4"/>
+<path d="M262,180 L428,180" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="428,180 417,175 417,185" fill="#a9bcb4"/>
+<path d="M432,226 L598,226" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="598,226 587,221 587,231" fill="#a9bcb4"/>
+<path d="M602,272 L768,272" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="768,272 757,267 757,277" fill="#a9bcb4"/>
+<path d="M772,312 L804,312 L804,334 L773,334" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="773,334 784,339 784,329" fill="#a9bcb4"/>
+<path d="M772,380 L938,380" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polygon points="938,380 927,375 927,385" fill="#a9bcb4"/>
+<path d="M938,426 L772,426" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="783,432 772,426 783,420" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M768,512 L602,512" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="613,518 602,512 613,506" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M598,558 L432,558" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="443,564 432,558 443,552" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M428,604 L262,604" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="273,610 262,604 273,598" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M258,650 L92,650" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="103,656 92,650 103,644" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M768,734 L602,734" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="613,740 602,734 613,728" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M598,780 L432,780" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="443,786 432,780 443,774" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M428,826 L262,826" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="273,832 262,826 273,820" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M258,872 L92,872" fill="none" stroke="#a9bcb4" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="103,878 92,872 103,866" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<rect x="28" y="456" width="974" height="446" rx="4" fill="none" stroke="#e0b878" stroke-width="1.2"/>
+<path d="M28,478 L68,478 L76,470 L76,456" fill="#1a2124" stroke="#e0b878" stroke-width="1.2"/>
+<text x="50" y="467" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e0b878" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">alt</text>
+<line x1="28" y1="684" x2="1002" y2="684" stroke="#e0b878" stroke-width="1.1" stroke-dasharray="7 5"/>
+<rect x="101.25" y="111.25" width="147.5" height="21.5" rx="4" fill="#14191b"/>
+<text x="175" y="122" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">1. save() 覆蓋原範本</text>
+<rect x="246.25000000000003" y="157.25" width="197.49999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="345" y="168" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">2. update(1024, def, v=3)</text>
+<rect x="427.5" y="203.25" width="174.99999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="515" y="214" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">3. PUT /templates/1024</text>
+<rect x="578.75" y="249.25" width="212.49999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="685" y="260" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">4. update(user, id, req, 3)</text>
+<rect x="775" y="289.25" width="129.99999999999997" height="21.5" rx="4" fill="#14191b"/>
+<text x="780" y="300" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">5. canEdit(user)</text>
+<rect x="771.25" y="357.25" width="167.49999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="855" y="368" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">6. UPDATE … WHERE v=3</text>
+<rect x="823.75" y="403.25" width="62.5" height="21.5" rx="4" fill="#14191b"/>
+<text x="855" y="414" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">7. rows</text>
+<rect x="612.5" y="489.25" width="144.99999999999997" height="21.5" rx="4" fill="#14191b"/>
+<text x="685" y="500" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">8. VersionConflict</text>
+<rect x="423.75" y="535.25" width="182.49999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="515" y="546" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">9. 412 VERSION_CONFLICT</text>
+<rect x="276.25" y="581.25" width="137.49999999999997" height="21.5" rx="4" fill="#14191b"/>
+<text x="345" y="592" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">10. ConflictError</text>
+<rect x="86.25" y="627.25" width="177.5" height="21.5" rx="4" fill="#14191b"/>
+<text x="175" y="638" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">11. 重新載入或另存新範本？</text>
+<rect x="620" y="711.25" width="129.99999999999997" height="21.5" rx="4" fill="#14191b"/>
+<text x="685" y="722" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">12. Template(v4)</text>
+<rect x="435" y="757.25" width="159.99999999999994" height="21.5" rx="4" fill="#14191b"/>
+<text x="515" y="768" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">13. 200 OK, ETag "4"</text>
+<rect x="272.5" y="803.25" width="144.99999999999997" height="21.5" rx="4" fill="#14191b"/>
+<text x="345" y="814" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">14. { version: 4 }</text>
+<rect x="111.25" y="849.25" width="127.5" height="21.5" rx="4" fill="#14191b"/>
+<text x="175" y="860" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">15. 顯示「已儲存」</text>
+<rect x="81" y="456.25" width="84.99999999999999" height="21.5" rx="4" fill="#14191b"/>
+<text x="86" y="467" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#e0b878" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">[rows = 0]</text>
+<rect x="33" y="684.25" width="84.99999999999999" height="21.5" rx="4" fill="#14191b"/>
+<text x="38" y="695" font-size="12.5" text-anchor="start" dominant-baseline="central" fill="#e0b878" font-weight="400" font-family="Consolas, Menlo, 'Courier New', monospace">[rows = 1]</text>
+</svg>

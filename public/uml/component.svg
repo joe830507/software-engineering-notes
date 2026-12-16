@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="750" viewBox="0 0 1060 750" role="img" aria-label="元件圖：SQL 產生器 v1.1">
+<title>元件圖：SQL 產生器 v1.1</title>
+<rect x="0.5" y="0.5" width="1059" height="749" rx="12" fill="#14191b" stroke="#33403f"/>
+<rect x="20" y="30" width="480" height="330" rx="10" fill="#1a2124" stroke="#6f8f82" stroke-width="1.2"/>
+<path d="M20,56 L315.04,56 L323.04,48 L323.04,30 " fill="none" stroke="#6f8f82" stroke-width="1.2"/>
+<text x="32" y="43" font-size="14" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«subsystem» Browser（GitHub Pages）</text>
+<rect x="45" y="80" width="200" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="219" y="88" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="215" y="92" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="215" y="100" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="137" y="99" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="137" y="117" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">AppShell</text>
+<rect x="275" y="80" width="200" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="449" y="88" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="445" y="92" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="445" y="100" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="367" y="99" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="367" y="117" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">ToolRegistry</text>
+<rect x="45" y="180" width="200" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="219" y="188" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="215" y="192" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="215" y="200" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="137" y="199" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="137" y="217" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">generate</text>
+<rect x="275" y="180" width="200" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="449" y="188" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="445" y="192" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="445" y="200" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="367" y="199" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="367" y="217" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">OracleTableGenerator</text>
+<rect x="275" y="280" width="200" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="449" y="288" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="445" y="292" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="445" y="300" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="367" y="299" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="367" y="317" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">templateApi</text>
+<path d="M245,108 L275,108" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="264,102 275,108 264,114" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M375,136 L375,180" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="381,169 375,180 369,169" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M275,208 L245,208" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="256,214 245,208 256,202" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M375,236 L375,280" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="381,269 375,280 369,269" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<rect x="590" y="220" width="450" height="430" rx="10" fill="#1a2124" stroke="#6f8f82" stroke-width="1.2"/>
+<path d="M590,246 L833.5200000000002,246 L841.5200000000002,238 L841.5200000000002,220 " fill="none" stroke="#6f8f82" stroke-width="1.2"/>
+<text x="602" y="233" font-size="14" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«subsystem» template-service</text>
+<rect x="620" y="280" width="180" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="774" y="288" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="770" y="292" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="770" y="300" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="702" y="299" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="702" y="317" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">api</text>
+<rect x="620" y="400" width="180" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="774" y="408" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="770" y="412" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="770" y="420" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="702" y="419" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="702" y="437" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">application</text>
+<rect x="620" y="540" width="180" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="774" y="548" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="770" y="552" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="770" y="560" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="702" y="559" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="702" y="577" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">domain</text>
+<rect x="840" y="540" width="180" height="56" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="994" y="548" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="990" y="552" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="990" y="560" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="922" y="559" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«component»</text>
+<text x="922" y="577" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">infra</text>
+<path d="M710,336 L710,400" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="716,389 710,400 704,389" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M710,456 L710,540" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="716,529 710,540 704,529" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M840,568 L800,568" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<polyline points="811,574 800,568 811,562" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M545.00,295.00 A13,13 0 0 0 545.00,321.00" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<circle cx="545" cy="308" r="7" fill="#14191b" stroke="#8cc5a4" stroke-width="1.4"/>
+<path d="M475,308 L532,308" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M552,308 L620,308" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<rect x="800" y="50" width="220" height="64" rx="6" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<rect x="994" y="58" width="16" height="20" fill="none" stroke="#8cc5a4" stroke-width="1.1"/><rect x="990" y="62" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/><rect x="990" y="70" width="8" height="4" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.1"/>
+<text x="902" y="73" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«external»</text>
+<text x="902" y="91" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Company SSO</text>
+<path d="M750.00,69.00 A13,13 0 0 0 750.00,95.00" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<circle cx="750" cy="82" r="7" fill="#14191b" stroke="#8cc5a4" stroke-width="1.4"/>
+<path d="M445,280 L445,260 L530,260 L530,82 L737,82" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M757,82 L800,82" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M907.00,165.00 A13,13 0 0 0 933.00,165.00" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<circle cx="920" cy="165" r="7" fill="#14191b" stroke="#8cc5a4" stroke-width="1.4"/>
+<path d="M800,308 L920,308 L920,178" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M920,158 L920,114" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M855,679 L855,725 A75,9 0 0 0 1005,725 L1005,679" fill="#1e2a28" stroke="#8cc5a4" stroke-width="1.4"/>
+<ellipse cx="930" cy="679" rx="75" ry="9" fill="#222b30" stroke="#8cc5a4" stroke-width="1.4"/>
+<text x="930" y="697.575" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">«database»</text>
+<text x="930" y="716.4250000000001" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#e6ebe7" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Oracle 19c</text>
+<path d="M943.00,630.00 A13,13 0 0 0 917.00,630.00" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<circle cx="930" cy="630" r="7" fill="#14191b" stroke="#8cc5a4" stroke-width="1.4"/>
+<path d="M930,596 L930,617" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<path d="M930,637 L930,670" fill="none" stroke="#a9bcb4" stroke-width="1.4"/>
+<text x="545" y="278" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">Templates API</text>
+<text x="545" y="338" font-size="12" text-anchor="middle" dominant-baseline="central" fill="#93a29c" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">REST + JWT</text>
+<text x="640" y="64" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">OIDC</text>
+<text x="942" y="165" font-size="13" text-anchor="start" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">JWKS</text>
+<text x="908" y="630" font-size="13" text-anchor="end" dominant-baseline="central" fill="#b0dcc4" font-weight="400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif">JDBC</text>
+</svg>
