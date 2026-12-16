@@ -143,7 +143,7 @@ export default function NotePage() {
     )
   }
   // 規格文件範例可切換成 Word 版面，方便貼到 Word
-  const wordable = group === 'examples' && slug.startsWith('spec/')
+  const wordable = group === 'examples' && /^(spec|uml)\//.test(slug)
   return (
     <article className="note">
       {wordable && <ViewSwitch view={view} onChange={setView} />}
