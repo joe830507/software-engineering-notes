@@ -819,6 +819,167 @@ public class AnnouncementSearchRepository {
 >
 > **補充**：上面的 `(:category IS NULL OR category = :category)` 寫法在查詢非常大時可能讓 CBO 比較難直接吃進 `FILTER BY category`；若追求極致效能，實務上建議依是否有傳 `category` 動態組出兩版固定 SQL（仍然全程使用 bind variable）。
 
+### MyBatis 範例（XML Mapper + 動態條件）
+
+如果專案用的是 MyBatis，其實**比固定 SQL 更適合 Oracle Text**——因為可以直接用 `<if>` 動態省略沒填的條件（例如沒填 `category` 就不加 `category = ...`），讓 CBO 更容易用上 `FILTER BY`；也能避免在沒填關鍵字時誤呼叫 `CONTAINS` 或 `SCORE(1)`。
+
+#### 1. Mapper 介面（`AnnouncementMapper.java`）
+
+```java
+package com.example.demo.mapper;
+
+import java.time.LocalDate;
+import java.util.List;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+@Mapper
+public interface AnnouncementMapper {
+
+  record SearchRow(
+      long id,
+      String title,
+      String category,
+      LocalDate publishedAt,
+      int score,
+      String snippet) {}
+
+  List<SearchRow> search(
+      @Param("queryExpr") String queryExpr,
+      @Param("category") String category,
+      @Param("fromDate") LocalDate fromDate,
+      @Param("toDate") LocalDate toDate,
+      @Param("sort") String sort,
+      @Param("offset") int offset,
+      @Param("limit") int limit);
+}
+```
+
+#### 2. XML Mapper（`src/main/resources/mapper/AnnouncementMapper.xml`）
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.AnnouncementMapper">
+
+  <select id="search" resultType="com.example.demo.mapper.AnnouncementMapper$SearchRow">
+    SELECT id,
+           title,
+           category,
+           published_at,
+           <choose>
+             <!-- 沒有 CONTAINS(..., 1) 時不能寫 SCORE(1)，否則 Oracle 會報 ORA-29908 -->
+             <when test="queryExpr != null and queryExpr != ''">
+               SCORE(1) AS score,
+               CTX_DOC.SNIPPET(
+                 index_name => 'IDX_EX_ANN_FTS',
+                 textkey    => ROWIDTOCHAR(ROWID),
+                 text_query => #{queryExpr, jdbcType=VARCHAR},
+                 starttag   => '[[H]]',
+                 endtag     => '[[/H]]',
+                 separator  => ' ... '
+               ) AS snippet
+             </when>
+             <otherwise>
+               0    AS score,
+               NULL AS snippet
+             </otherwise>
+           </choose>
+    FROM ex_announcements
+    <where>
+      status = 'PUBLISHED'
+
+      <if test="queryExpr != null and queryExpr != ''">
+        AND <![CDATA[ CONTAINS(search_dummy, #{queryExpr, jdbcType=VARCHAR}, 1) > 0 ]]>
+      </if>
+
+      <if test="category != null and category != ''">
+        AND category = #{category, jdbcType=VARCHAR}
+      </if>
+
+      <if test="fromDate != null">
+        AND <![CDATA[ published_at >= #{fromDate, jdbcType=DATE} ]]>
+      </if>
+
+      <if test="toDate != null">
+        AND <![CDATA[ published_at < #{toDate, jdbcType=DATE} ]]>
+      </if>
+    </where>
+
+    <!-- 排序一律用白名單，絕不能寫 ORDER BY ${sort} -->
+    <choose>
+      <when test="queryExpr != null and queryExpr != '' and sort != 'latest'">
+        ORDER BY SCORE(1) DESC, published_at DESC, id DESC
+      </when>
+      <otherwise>
+        ORDER BY published_at DESC, id DESC
+      </otherwise>
+    </choose>
+
+    OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+  </select>
+
+</mapper>
+```
+
+#### 3. Service 層呼叫（`AnnouncementSearchService.java`）
+
+```java
+package com.example.demo.service;
+
+import com.example.demo.mapper.AnnouncementMapper;
+import com.example.demo.mapper.AnnouncementMapper.SearchRow;
+import java.time.LocalDate;
+import java.util.List;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AnnouncementSearchService {
+
+  private final AnnouncementMapper announcementMapper;
+
+  public AnnouncementSearchService(AnnouncementMapper announcementMapper) {
+    this.announcementMapper = announcementMapper;
+  }
+
+  public List<SearchRow> search(
+      String rawKeyword,
+      String category,
+      LocalDate fromDate,
+      LocalDate toDate,
+      String sort,
+      int page,
+      int size) {
+
+    // 沿用上一節的 buildContainsQuery()：把 "}" 轉成 "}}" 並用 "{...}" 包起來
+    String queryExpr = buildContainsQuery(rawKeyword);
+    int safeSize = Math.min(Math.max(size, 1), 100);
+    int safeOffset = Math.max(page, 0) * safeSize;
+
+    return announcementMapper.search(
+        queryExpr,
+        category,
+        fromDate,
+        toDate,
+        sort,
+        safeOffset,
+        safeSize);
+  }
+}
+```
+
+#### MyBatis + Oracle Text 四個最容易踩的坑
+
+1. **一律用 `#{queryExpr}`，禁用 `${queryExpr}`**：`${}` 是字串拼接，會有 SQL Injection 風險；`#{}` 才是 `PreparedStatement` 綁定參數。也不要在 XML 裡用 `concat('{', #{kw}, '}')` 硬包，因為使用者輸入包含 `}` 時沒有做 `}}` 轉義，一樣會爆 `DRG-50901`。
+2. **`CONTAINS` 與 `SCORE(1)` 要成對出現**：只要 `WHERE` 裡沒放 `CONTAINS(..., 1)`（例如使用者清空搜尋框），`SELECT` 跟 `ORDER BY` 就**不能**寫 `SCORE(1)`，否則會報 `ORA-29908: missing primary invocation for ancillary operator`。上面用 `<choose>` 同時控制這兩處就能避免。
+3. **XML 裡的 `>`、`<` 記得包 `<![CDATA[ ... ]]>`**：特別是 `CONTAINS(...) > 0` 和日期條件 `>=` / `<`，忘了包會直接在啟動解析 XML 時報錯。
+4. **設定 `map-underscore-to-camel-case: true` 與 `jdbc-type-for-null: 'NULL'`**：`published_at` 才能自動對應到 `publishedAt`；傳入 `null` 參數給 Oracle 時也不會因型別不明報錯（詳見「MyBatis 基礎」筆記）。若使用 Java `record` 當 `resultType`，記得確認 MyBatis 版本支援 record 建構子對應（3.5.10+）且 `SELECT` 欄位順序與 `record` 欄位順序一致（或改用傳統 POJO / `<resultMap>` 最保險）。
+
+> **補充**：`CTX_DOC.SNIPPET` 在 SQL 環境下回傳的是 `VARCHAR2`（上限 4000 bytes），直接對應 Java `String` 即可；`CTX_DOC.MARKUP` 才回傳 `CLOB`。
+
 ### 詞彙切分與查詢結果對照範例
 
 假設資料表有這兩筆文字：
