@@ -222,7 +222,10 @@ export const navigation: NavGroup[] = [
           { slug: 'sql/style-theory', title: '寫法風格與關聯模型理論' },
         ],
       },
-      { slug: 'oracle', title: 'Oracle' },
+      {
+        title: 'Oracle',
+        children: [{ slug: 'oracle/full-text-search', title: '全文檢索（Oracle 19c）' }],
+      },
       { slug: 'postgresql', title: 'PostgreSQL' },
       { slug: 'mysql', title: 'MySQL' },
       {
