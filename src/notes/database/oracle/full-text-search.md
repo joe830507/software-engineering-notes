@@ -1055,6 +1055,113 @@ public class AnnouncementSearchService {
 
 > **一句話驗收建議**：專案早期準備 50～100 筆真實資料（包含常見中文詞、產品型號、中英混寫、特殊符號），直接跑一次比較，就能在半小時內決定要用哪個 Lexer。
 
+## 舊表導入實務
+
+實務上最常見的情境，不是從零建新表，而是**「一張用了好幾年的舊表，今天想加全文檢索來搜地址、公司名稱、統一編號或備註」**。這類需求重點在於：**別改壞舊程式、別讓字典斷詞漏掉專有名詞、別在建索引時卡死線上系統。**
+
+### 方案比較：原表加欄位 vs 獨立搜尋表
+
+| 方案 | 做法 | 適合情境 | 留意風險 |
+| --- | --- | --- | --- |
+| **方案 A：原表加 `search_dummy`** | `ALTER TABLE` 加 `search_dummy CHAR(1) DEFAULT 'X' NOT NULL`，搭配 `MULTI_COLUMN_DATASTORE` + `BEFORE UPDATE` trigger | 舊表結構可異動、所有舊程式都明確列出欄位名 | 須先確認沒有 `INSERT INTO tbl VALUES (...)`（未列欄位名）或 `SELECT *` 綁死欄位的舊程式；DDL 仍建議離峰執行 |
+| **方案 B：獨立搜尋表（零侵入）** | 另開 `company_search(company_id PK, search_text ...)`，透過 trigger／排程／事件同步舊表資料，索引只建在新表 | 核心舊表**不能動**、不想影響舊系統寫入、或需先做**地址／公司名正規化** | 多一張表要維護同步一致性（做好歷史回填與定期筆數／異動核對） |
+
+> **常見迷思提醒**：有人會想「不加 `dummy` 欄，直接把 `CONTEXT` 索引掛在既有的 `company_name` 欄上」。技術上可行，但修改 `address` 時 trigger 必須碰觸 `:NEW.company_name := :OLD.company_name`；若舊表原本就有稽核紀錄、異動通知或其他 trigger 監聽 `company_name`，可能會**誤觸發舊邏輯**，因此通常不建議掛在業務欄位上。
+
+### 地址與公司名稱：斷詞與正規化
+
+地址與公司名稱和「文章／公告」的特性不同，直接套用 `CHINESE_LEXER` 常常漏搜：
+
+- **台灣地址**：如 `臺北市信義區松仁路100號5樓之2`、`臺中` vs `台中`、`三段` vs `3段`——字典斷詞容易切不好，使用者只打「信義松仁」或「松仁路100」就可能找不到。
+- **公司名稱**：新創公司名、生僻字、簡稱俗稱、英文縮寫（`ABC-123`）經常不在預設詞庫字典裡。
+
+**實務建議**：
+
+1. **優先測試 `CHINESE_VGRAM_LEXER` + `CTXSYS.EMPTY_STOPLIST`**：對地址片段、公司名、型號／統編的召回率遠比字典斷詞穩定，體感接近 `LIKE '%關鍵字%'`；索引較大、偶爾跨詞誤中時，只要多詞查詢改用 `AND` 串接即可拉高精準度。
+2. **在獨立搜尋表（或 `USER_DATASTORE`）順便做資料正規化**，並確保**查詢端套用同一套規則**：
+   - `臺` → `台`（統一 `臺北市` / `台北市`）
+   - 全形 → 半形（`TO_SINGLE_BYTE` 處理全形英數與全形空白，例：`１００` → `100`、`ＡＢＣ` → `ABC`）
+   - 合併多餘空白（`REGEXP_REPLACE`），視需求把「中文數字 ↔ 阿拉伯數字」（`三段` / `3段`）或公司簡稱一併拼進 `search_text`
+
+```sql
+-- 方案 B 範例：獨立搜尋表 + 正規化函式 + CHINESE_VGRAM_LEXER
+-- （以 AL32UTF8 為準；其他字元集使用 TO_SINGLE_BYTE 前請先實測）
+CREATE OR REPLACE FUNCTION normalize_search_text(p_text VARCHAR2)
+  RETURN VARCHAR2 DETERMINISTIC
+IS
+  v_text VARCHAR2(4000);
+BEGIN
+  IF p_text IS NULL THEN
+    RETURN NULL;
+  END IF;
+  -- 1. 異體字統一（臺 → 台）  2. 全形英數／空白轉半形  3. 收斂連續空白
+  v_text := TRANSLATE(p_text, '臺', '台');
+  v_text := TO_SINGLE_BYTE(v_text);
+  v_text := TRIM(REGEXP_REPLACE(v_text, '[[:space:]]+', ' '));
+  RETURN v_text;
+END;
+/
+
+CREATE TABLE company_search (
+  company_id   NUMBER         PRIMARY KEY,
+  search_text  VARCHAR2(4000) NOT NULL,
+  updated_at   DATE           DEFAULT SYSDATE NOT NULL
+);
+
+BEGIN
+  CTX_DDL.CREATE_PREFERENCE('lg_vgram_lexer', 'CHINESE_VGRAM_LEXER');
+END;
+/
+
+CREATE INDEX idx_company_search_fts
+  ON company_search(search_text)
+  INDEXTYPE IS CTXSYS.CONTEXT
+  PARAMETERS (
+    'LEXER    lg_vgram_lexer
+     STOPLIST CTXSYS.EMPTY_STOPLIST
+     SYNC (EVERY "SYSDATE+5/1440")'
+  );
+
+-- 寫入／回填時合併欄位並正規化（可加上公司別名／統編／地址）
+-- INSERT INTO company_search (company_id, search_text)
+-- SELECT id, normalize_search_text(company_name || ' ' || alias_name || ' ' || tax_id || ' ' || address)
+-- FROM legacy_companies;
+
+-- 查詢時輸入端也套用同一套正規化（實務上建議在後端完成正規化與跳脫，再以 bind variable 傳入）
+SELECT company_id, SCORE(1) AS score
+FROM company_search
+WHERE CONTAINS(search_text, :query_expr, 1) > 0
+ORDER BY SCORE(1) DESC
+FETCH FIRST 20 ROWS ONLY;
+```
+
+### 歷史大表安全上線步驟
+
+1. **先評估是不是真的需要**：如果舊表只有幾萬筆短欄位且查詢頻率不高，先實測原本 `LIKE '%...%'` 或前綴 B-tree 索引（`LIKE '台北%'`）是否已足夠；若是**幾十萬～數百萬筆**、或需要同時混搜「公司名 + 地址 + 統編 + 備註」，再導入 Oracle Text。
+2. **抽樣實測斷詞**：從舊表抽 50～100 筆真實公司名與地址，實測 `CHINESE_LEXER`、`CHINESE_VGRAM_LEXER`、`WORLD_LEXER` 的命中率與誤中率，避免盲上。
+3. **離峰安全建置歷史索引**：
+   - **方案 A**：Oracle 19c 支援 `CREATE INDEX ... ONLINE`（只有開始與結束瞬間短暫鎖表，建置期間仍允許 DML），建議搭配較大的 `MEMORY` 與 `SYNC (MANUAL)` 離峰跑，避免與白天尖峰搶 CPU / I/O；建完後確認同步機制與 trigger 已就位，再追平 `CTX_USER_PENDING`（參考下方 SQL）。
+   - **方案 B**：先啟動同步機制（或記下基準時間點）→ 分批把歷史資料回填進 `company_search` → 建好索引並 `SYNC_INDEX` 追平 → 再切換查詢流量（對舊表風險最低）。
+4. **雙軌比對後再切換**：拿一批真實查詢詞比對舊 `LIKE` 與新 `CONTAINS` 的結果差異與耗時，確認關鍵案例沒有漏搜，再把查詢 API 切過去（建議保留開關方便必要時退回）。
+
+```sql
+-- 方案 A 歷史大表線上建索引（ONLINE 放在 PARAMETERS 外面）
+CREATE INDEX idx_legacy_comp_fts
+  ON legacy_companies(search_dummy)
+  INDEXTYPE IS CTXSYS.CONTEXT
+  ONLINE
+  PARAMETERS (
+    'DATASTORE     lg_comp_ds
+     SECTION GROUP lg_comp_sec
+     LEXER         lg_vgram_lexer
+     STOPLIST      CTXSYS.EMPTY_STOPLIST
+     MEMORY        128M
+     SYNC (MANUAL)'
+  );
+
+-- 建置完補掛 trigger / 確認待處理佇列追平，再視寫入量調整為 SYNC (EVERY ...) 或定期排程
+```
+
 ## 監控、排錯與上線清單
 
 ### 常用監控與診斷 SQL
