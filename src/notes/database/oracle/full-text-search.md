@@ -29,7 +29,7 @@ Oracle Text 主要有四種索引，專案裡 90% 的情況會用 **`CONTEXT`**�
 | **`CONTEXT`** | 中大型文字、文章、公告、多欄位合併搜尋、PDF / Word 附件 | `CONTAINS()` | 預設不會（可設 `SYNC (ON COMMIT)` 或 `SYNC (EVERY ...)`） | **最常用，新專案首選** |
 | **`CTXCAT`** | 短文字欄位（商品名稱、標籤），常混搭價格、分類等條件 | `CATSEARCH()` | 會（寫入當下即時更新） | 19c 仍完整支援；但新版（26ai 起）官方已棄用，改推 `CONTEXT` + 自動 `SYNC` |
 | **`CTXRULE`** | 文件分類 / 路由（反過來拿「規則表」去比對一篇文章該歸哪類） | `MATCHES()` | 視設定而定 | 用在自動貼標籤、通知派送等少見場景 |
-| **JSON Search Index** | 對 JSON 欄位做全文關鍵字與路徑搜尋（底層也是 Oracle Text） | `JSON_TEXTCONTAINS()` | 預設不會（可設 `SYNC`） | 適合資料結構不固定的 JSON 欄位 |
+| **JSON Search Index** | 對 JSON 欄位做全文關鍵字與路徑搜尋（底層也是 Oracle Text） | `JSON_TEXTCONTAINS()` | 預設會（`SYNC (ON COMMIT)`，可改 `MANUAL` / `EVERY`） | 適合資料結構不固定的 JSON 欄位 |
 
 **一句話建議**：只要是新專案，除非你在做文件分類規則引擎（`CTXRULE`）或純 JSON 搜尋，否則一律從 **`CONTEXT`** 開始評估。
 
@@ -70,9 +70,9 @@ WHERE parameter IN ('NLS_CHARACTERSET', 'NLS_NCHAR_CHARACTERSET');
 
 ```sql
 -- 由 DBA 執行（假設應用 schema 是 APP_USER）
-GRANT CTXAPP TO APP_USER;             -- 可使用 CTX_DDL 建立斷詞偏好、同步/最佳化索引
-GRANT EXECUTE ON CTXSYS.CTX_DDL TO APP_USER;  -- 若專案規範不想直接給角色，可單獨授權
-GRANT EXECUTE ON CTXSYS.CTX_DOC TO APP_USER;  -- 需要摘要（SNIPPET）或高亮（HIGHLIGHT）時加開
+GRANT CTXAPP TO APP_USER;             -- 角色已含常用 CTX_* 套件與建立 preference 權限
+GRANT EXECUTE ON CTXSYS.CTX_DDL TO APP_USER;  -- 不想給角色，或在 definer's rights 預存程序／trigger 內呼叫時需直接授權
+GRANT EXECUTE ON CTXSYS.CTX_DOC TO APP_USER;  -- 需要摘要（SNIPPET）或高亮（HIGHLIGHT）時直接授權（同上）
 
 -- 只有在索引有使用 SYNC (EVERY "...") 排程同步時才需要（底層走 Oracle Scheduler）
 GRANT CREATE JOB TO APP_USER;
@@ -139,7 +139,7 @@ ORDER BY SCORE(1) DESC;
 | Lexer 名稱 | 白話原理 | 索引大小 | 建索引速度 | 查詢精準度與召回 | 停用詞支援 | 適用情境 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **`CHINESE_LEXER`** | 用**詞庫字典**把句子切成真正的詞（例如「差旅 / 報帳 / 系統」） | 較小 | 較慢（要做語意切詞） | 精準度高、回應快；但字典沒收錄的新名詞或專有名詞可能切壞 | 支援 | **一般繁中文章、公告、知識庫首選** |
-| **`CHINESE_VGRAM_LEXER`** | 不靠字典，用**字元切塊（N-gram / 雙字切分）**暴力建立索引 | 較大 | 較快 | 不會漏掉新名詞/料號/縮寫，召回率高；但偶爾會命中「跨詞誤中」的結果 | 不適用標準停用詞過濾 | 專有名詞很多、字典常切壞、或希望行為接近 `LIKE '%詞%'` 的情境 |
+| **`CHINESE_VGRAM_LEXER`** | 不靠字典，用**字元切塊（N-gram / 雙字切分）**暴力建立索引 | 較大 | 較快 | 不會漏掉新名詞/料號/縮寫，召回率高；但偶爾會命中「跨詞誤中」的結果 | 效果有限（非真實詞切分，不建議依賴） | 專有名詞很多、字典常切壞、或希望行為接近 `LIKE '%詞%'` 的情境 |
 | **`WORLD_LEXER`** | **自動偵測語系**，同一欄位混有繁中、簡中、英文、日文、韓文都能自動切 | 中等 | 中等 | 多語系混排表現好；不需額外建一個「語言代碼欄位」 | 支援 | **中英日韓混寫、國際化多語系內容**（建議資料庫為 `AL32UTF8` / `UTF8`） |
 
 **白話選型口訣**：
@@ -161,7 +161,10 @@ ORDER BY SCORE(1) DESC;
 - 若想過濾掉常見無意義的中文詞（使用 `CHINESE_LEXER` 時）→ 自訂一個 Stoplist。
 
 ```sql
--- 先刪再建的習慣寫法（正式環境請配合 migration 腳本，不要誤刪使用中的 preference）
+-- 如需重建既有 preference / stoplist（且已無索引引用），先執行：
+--   EXEC CTX_DDL.DROP_PREFERENCE('app_zh_lexer');
+--   EXEC CTX_DDL.DROP_STOPLIST('app_zh_stoplist');
+-- 正式環境請配合 migration 腳本，不要誤刪使用中的 preference
 BEGIN
   -- 1. 中文斷詞偏好（使用字典斷詞；若需要大小寫區分再加設 mixed_case_ASCII7）
   CTX_DDL.CREATE_PREFERENCE('app_zh_lexer', 'CHINESE_LEXER');
@@ -229,16 +232,16 @@ FETCH FIRST 20 ROWS ONLY;
 
 - **大括號 `{ }`**（最常用）：把整段文字包起來，裡面的符號和保留字通通當一般文字看待。
   - 例：`{high-voltage}`、`{OR}`、`{C++}`
-  - **如果文字本身就含有右大括號 `}`**：在 `{ }` 裡面要**寫成兩個 `}}`**（例如 `abc}def` → `{abc}}def}`），否則第一個 `}` 會提早結束跳脫區間。
+  - **如果文字本身就含有反斜線 `\` 或右大括號 `}`**：在 `{ }` 裡面仍要依序處理——先把 **`\` 寫成 `\\`**，再把 **`}` 寫成 `}}`**（例如 `abc}def` → `{abc}}def}`、`C:\temp` → `{C:\\temp}`），否則 `\` 可能被當作逃逸字元、第一個 `}` 會提早結束跳脫區間。
 - **反斜線 `\`**：適合在 `{ }` 外面跳脫緊接在後面的單一字元（`\\` 代表一個字面上的反斜線）。
   - 例：`XY\&Z`
 
 **實務安全原則（防報錯 + 防查詢語法注入）**：
 
 1. **一定要用 Bind Variable（參數綁定）**：絕對不要用字串拼接把使用者輸入直接組進 SQL。
-2. **先處理使用者輸入裡的右大括號 `}`（置換成 `}}`）**：否則使用者輸入一個 `}` 就能提早跳出你的 `{ ... }` 包裝。
+2. **先處理使用者輸入裡的 `\`（置換成 `\\`）與右大括號 `}`（置換成 `}}`）**：否則使用者輸入 `\` 或 `}` 可能干擾跳脫解析或提早跳出 `{ ... }` 包裝。
 3. **空白輸入不要丟進 `CONTAINS`**：傳空字串 `''` 會直接報錯 `DRG-50901`。
-4. **再決定你要怎麼組查詢**：把每個空白切開的詞各自把 `}` 換成 `}}` 後包進 `{}`，再用 `AND`（或 `ACCUM`）串起來（完整 Java 實作見「完整實戰範例」分頁）。
+4. **再決定你要怎麼組查詢**：把每個空白切開的詞各自先做 `\` → `\\`、`}` → `}}` 後包進 `{}`，再用 `AND`（或 `ACCUM`）串起來（完整 Java 實作見「完整實戰範例」分頁）。
 
 ```sql
 -- ❌ 危險：使用者輸入 "foo - bar"、"OR"、"test}" 就會爆 DRG-50901
@@ -260,21 +263,29 @@ ORDER BY SCORE(1) DESC;
 使用者搜完之後，通常會想在結果列表看到「**命中前後的一小段文字，而且關鍵字加粗顯示**」（像 Google 搜尋結果一樣）。Oracle Text 內建 `CTX_DOC.SNIPPET` 可以幫你做這件事。
 
 ```sql
--- 方法 A：直接傳 ROWID（預設 key type 就是 ROWID）
+-- 方法 A：內層先完成排序與 FETCH FIRST，外層再算 SNIPPET（預設 key type 就是 ROWID）
 SELECT id,
        title,
+       score,
        CTX_DOC.SNIPPET(
          index_name => 'IDX_ARTICLES_CONTENT',
-         textkey    => ROWIDTOCHAR(ROWID),
+         textkey    => rid,
          text_query => :query_expr,
          starttag   => '<mark>',
          endtag     => '</mark>',
          separator  => ' ... '
        ) AS snippet
-FROM articles_demo
-WHERE CONTAINS(content, :query_expr, 1) > 0
-ORDER BY SCORE(1) DESC
-FETCH FIRST 20 ROWS ONLY;
+FROM (
+  SELECT id,
+         title,
+         ROWIDTOCHAR(ROWID) AS rid,
+         SCORE(1) AS score
+  FROM articles_demo
+  WHERE CONTAINS(content, :query_expr, 1) > 0
+  ORDER BY SCORE(1) DESC
+  FETCH FIRST 20 ROWS ONLY
+)
+ORDER BY score DESC;
 ```
 
 如果你習慣傳主鍵（PK）而不是 `ROWID`，要先在該 session 設定：
@@ -289,7 +300,7 @@ END;
 
 > **安全性提醒（XSS）**：如果原文來自使用者輸入，`SNIPPET` 吐出的片段裡可能原本就含 `<script>` 等 HTML！不要直接用 `dangerouslySetInnerHTML` / `v-html` 渲染到畫面上。較安全的做法是：
 > 1. `starttag` / `endtag` 用不會跟原文衝突的特殊標記（例如 `[[H]]` / `[[/H]]`），回傳給前端後先當純文字做 HTML escape（或交給框架文字節點渲染），再把標記切開包成 `<mark>` 元件。
-> 2. 確保 `:query_expr` 已經跳脫，且先用 `FETCH FIRST 20 ROWS ONLY` 限制筆數後再呼叫 `SNIPPET`（`SNIPPET` 是逐列計算，對幾萬筆都算會很慢）。
+> 2. 確保 `:query_expr` 已經跳脫，並用內層子查詢先 `FETCH FIRST 20 ROWS ONLY` 限制筆數後再於外層呼叫 `SNIPPET`（避免最佳化器沒走 `STOPKEY` 時對幾萬筆都先算一次摘要）。外層記得補上相同的 `ORDER BY` 確保回傳順序穩定。
 
 ### 混合查詢優化：FILTER BY 與 ORDER BY
 
@@ -429,7 +440,7 @@ CREATE INDEX idx_docs_file_blob
 Oracle 19c 支援直接對存有 JSON 的 `CLOB` / `VARCHAR2` / `BLOB`（加上 `IS JSON` 約束）建立 **JSON Search Index**，底層同樣是 Oracle Text。
 
 ```sql
--- 預設等同於 SEARCH_ON TEXT_VALUE 與 DATAGUIDE ON
+-- 預設等同於 SEARCH_ON TEXT_VALUE、DATAGUIDE ON 與 SYNC (ON COMMIT)
 CREATE SEARCH INDEX idx_orders_json
   ON orders_json(payload)
   FOR JSON;
@@ -496,7 +507,7 @@ ALTER INDEX idx_articles_fts REBUILD PARAMETERS ('REPLACE METADATA TRANSACTIONAL
 BEGIN
   CTX_DDL.CREATE_PREFERENCE('app_storage', 'BASIC_STORAGE');
   CTX_DDL.SET_ATTRIBUTE('app_storage', 'STAGE_ITAB', 'TRUE');
-  -- 18c / 19c 支援背景自動合併優化
+  -- 19c 預設已為 TRUE（顯式寫出方便閱讀；若 STAGE_ITAB_MAX_ROWS 設為 0 則不支援開啟）
   CTX_DDL.SET_ATTRIBUTE('app_storage', 'STAGE_ITAB_AUTO_OPT', 'TRUE');
 END;
 /
@@ -514,7 +525,7 @@ CREATE INDEX idx_articles_fts
   );
 ```
 
-- **19c 注意事項**：啟用 `STAGE_ITAB` 且併發寫入 / sync 很頻繁時，要確保 `UNDO` tablespace 與 `UNDO_RETENTION` 足夠，避免出現 `ORA-08176`（consistent read failure）。
+- **19c 注意事項**：啟用 `STAGE_ITAB` 且併發寫入 / sync 很頻繁時，官方文件建議確保 `UNDO` tablespace 與 `UNDO_RETENTION` 足夠，避免出現 `ORA-08176`（consistent read failure；本質是查詢遇到未產生可用 rollback/undo 的變更，與 `ORA-01555` undo 過期不同）。若仍偶發，可錯開大量 sync 與長查詢或於應用層重試。
 
 **解法 2：排程呼叫 `CTX_DDL.OPTIMIZE_INDEX`**
 
@@ -525,7 +536,7 @@ BEGIN
   CTX_DDL.OPTIMIZE_INDEX(
     idx_name => 'IDX_ARTICLES_FTS',
     optlevel => 'FULL',   -- 'FAST' | 'FULL' | 'REBUILD'
-    maxtime  => 60        -- 最多跑 60 分鐘就先停（可避免卡到白天尖峰，設 NULL 代表跑到完）
+    maxtime  => 60        -- 主要搭配 FULL，最多跑 60 分鐘就先停（可避免卡到白天尖峰，設 NULL 代表跑到完）
   );
 END;
 /
@@ -535,7 +546,7 @@ END;
 | --- | --- | --- | --- | --- |
 | **`FAST`** | 會 | **不會** | 較輕量 | 平日短暫維護 |
 | **`FULL`** | 會 | 會 | 中～高 | 定期（如每週離峰）排程，可搭 `maxtime` 分批做完 |
-| **`REBUILD`** | 整個 `$I` 重建到最緊密 | 會 | 最高 | 索引極度肥大碎片化、大批量刪改後 |
+| **`REBUILD`** | 整個 `$I` 重建到最緊密 | 會 | 最高 | 索引極度肥大碎片化、大批量刪改後（內部會建暫存觸發器擷取異動，需有 `CREATE TRIGGER` 權限） |
 
 ### 背後的 DR$ 資料表與維運禁忌
 
@@ -604,7 +615,7 @@ END;
 /
 
 -- =====================================================
--- Step 3：建立 CONTEXT 索引（含 FILTER BY / ORDER BY 與定期同步）
+-- Step 3：建立 CONTEXT 索引（含 FILTER BY / ORDER BY；示範用 MANUAL，正式環境可改 EVERY）
 -- 備註：使用 SYNC (EVERY ...) 需有 CREATE JOB 權限；測試環境也可改 SYNC (MANUAL)
 -- =====================================================
 CREATE INDEX idx_ex_ann_fts
@@ -661,25 +672,34 @@ BEGIN
 END;
 /
 
--- 5-1. 混合查詢：關鍵字 + 結構化過濾 + 相關度優先排序 + 安全佔位符摘要
+-- 5-1. 混合查詢：內層先完成全文過濾、排序與分頁，外層再算安全佔位符摘要
 SELECT id,
        title,
        category,
        published_at,
-       SCORE(1) AS score,
+       score,
        CTX_DOC.SNIPPET(
          index_name => 'IDX_EX_ANN_FTS',
-         textkey    => ROWIDTOCHAR(ROWID),
+         textkey    => rid,
          text_query => '{報帳}',
          starttag   => '[[H]]',
          endtag     => '[[/H]]',
          separator  => ' ... '
        ) AS snippet
-FROM ex_announcements
-WHERE CONTAINS(search_dummy, '{報帳}', 1) > 0
-  AND status = 'PUBLISHED'
-ORDER BY SCORE(1) DESC, published_at DESC
-FETCH FIRST 20 ROWS ONLY;
+FROM (
+  SELECT id,
+         title,
+         category,
+         published_at,
+         ROWIDTOCHAR(ROWID) AS rid,
+         SCORE(1) AS score
+  FROM ex_announcements
+  WHERE CONTAINS(search_dummy, '{報帳}', 1) > 0
+    AND status = 'PUBLISHED'
+  ORDER BY SCORE(1) DESC, published_at DESC
+  FETCH FIRST 20 ROWS ONLY
+)
+ORDER BY score DESC, published_at DESC;
 
 -- 5-2. 標題加權：命中標題分數放大 5 倍，內文命中也有分數
 SELECT id, title, SCORE(1) AS score
@@ -728,6 +748,8 @@ WHERE CONTAINS(search_dummy, '{緊急停機}', 1) > 0;
 後端串接 Oracle Text 時，最關鍵的三件事：**轉換使用者輸入避免 `DRG-50901`、使用 Bind Variable、避免 `SNIPPET` 造成 XSS**。以下以 Spring Boot 3.2+ 的 `JdbcClient` 為例：
 
 ```java
+package com.example.demo.repository;
+
 import java.sql.Types;
 import java.util.Arrays;
 import java.util.List;
@@ -749,16 +771,16 @@ public class AnnouncementSearchRepository {
   /**
    * 把使用者輸入轉成安全的 Oracle Text 查詢字串：
    * 1. 依空白切成多個詞
-   * 2. 詞內若有 '}'，依 Oracle Text 規則轉成 '}}'
+   * 2. 先將 '\' 轉成 '\\'，再將 '}' 轉成 '}}'
    * 3. 每個詞包進 '{...}'，再用 ' AND '（或改用 ' ACCUM ' 提高召回）串起來
    */
-  static String buildContainsQuery(String rawInput) {
+  public static String buildContainsQuery(String rawInput) {
     if (rawInput == null || rawInput.isBlank()) {
       return "";
     }
     return Arrays.stream(rawInput.trim().split("\\s+"))
         .filter(token -> !token.isEmpty())
-        .map(token -> "{" + token.replace("}", "}}") + "}")
+        .map(token -> "{" + token.replace("\\", "\\\\").replace("}", "}}") + "}")
         .collect(Collectors.joining(" AND "));
   }
 
@@ -773,21 +795,30 @@ public class AnnouncementSearchRepository {
         SELECT id,
                title,
                category,
-               SCORE(1) AS score,
+               score,
                CTX_DOC.SNIPPET(
                  index_name => 'IDX_EX_ANN_FTS',
-                 textkey    => ROWIDTOCHAR(ROWID),
+                 textkey    => rid,
                  text_query => :queryExpr,
                  starttag   => '[[H]]',
                  endtag     => '[[/H]]',
                  separator  => ' ... '
                ) AS snippet
-        FROM ex_announcements
-        WHERE CONTAINS(search_dummy, :queryExpr, 1) > 0
-          AND status = 'PUBLISHED'
-          AND (:category IS NULL OR category = :category)
-        ORDER BY SCORE(1) DESC, published_at DESC
-        FETCH FIRST :limit ROWS ONLY
+        FROM (
+          SELECT id,
+                 title,
+                 category,
+                 published_at,
+                 ROWIDTOCHAR(ROWID) AS rid,
+                 SCORE(1) AS score
+          FROM ex_announcements
+          WHERE CONTAINS(search_dummy, :queryExpr, 1) > 0
+            AND status = 'PUBLISHED'
+            AND (:category IS NULL OR category = :category)
+          ORDER BY SCORE(1) DESC, published_at DESC
+          FETCH FIRST :limit ROWS ONLY
+        )
+        ORDER BY score DESC, published_at DESC
         """;
 
     return jdbcClient.sql(sql)
@@ -813,6 +844,7 @@ public class AnnouncementSearchRepository {
 | `報帳 差旅` | `{報帳} AND {差旅}` | 多關鍵字預設都要出現（若希望「中任一詞也排出來」，把 ` AND ` 改成 ` ACCUM `） |
 | `C++ high-voltage` | `{C++} AND {high-voltage}` | `+` 和 `-` 是 Oracle Text 運算符號，包進 `{}` 後不會報 `DRG-50901` |
 | `a}b OR c` | `{a}}b} AND {OR} AND {c}` | `}` 轉成 `}}` 避免逃出跳脫區間；保留字 `OR` 也會被當一般文字 |
+| `C:\temp a\}b` | `{C:\\temp} AND {a\\}}b}` | 先將 `\` 轉成 `\\`，再將 `}` 轉成 `}}`，避免反斜線干擾解析 |
 | `"   "`（全空白） | `""`（不呼叫 `CONTAINS`） | 避免傳空字串給 `CONTAINS` 觸發 `DRG-50901` |
 
 > **前端高亮提示**：後端回傳的 `snippet` 含 `[[H]]...[[/H]]` 純文字標記，前端（React / Vue）不要用 `dangerouslySetInnerHTML` / `v-html`；只要用正規表達式依 `[[H]]` 與 `[[/H]]` 切段，命中的那段用 `<mark>{text}</mark>` 輸出、其他段落維持純文字節點，就能**同時有高亮效果又免疫 XSS**。
@@ -870,13 +902,12 @@ public interface AnnouncementMapper {
            title,
            category,
            published_at,
+           score,
            <choose>
-             <!-- 沒有 CONTAINS(..., 1) 時不能寫 SCORE(1)，否則 Oracle 會報 ORA-29908 -->
              <when test="queryExpr != null and queryExpr != ''">
-               SCORE(1) AS score,
                CTX_DOC.SNIPPET(
                  index_name => 'IDX_EX_ANN_FTS',
-                 textkey    => ROWIDTOCHAR(ROWID),
+                 textkey    => rid,
                  text_query => #{queryExpr, jdbcType=VARCHAR},
                  starttag   => '[[H]]',
                  endtag     => '[[/H]]',
@@ -884,42 +915,65 @@ public interface AnnouncementMapper {
                ) AS snippet
              </when>
              <otherwise>
-               0    AS score,
                NULL AS snippet
              </otherwise>
            </choose>
-    FROM ex_announcements
-    <where>
-      status = 'PUBLISHED'
+    FROM (
+      SELECT id,
+             title,
+             category,
+             published_at,
+             ROWIDTOCHAR(ROWID) AS rid,
+             <choose>
+               <!-- 沒有 CONTAINS(..., 1) 時不能寫 SCORE(1)，否則 Oracle 會報 ORA-29908 -->
+               <when test="queryExpr != null and queryExpr != ''">
+                 SCORE(1) AS score
+               </when>
+               <otherwise>
+                 0 AS score
+               </otherwise>
+             </choose>
+      FROM ex_announcements
+      <where>
+        status = 'PUBLISHED'
 
-      <if test="queryExpr != null and queryExpr != ''">
-        AND <![CDATA[ CONTAINS(search_dummy, #{queryExpr, jdbcType=VARCHAR}, 1) > 0 ]]>
-      </if>
+        <if test="queryExpr != null and queryExpr != ''">
+          AND <![CDATA[ CONTAINS(search_dummy, #{queryExpr, jdbcType=VARCHAR}, 1) > 0 ]]>
+        </if>
 
-      <if test="category != null and category != ''">
-        AND category = #{category, jdbcType=VARCHAR}
-      </if>
+        <if test="category != null and category != ''">
+          AND category = #{category, jdbcType=VARCHAR}
+        </if>
 
-      <if test="fromDate != null">
-        AND <![CDATA[ published_at >= #{fromDate, jdbcType=DATE} ]]>
-      </if>
+        <if test="fromDate != null">
+          AND <![CDATA[ published_at >= #{fromDate, jdbcType=DATE} ]]>
+        </if>
 
-      <if test="toDate != null">
-        AND <![CDATA[ published_at < #{toDate, jdbcType=DATE} ]]>
-      </if>
-    </where>
+        <if test="toDate != null">
+          AND <![CDATA[ published_at < #{toDate, jdbcType=DATE} ]]>
+        </if>
+      </where>
 
-    <!-- 排序一律用白名單，絕不能寫 ORDER BY ${sort} -->
+      <!-- 排序一律用白名單，絕不能寫 ORDER BY ${sort} -->
+      <choose>
+        <when test="queryExpr != null and queryExpr != '' and sort != 'latest'">
+          ORDER BY SCORE(1) DESC, published_at DESC, id DESC
+        </when>
+        <otherwise>
+          ORDER BY published_at DESC, id DESC
+        </otherwise>
+      </choose>
+
+      OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+    )
     <choose>
       <when test="queryExpr != null and queryExpr != '' and sort != 'latest'">
-        ORDER BY SCORE(1) DESC, published_at DESC, id DESC
+        ORDER BY score DESC, published_at DESC, id DESC
       </when>
       <otherwise>
         ORDER BY published_at DESC, id DESC
       </otherwise>
     </choose>
-
-    OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
   </select>
 
 </mapper>
@@ -929,6 +983,8 @@ public interface AnnouncementMapper {
 
 ```java
 package com.example.demo.service;
+
+import static com.example.demo.repository.AnnouncementSearchRepository.buildContainsQuery;
 
 import com.example.demo.mapper.AnnouncementMapper;
 import com.example.demo.mapper.AnnouncementMapper.SearchRow;
@@ -954,7 +1010,7 @@ public class AnnouncementSearchService {
       int page,
       int size) {
 
-    // 沿用上一節的 buildContainsQuery()：把 "}" 轉成 "}}" 並用 "{...}" 包起來
+    // 沿用上一節的 buildContainsQuery()：先將 "\" 轉成 "\\"、再將 "}" 轉成 "}}" 並用 "{...}" 包起來
     String queryExpr = buildContainsQuery(rawKeyword);
     int safeSize = Math.min(Math.max(size, 1), 100);
     int safeOffset = Math.max(page, 0) * safeSize;
@@ -1043,12 +1099,12 @@ END;
 | 剛 `INSERT` 完立刻搜不到 | 索引還沒 `SYNC` | 查 `CTX_USER_PENDING`；確認 `SYNC` 設定（手動就跑 `CTX_DDL.SYNC_INDEX`，要即時就評估 `SYNC (ON COMMIT)` / `TRANSACTIONAL`） |
 | 搜中文一筆都查不到 | 忘記設中文 Lexer，用了預設的 `BASIC_LEXER` | 重建索引並指定 `CHINESE_LEXER`、`CHINESE_VGRAM_LEXER` 或 `WORLD_LEXER` |
 | 搜某個專有名詞 / 產品代號找不到 | `CHINESE_LEXER` 字典切詞沒切開，或被停用詞濾掉 | 檢查 `STOPLIST`（可改 `EMPTY_STOPLIST` 測試）；若屬新詞/代號問題，評估改用 `CHINESE_VGRAM_LEXER` |
-| 搜 `C++`、`A-B`、`OR` 噴 `DRG-50901` | 使用者輸入含保留字或特殊符號，沒跳脫 | 後端先處理 `\`、`{`、`}`，把詞包進 `{ ... }` 並用 bind variable 傳入 |
+| 搜 `C++`、`A-B`、`OR` 噴 `DRG-50901` | 使用者輸入含保留字或特殊符號，沒跳脫 | 後端先將 `\` 轉 `\\`、`}` 轉 `}}`，再把每個詞包進 `{ ... }` 並用 bind variable 傳入 |
 | 多欄位 `UPDATE` 標題後搜不到新標題 | 沒更新掛索引的 `dummy` 欄位 | 加 `BEFORE UPDATE OF ...` trigger，執行 `:NEW.search_dummy := :OLD.search_dummy;` |
 | 設了 `MULTI_COLUMN_DATASTORE` + `ADD_FIELD_SECTION`，但一般搜尋搜不到 | `visible` 參數忘了設 `TRUE`（預設 `FALSE`） | 重建 section group 設 `visible => TRUE`，並重建索引 |
 | `SYNC (EVERY ...)` 一直沒自動同步 | 帳號缺少 `CREATE JOB` 權限，或 Scheduler job 失敗 | 確認 `CREATE JOB` 權限，檢查 `USER_SCHEDULER_JOBS` / `USER_SCHEDULER_JOB_RUN_DETAILS` |
 | 查詢隨時間越來越慢、索引越來越肥 | 頻繁 sync 產生 `$I` 碎片，或刪改資料沒清 | 定期跑 `CTX_DDL.OPTIMIZE_INDEX(..., 'FULL')`；高頻寫入環境啟用 `STAGE_ITAB` + `STAGE_ITAB_AUTO_OPT` |
-| `STAGE_ITAB` 環境報 `ORA-08176` | 高併發寫入 + sync 導致 UNDO 不足 | 請 DBA 調整 `UNDO` tablespace 與 `UNDO_RETENTION` |
+| `STAGE_ITAB` 環境報 `ORA-08176` | 高併發寫入 + sync / 內部重組導致查詢遇缺乏可用 undo 的變更 | 依官方建議確認 `UNDO` tablespace 與 `UNDO_RETENTION` 足夠；錯開大量 sync 與長查詢或重試 |
 | `CTX_DOC.SNIPPET` 報找不到文件 | 傳的是 PK 但沒設 `CTX_DOC.SET_KEY_TYPE('PRIMARY_KEY')` | 改傳 `ROWIDTOCHAR(ROWID)`，或先在 session 呼叫 `SET_KEY_TYPE('PRIMARY_KEY')` |
 
 ### 專案上線前檢查清單
@@ -1057,7 +1113,7 @@ END;
 - [ ] **權限最小化**：已確認 `CTXAPP` / `CTX_DDL`（以及需要時的 `CTX_DOC`、`CREATE JOB`）。
 - [ ] **實測中文斷詞**：用真實資料測試常見詞、專有名詞、中英混排，決定 `CHINESE_LEXER` / `CHINESE_VGRAM_LEXER` / `WORLD_LEXER` 與 `STOPLIST`。
 - [ ] **多欄位確認**：若有 `MULTI_COLUMN_DATASTORE`，確認 `ADD_FIELD_SECTION(..., visible => TRUE)` 且已加上 `BEFORE UPDATE OF ...` trigger，實測 `INSERT` / `UPDATE` / `DELETE` 三種情境。
-- [ ] **跳脫與防注入**：後端已對使用者輸入跳脫 `{}`、`\` 與保留字，並使用 bind variable。
+- [ ] **跳脫與防注入**：後端已對使用者輸入將 `\` 轉 `\\`、`}` 轉 `}}` 後包進 `{}` 隔離保留字，並使用 bind variable。
 - [ ] **XSS 防護**：若有使用 `CTX_DOC.SNIPPET` 高亮，前端不會直接將未跳脫的原文當 HTML 渲染。
 - [ ] **同步與碎片維護**：已決定 `SYNC` 策略（`EVERY` / `ON COMMIT` / `MANUAL`），高頻寫入評估 `STAGE_ITAB`，並排程 `OPTIMIZE_INDEX`（含 `maxtime`）。
 - [ ] **監控告警**：已把 `CTX_USER_PENDING` 堆積數量、`CTX_USER_INDEX_ERRORS` 新增錯誤、`USER_INDEXES.DOMIDX_STATUS` 納入檢查。

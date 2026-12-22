@@ -144,9 +144,16 @@ export default function NotePage() {
   }
   // 規格文件範例可切換成 Word 版面，方便貼到 Word
   const wordable = group === 'examples' && /^(spec|uml)\//.test(slug)
+  const downloadFile =
+    group === 'database' && slug === 'oracle/full-text-search' ? 'oracle-19c-full-text-search.md' : undefined
   return (
     <article className="note">
-      {wordable && <ViewSwitch view={view} onChange={setView} />}
+      {(wordable || downloadFile) && (
+        <div className="note-toolbar">
+          {wordable ? <ViewSwitch view={view} onChange={setView} /> : <span />}
+          {downloadFile && <DownloadMdButton md={md} filename={downloadFile} />}
+        </div>
+      )}
       {/* 以路徑當 key，換頁時 tab 狀態自動重置 */}
       {wordable && view === 'word' ? (
         <WordView key={`${group}/${slug}`} md={md} />
@@ -154,6 +161,25 @@ export default function NotePage() {
         <NoteView key={`${group}/${slug}`} md={md} />
       )}
     </article>
+  )
+}
+
+function DownloadMdButton({ md, filename }: { md: string; filename: string }) {
+  const download = () => {
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    URL.revokeObjectURL(url)
+  }
+  return (
+    <button type="button" className="download-md-btn" onClick={download}>
+      下載 Markdown (.md)
+    </button>
   )
 }
 

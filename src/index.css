@@ -291,6 +291,16 @@ a { color: var(--accent); }
   to { transform: translateX(0); }
 }
 
+/* ===== 筆記工具列與 Markdown 下載 ===== */
+.note-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+.note-toolbar .view-switch { margin: 0; }
+.download-md-btn {
+  padding: 6px 14px; border-radius: 9px; border: 1px solid var(--accent-line);
+  background: var(--accent-soft); color: var(--accent-strong);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.download-md-btn:hover { background: var(--accent); border-color: var(--accent); color: #0f1a14; }
+
 /* ===== 規格文件：網頁／Word 檢視切換 ===== */
 .view-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
 .view-switch button { padding: 5px 14px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; }
