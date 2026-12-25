@@ -96,6 +96,8 @@ Runnable consumer = () -> {
 
 ## CompletableFuture
 
+### 用法與陷阱
+
 把非同步任務串起來，不用阻塞等待結果，也可以組合多個任務、處理例外。
 
 ```java
@@ -131,3 +133,34 @@ CustomerView view = customerF
 - 沒有接 `exceptionally` 或 `handle`，例外會被吞掉。
 - `thenApply` 可能在完成前一個任務的執行緒或呼叫端的執行緒上執行，`thenApplyAsync` 會丟到執行緒池。
 - `get()` 拋 checked exception，`join()` 拋 unchecked 的 `CompletionException`。
+
+### 相依、並行與逾時
+
+載入一個頁面：訂單必須等使用者資料、廣告可以同時載入，而且廣告太慢時不等它。
+
+```java
+record Page(String user, List<String> orders, String ads) {}
+
+static Page loadPage(String userId, Executor io) {
+    var user   = CompletableFuture.supplyAsync(() -> slow("user-" + userId, 80), io);
+    var orders = user.thenCompose(u ->                        // 有先後相依：拿到 user 才能查訂單
+            CompletableFuture.supplyAsync(() -> List.of(u + "/o1", u + "/o2"), io));
+    var ads    = CompletableFuture.supplyAsync(() -> slow("ads", 3_000), io)
+            .completeOnTimeout("預設廣告", 200, TimeUnit.MILLISECONDS); // 非關鍵資料：逾時用預設值
+    return orders.thenCombine(ads, (o, a) -> new Page(user.join(), o, a)) // 兩邊都完成才合併
+            .orTimeout(2, TimeUnit.SECONDS)                   // 整體逾時：以 TimeoutException 失敗
+            .join();                                          // 失敗時拋 CompletionException
+}
+```
+
+廣告端設定為 3 秒才回應，實測整個頁面約 **0.2 秒**完成，顯示「預設廣告」。例外處理則用 `handle` 或 `exceptionally`：
+
+```java
+var safe = CompletableFuture.supplyAsync(() -> Integer.parseInt("x"), io)
+        .handle((value, ex) -> ex == null ? value : -1)   // 成功與失敗都會進來；ex 是 CompletionException
+        .join();                                          // -1
+```
+
+- 不傳 `Executor` 時使用 `ForkJoinPool.commonPool()`。它的執行緒是 daemon，**`main` 結束時程式不會等它們跑完**（《億級流量 Java 高並發與網路編程實戰》對此的描述相反，請以此為準）。
+- `allOf(...)` 本身不會阻塞，它回傳一個新的 `CompletableFuture<Void>`，要呼叫 `join()` 才會等待；各任務的結果也得從原本的 future 取得。
+- `orTimeout` 只讓 future 提早失敗，**不會停止背後執行中的任務**。底層的 HTTP / JDBC 呼叫仍要各自設定逾時。

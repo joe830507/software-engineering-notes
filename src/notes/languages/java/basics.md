@@ -1,7 +1,7 @@
 # 基礎語法
 
 > 範圍：語法、物件導向、字串、例外、集合、泛型、Lambda 與 Stream。並行、JVM、反射、序列化等主題在「進階」底下。
-> 版本以 Java 8 / 11 / 17 / 21 為主，有版本差異的地方會標出來。
+> 版本以 Java 8 / 11 / 17 / 21 / 25 為主，有版本差異的地方會標出來。
 
 
 ## 執行環境：JDK、JRE、JVM
@@ -15,7 +15,7 @@
 
 「一次編寫、到處執行」的原理：`.java` 經 `javac` 編譯成平台無關的 `.class`（bytecode），再由各平台的 JVM 解譯或 JIT 編譯成機器碼。
 
-Java 11 起不再單獨提供 JRE 下載，改用 `jlink` 依模組打包自己需要的精簡執行環境。
+Java 11 起不再單獨提供 JRE 下載，改用 `jlink` 依模組打包自己需要的精簡執行環境。命令列工具、發行版選型與 `jlink` 用法見[平台、編譯與模組化](#/languages/java/platform-modules)。
 
 
 
@@ -28,8 +28,8 @@ Java 11 起不再單獨提供 JRE 下載，改用 `jlink` 依模組打包自己�
 | `short` | 2 bytes | 0 | -32,768 ～ 32,767 |
 | `int` | 4 bytes | 0 | 約 ±21 億 |
 | `long` | 8 bytes | 0L | 約 ±9.2 × 10^18 |
-| `float` | 4 bytes | 0.0f | IEEE 754 單精度 |
-| `double` | 8 bytes | 0.0d | IEEE 754 雙精度 |
+| `float` | 4 bytes | 0.0f | IEEE 754 單精度，約 6～7 位有效數字 |
+| `double` | 8 bytes | 0.0d | IEEE 754 雙精度，約 15～16 位有效數字；不可用於金額 |
 | `char` | 2 bytes | `'\u0000'` | UTF-16 的一個 code unit |
 | `boolean` | 未規定 | false | |
 
@@ -38,6 +38,7 @@ Java 11 起不再單獨提供 JRE 下載，改用 `jlink` 依模組打包自己�
 - 預設值只適用於**成員變數和陣列元素**。區域變數沒有預設值，沒賦值就使用會編譯錯誤。
 - `char` 是 2 bytes，emoji 這類字元要用兩個 `char`（surrogate pair），所以 `"😀".length()` 是 2，要用 `codePointCount` 才是 1。
 - 整數溢位**不會拋例外**：`Integer.MAX_VALUE + 1` 會變成 `Integer.MIN_VALUE`。需要檢查時用 `Math.addExact`，溢位會拋 `ArithmeticException`。
+- 字面值可用底線分組：`1_000_000_000L`。`long` 要加 `L`、`float` 要加 `f`。
 
 ### `var`（Java 10）
 
@@ -46,6 +47,11 @@ Java 11 起不再單獨提供 JRE 下載，改用 `jlink` 依模組打包自己�
 ```java
 var list = new ArrayList<String>();   // 推斷為 ArrayList<String>
 ```
+
+除了一般區域變數，也能用在增強 `for` 的迴圈變數與 try-with-resources 的資源變數。
+
+- **好用法**：`var ordersByUser = new HashMap<String, List<Order>>();`，消除左右重複。
+- **壞用法**：`var result = service.compute();`，讀者看不出回傳型別。
 
 ### `final`
 
@@ -100,7 +106,8 @@ int count = map.get("k");   // key 不存在回傳 null，拆箱時 NPE
 
 - `Byte`、`Short`、`Long`、`Character`（0～127）也有快取，`Float`、`Double` 沒有。
 - 三元運算子也會拆箱：`Integer r = flag ? 1 : nullInteger;` 當 `flag` 為 false 時會 NPE。
-- 包裝類別之間的比較一律用 `equals`，不要用 `==`。
+- 包裝類別之間的比較一律用 `equals`（可能為 null 時用 `Objects.equals`），不要用 `==`。
+- 裝箱是編譯器的語法糖：`Integer n = 100` 變成 `Integer.valueOf(100)`，拆箱變成 `n.intValue()`。所以在大迴圈裡對 `Long` 做 `sum += i` 會產生大量垃圾物件，累加變數要用基本型別 `long`。
 
 
 
@@ -149,6 +156,12 @@ if (s != null && s.length() > 0) { }   // 正確
 -16 >>> 28 // 15（無號右移）
 1 << 33   // 2（int 位移量只取低 5 位）
 ```
+
+常見用途：
+
+- **權限旗標**：`READ = 1 << 0`、`WRITE = 1 << 1`，用 `|` 合併、`&` 檢查、`& ~FLAG` 清除。
+- **快速取模**：除數是 2 的次方時，`index = sequence & (size - 1)`，`HashMap` 與 Disruptor 的 `RingBuffer` 都這樣定位。
+- **`>>>`**：高位一律補 0，常用在雜湊擾動。
 
 ### 型別轉換
 

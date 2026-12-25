@@ -42,12 +42,16 @@ GC Roots 包含：
 
 | 回收器 | 特點 | 適用 |
 | --- | --- | --- |
-| Serial | 單執行緒、Stop-The-World | 小型應用 |
+| Serial | 單執行緒、Stop-The-World；Java 26 以前，可用 CPU 少於 2 顆或記憶體低於約 1792 MB 時 JVM 會自動選它 | 小型工具、極小容器 |
 | Parallel | 多執行緒、目標是吞吐量，**Java 8 預設** | 批次運算、不在意停頓 |
 | CMS | 並行標記清除，低停頓；有碎片、浮動垃圾問題 | **Java 9 廢棄、Java 14 移除** |
-| **G1** | 把堆積切成許多 Region，優先回收垃圾最多的 Region；可設定停頓目標；**Java 9 起預設** | 大部分伺服器應用 |
-| ZGC | 停頓時間在毫秒以下，幾乎不受堆積大小影響；Java 15 正式版；Java 21 推出分代模式，Java 23 起分代為預設 | 大堆積、對延遲非常敏感 |
-| Shenandoah | 和 ZGC 類似的低停頓回收器，由 Red Hat 開發 | 同上 |
+| **G1** | 把堆積切成許多 Region，優先回收垃圾最多的 Region；可設定停頓目標；**Java 9 起為伺服器級環境的預設，Java 27（JEP 523）起所有環境都預設** | 大部分伺服器應用 |
+| ZGC | 停頓時間在毫秒以下，幾乎不受堆積大小影響；Java 15 正式版；Java 21 推出分代模式，Java 23 起分代為預設，Java 24（JEP 490）移除非分代模式 | 大堆積、對延遲非常敏感 |
+| Shenandoah | 和 ZGC 類似的低停頓回收器，由 Red Hat 開發；Java 25（JEP 521）正式支援分代 | 同上 |
+
+啟用參數：`-XX:+UseSerialGC`、`-XX:+UseParallelGC`、`-XX:+UseG1GC`、`-XX:+UseZGC`；分代 Shenandoah 是 `-XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational`。
+
+> ⚠️ **小容器的 GC 陷阱**：把 Pod 限制在 1 CPU 或 1 GiB 記憶體，Java 26 以前的 JVM 會默默改用 Serial GC。本機以 `java -XX:ActiveProcessorCount=1 -XX:+PrintFlagsFinal -version` 實測 JDK 25，結果就是 `UseSerialGC=true`、`UseG1GC=false`。想用 G1 請明確加上 `-XX:+UseG1GC`，並用 `jcmd <pid> VM.flags` 確認實際生效的回收器。
 
 G1 的重點：
 

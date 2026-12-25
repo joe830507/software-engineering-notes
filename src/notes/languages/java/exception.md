@@ -23,6 +23,7 @@ Throwable
 
 - **Checked**：代表「呼叫端可以合理處理」的情況，例如檔案不存在。
 - **Unchecked**：通常代表程式錯誤，例如 null、參數錯誤。
+- 決策準則：呼叫端**有能力且應該主動恢復**（逾時可重試、設定檔不存在可套用預設值）才用 checked；程式邏輯錯誤、無效參數、當下無法恢復的故障用 unchecked。
 - Spring 把 `SQLException` 轉成 unchecked 的 `DataAccessException`，因為大部分情況呼叫端無法處理，強制 catch 只會產生一堆空的 catch。
 
 ## `final`、`finally`、`finalize`
@@ -76,3 +77,85 @@ try (Connection conn = ds.getConnection();
 ```
 
 如果 `try` 區塊拋出例外 A，`close()` 又拋出例外 B，最後拋出的是 **A**，B 被附加在 A 上，用 `A.getSuppressed()` 取得。舊式寫法在 `finally` 裡 close，B 會蓋掉 A，真正的原因就不見了。
+
+## 反樣式與替代方案
+
+《高生產力軟體開發實務》歸納的四種反樣式：
+1. **吞掉例外**：空的 `catch (Exception e) {}` 讓系統靜默損壞。
+2. **過度漠視**：到處 `catch (Exception e)` 把不同性質的錯誤混為一談。
+3. **過度具體**：為每一個表單欄位都定義一個 Checked Exception，導致方法簽章冗長難以維護。
+4. **用例外當正常流程控制**：建立例外需要擷取堆疊追蹤，效能開銷大且語意混亂。
+
+### 通知樣式（Notification）
+
+適合表單或批次輸入驗證：一次收集所有錯誤，而不是遇到第一個就拋例外。
+
+```java
+static class Notification {
+    private final List<String> errors = new ArrayList<>();
+    void addError(String msg) { errors.add(msg); }
+    boolean hasErrors() { return !errors.isEmpty(); }
+    List<String> getErrors() { return List.copyOf(errors); }
+}
+
+static Notification validateOrder(String sku, int qty) {
+    var note = new Notification();
+    if (sku == null || sku.isBlank()) note.addError("SKU 不可為空");
+    if (qty <= 0) note.addError("數量必須大於 0");
+    return note;
+}
+```
+
+### `Result<T>`
+
+讓預期內的領域錯誤成為**型別系統的一部分**，強迫呼叫端用窮盡 `switch` 處理成功與失敗：
+
+```java
+sealed interface Result<T> permits Result.Ok, Result.Err {
+    record Ok<T>(T value) implements Result<T> {}
+    record Err<T>(String error) implements Result<T> {}
+
+    default <R> Result<R> map(Function<T, R> fn) {
+        return switch (this) {
+            case Ok(T v) -> new Ok<>(fn.apply(v));
+            case Err(String e) -> new Err<>(e);
+        };
+    }
+}
+
+static Result<Integer> parsePort(String raw) {
+    try {
+        int p = Integer.parseInt(raw);
+        return (p >= 1 && p <= 65535) ? new Result.Ok<>(p) : new Result.Err<>("Port out of range: " + p);
+    } catch (NumberFormatException e) {
+        return new Result.Err<>("Invalid number: " + raw);
+    }
+}
+```
+
+## 堆疊與 `assert`
+
+### `StackWalker`（Java 9）
+
+`StackWalker` 採惰性走訪堆疊幀（Stack Frame），只截取你需要的深度，效能遠勝一次建構整串陣列：
+
+```java
+String topFrame = StackWalker.getInstance()
+        .walk(frames -> frames.findFirst().map(StackWalker.StackFrame::getMethodName).orElse("?"));
+```
+
+### `assert`
+
+`assert` 預設**不執行**，要加 `java -ea` 才會生效。所以它只能用來驗證內部假設，不能用來檢查外部輸入，也不能把有副作用的程式寫在裡面：
+
+```java
+static int withdraw(int balance, int money) {
+    if (money <= 0) throw new IllegalArgumentException("金額必須大於 0"); // 外部輸入：永遠用例外檢查
+    if (money > balance) throw new IllegalStateException("餘額不足");
+    int rest = balance - money;
+    assert rest >= 0 : "餘額不可能為負：" + rest;                      // 內部假設：只在 -ea 時檢查
+    return rest;
+}
+```
+
+適合使用的位置：方法結束前的後置條件、迴圈不變條件、「絕不會走到」的分支。測試環境務必開啟（Maven Surefire 預設就會加 `-ea`）。

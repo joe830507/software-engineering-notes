@@ -34,6 +34,8 @@ Java 8 用 Metaspace 取代 PermGen 的原因：HotSpot 的 PermGen 有容量上
 
 所以 `new Object()` 是 16 bytes。一個 `Integer` 也是 16 bytes，是 `int` 的 4 倍，這就是大量裝箱很浪費記憶體的原因。
 
+**Compact Object Headers** 把標頭從 12～16 bytes 壓縮成 8 bytes，物件密集的服務通常可省下 10%～20% 堆積記憶體。Java 25（JEP 519）用 `-XX:+UseCompactObjectHeaders` 開啟，Java 27（JEP 534）起預設啟用。
+
 ## 類別載入的過程
 
 1. **載入**：依完整類別名稱找到 `.class` 位元組，在 Metaspace 建立類別結構，在堆積建立對應的 `Class` 物件。
@@ -84,7 +86,7 @@ protected Class<?> loadClass(String name, boolean resolve) {
 
 打破雙親委派的情況：
 
-- **SPI（例如 JDBC）**：`DriverManager` 由 Bootstrap 載入，但資料庫驅動在 classpath 上 Bootstrap 看不到。解法是用**執行緒上下文類別載入器**（`Thread.getContextClassLoader()`）反過來請下層載入。
+- **SPI（例如 JDBC）**：`DriverManager` 由 Bootstrap 載入，但資料庫驅動在 classpath 上 Bootstrap 看不到。解法是用**執行緒上下文類別載入器**（`Thread.getContextClassLoader()`）反過來請下層載入。模組化程式則用 `uses` 與 `provides ... with` 宣告（見[平台、編譯與模組化](#/languages/java/platform-modules)）。
 - **Tomcat / WebLogic**：每個 Web 應用有自己的類別載入器，**優先載入自己 `WEB-INF` 裡的類別**，讓不同應用可以用不同版本的同一套函式庫。
 - **熱部署**：丟掉舊的類別載入器，用新的重新載入。
 - **OSGi**：網狀的類別載入結構。
