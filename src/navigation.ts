@@ -125,6 +125,90 @@ export const navigation: NavGroup[] = [
         ],
       },
       {
+        title: 'Python',
+        children: [
+          { slug: 'python/overview', title: '總覽與學習地圖' },
+          {
+            title: '基礎語法',
+            children: [
+              { slug: 'python/basics/interpreter', title: '直譯器與執行方式' },
+              { slug: 'python/basics/types', title: '數字、字串與串列' },
+              { slug: 'python/basics/first-program', title: '變數、print 與第一支程式' },
+              { slug: 'python/basics/control-flow', title: '條件判斷與迴圈' },
+              { slug: 'python/basics/functions', title: '函式' },
+              { slug: 'python/basics/exercises', title: '基礎語法練習' },
+            ],
+          },
+          {
+            title: '資料結構',
+            children: [
+              { slug: 'python/data/list', title: '串列進階' },
+              { slug: 'python/data/tuple-set-dict', title: '元組、集合與字典' },
+              { slug: 'python/data/looping', title: '迴圈技巧與比較規則' },
+              { slug: 'python/data/exercises', title: '資料結構練習' },
+            ],
+          },
+          {
+            title: '模組與環境',
+            children: [
+              { slug: 'python/modules/modules', title: '模組' },
+              { slug: 'python/modules/packages', title: '套件' },
+              { slug: 'python/modules/venv', title: '虛擬環境' },
+              { slug: 'python/modules/pip', title: 'pip 與 requirements.txt' },
+              { slug: 'python/modules/exercises', title: '模組與環境練習' },
+            ],
+          },
+          {
+            title: '輸入輸出與例外',
+            children: [
+              { slug: 'python/io/formatting', title: '輸出格式化' },
+              { slug: 'python/io/files-json', title: '檔案讀寫與 JSON' },
+              { slug: 'python/io/exceptions', title: '錯誤與例外' },
+              { slug: 'python/io/exercises', title: '輸入輸出與例外練習' },
+            ],
+          },
+          {
+            title: '物件導向',
+            children: [
+              { slug: 'python/oop/scope', title: '作用域與命名空間' },
+              { slug: 'python/oop/classes', title: '類別基礎' },
+              { slug: 'python/oop/inheritance', title: '繼承與進階特性' },
+              { slug: 'python/oop/iterators-generators', title: '疊代器與產生器' },
+              { slug: 'python/oop/exercises', title: '物件導向練習' },
+            ],
+          },
+          {
+            title: '標準函式庫',
+            children: [
+              { slug: 'python/stdlib/system-files', title: '系統、路徑與壓縮' },
+              { slug: 'python/stdlib/data', title: '正規表達式、日期與數學' },
+              { slug: 'python/stdlib/testing', title: '效能測量與測試' },
+              { slug: 'python/stdlib/advanced', title: '日誌、Decimal、執行緒與三大工具模組' },
+              { slug: 'python/stdlib/exercises', title: '標準函式庫練習' },
+            ],
+          },
+          {
+            title: '進階',
+            children: [
+              { slug: 'python/advanced/data-model', title: '資料模型與魔術方法' },
+              { slug: 'python/advanced/descriptors-decorators', title: '描述器與裝飾器' },
+              { slug: 'python/advanced/type-hints', title: '型別提示' },
+              { slug: 'python/advanced/installation', title: '安裝與直譯器管理' },
+              { slug: 'python/advanced/howto', title: '官方 HOWTO 導讀' },
+              { slug: 'python/advanced/exercises', title: '進階主題練習' },
+            ],
+          },
+          {
+            title: '附錄',
+            children: [
+              { slug: 'python/appendix/errors', title: '常見錯誤速查' },
+              { slug: 'python/appendix/checklist', title: '自我檢核清單' },
+              { slug: 'python/appendix/lookup', title: '模組選用與查文件' },
+            ],
+          },
+        ],
+      },
+      {
         title: 'Go',
         children: [
           { slug: 'go/overview', title: '總覽與環境準備' },
