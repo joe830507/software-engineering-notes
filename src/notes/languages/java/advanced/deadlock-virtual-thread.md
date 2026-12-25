@@ -1,4 +1,4 @@
-# 死結與虛擬執行緒
+# 死結、虛擬執行緒與 Scoped Values
 
 ## 死結
 
@@ -63,6 +63,33 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 1. **不要池化虛擬執行緒**：它很便宜，每個任務建一個就好。要限制並行數量（例如保護 DB）用 `Semaphore`，不是用執行緒池大小。
 2. **Pinning**：Java 21～23 中，虛擬執行緒在 `synchronized` 區塊內阻塞時，會「釘住」carrier thread 無法卸下，大量發生時吞吐量大幅下降。當時的建議是把長時間持有的 `synchronized` 改成 `ReentrantLock`。**Java 24（JEP 491）已解決 `synchronized` 的 pinning**。呼叫 native 方法時仍會 pinning。
-3. **ThreadLocal**：每個虛擬執行緒有自己的 ThreadLocal，數量龐大時，在 ThreadLocal 裡放大物件（例如快取）會吃掉大量記憶體。新的替代方案是 Scoped Values（Java 25 正式版）。
+3. **ThreadLocal**：每個虛擬執行緒有自己的 ThreadLocal，數量龐大時，在 ThreadLocal 裡放大物件（例如快取）會吃掉大量記憶體。新的替代方案是 Scoped Values（見下一個分頁）。
 4. **下游資源仍有上限**：虛擬執行緒可以開一百萬個，DB 連線池不會因此變大，要注意連線池耗盡和下游被打爆。
 5. Spring Boot 3.2 起可用 `spring.threads.virtual.enabled=true` 讓 Tomcat 用虛擬執行緒處理請求。
+6. 虛擬執行緒一律是 daemon 執行緒，也無法調整優先權。
+
+## Scoped Values（Java 25）
+
+在百萬條虛擬執行緒環境中，傳統 `ThreadLocal` 存在「可變性、忘記 `remove()` 導致記憶體洩漏、子執行緒繼承需複製整張表」三大痛點。**`ScopedValue` 採不可變綁定 + 詞法作用域自動釋放**：
+
+```java
+static final ScopedValue<String> REQUEST_ID = ScopedValue.newInstance();
+
+static String handleRequest(String id) throws Exception {
+    try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+        var future = executor.submit(() ->
+            ScopedValue.where(REQUEST_ID, id).call(() ->
+                // 在此動態作用域（含所有下游呼叫）內皆可安全讀取 REQUEST_ID.get()
+                // 離開 call() 後自動解除綁定，零洩漏風險！
+                "Handled req=" + REQUEST_ID.get()
+                + " on virtual=" + Thread.currentThread().isVirtual()
+            )
+        );
+        return future.get(5, TimeUnit.SECONDS);
+    }
+}
+```
+
+> ⚠️ **綁定不會跟著 `executor.submit()` 走**：若把 `where(...)` 寫在外層、`submit()` 寫在裡層，任務內的 `REQUEST_ID.isBound()` 會是 `false`（已實測），呼叫 `get()` 則拋 `NoSuchElementException`。所以上例是在**任務內部**才綁定。只有預覽中的 `StructuredTaskScope` 所 fork 的子執行緒會自動繼承綁定。
+
+> **Structured Concurrency（結構化並發）** 目前仍在持續演進預覽階段（Java 25～27 迭代中），其核心理念是將多支子任務的生命週期綁定在 `try (var scope = ...)` 區塊內——只要一個子任務失敗就自動取消同儕任務，杜絕「孤兒執行緒（Thread Leak）」。

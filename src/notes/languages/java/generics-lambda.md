@@ -41,6 +41,18 @@ void fill(List<? super Integer> list) {      // 可傳 List<Integer>、List<Numb
 }
 ```
 
+兩者合用就是經典的複製方法：
+
+```java
+// 經典通用複製方法：從 src 讀出（Producer），寫入 dest（Consumer）
+static <T> void copyAll(List<? extends T> src, List<? super T> dest) {
+    for (T item : src) {
+        dest.add(item);
+    }
+}
+// 可安全將 List<Integer> 複製進 List<Number> 或 List<Object>！
+```
+
 `List<Integer>` 不是 `List<Number>` 的子型別，否則就能把 `List<Integer>` 當成 `List<Number>` 再加入 `Double`，型別安全就被破壞了。陣列是協變的（`Integer[]` 是 `Number[]` 的子型別），所以會在執行時期才拋 `ArrayStoreException`。
 
 
@@ -63,14 +75,36 @@ void fill(List<? super Integer> list) {      // 可傳 List<Integer>、List<Numb
 | `Runnable` | `void run()` | 無參數無回傳 |
 | `Callable<V>` | `V call() throws Exception` | 可回傳、可拋 checked exception |
 
+四大家族都有基本型別特化（`IntConsumer`、`IntPredicate`、`ToIntFunction`…）與雙參數版本（`BiFunction`…），也能組合：
+
+- `Consumer`：`andThen`
+- `Predicate`：`and`、`or`、`negate`、`Predicate.not(...)`
+- `Function`：`andThen`（先自己再後面）、`compose`（先參數再自己）
+
 方法參考的四種形式：
 
-- `String::valueOf`：靜態方法
-- `str::length`：特定物件的方法
-- `String::length`：任意物件的方法
-- `ArrayList::new`：建構子
+| 種類 | 語法範例 | 等價 Lambda |
+| --- | --- | --- |
+| 靜態方法參考 | `Integer::parseInt` | `s -> Integer.parseInt(s)` |
+| 特定實例的方法參考 | `System.out::println` | `x -> System.out.println(x)` |
+| 任意物件的實例方法參考 | `String::toLowerCase` | `s -> s.toLowerCase()` |
+| 建構式 / 陣列參考 | `ArrayList::new`、`String[]::new` | `() -> new ArrayList<>()`、`n -> new String[n]` |
 
 Lambda 與匿名內部類別的差異：Lambda 的 `this` 指向外部類別；不會產生額外的 `.class` 檔；沒有自己的作用域，不能宣告和外部同名的區域變數。
+
+```java
+static class ThisDemo {
+    final String name = "outer";
+    Runnable lambda(List<String> out) {
+        return () -> out.add(this.getClass().getSimpleName());        // this = ThisDemo
+    }
+    Runnable anonymous(List<String> out) {
+        return new Runnable() {
+            public void run() { out.add(this.getClass().getName()); } // this = 匿名類別自己
+        };
+    }
+}
+```
 
 ### 為什麼只能用 effectively final 的變數
 
@@ -100,6 +134,8 @@ Map<String, BigDecimal> premiumByProduct = policies.stream()
 - 不要在 Stream 裡修改外部狀態（副作用）。
 - 邏輯太複雜時，寫回 for 迴圈反而清楚。
 
+`Collectors` 食譜、Stream Gatherers、平行串流與除錯技巧見[Stream 進階與函式式食譜](#/languages/java/stream-advanced)。
+
 ### Optional
 
 用在**方法回傳值**，明確告訴呼叫端「可能沒有結果」。不要用在欄位、方法參數、集合元素。
@@ -118,3 +154,9 @@ Policy p = repo.findByNo(no)
 不好的用法：`if (opt.isPresent()) { return opt.get(); }`（跟判斷 null 沒差別）、直接 `opt.get()`（空的時候拋 `NoSuchElementException`）。
 
 `orElse(createDefault())` 不管有沒有值，`createDefault()` **都會執行**；`orElseGet(() -> createDefault())` 只在沒值時才執行。
+
+其他要點：
+
+- **鏈式轉換用 `map` / `flatMap`**：若轉換函式本身回傳 `Optional<U>`，必須用 `flatMap` 避免產生 `Optional<Optional<U>>`。
+- **Java 9 三大增強**：`opt.or(() -> backupOpt)`（備援 Optional）、`opt.ifPresentOrElse(action, emptyAction)`、`opt.stream()`（在 `Stream<Optional<T>>` 中搭配 `.flatMap(Optional::stream)` 優雅濾掉空值）。
+- 確定空值就該拋例外時，用語意明確的 `orElseThrow()`（Java 10），不要用 `get()`。

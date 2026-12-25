@@ -48,8 +48,8 @@
 | `jmap -histo:live <pid>` | 各類別的實例數量和大小（**會觸發 Full GC**） |
 | `jmap -dump:live,format=b,file=heap.hprof <pid>` | 產生 heap dump（會暫停應用程式，大堆積要很久） |
 | `jstat -gcutil <pid> 1000` | 每秒印出各區使用率、GC 次數和耗時 |
-| `jcmd <pid> ...` | 新版整合工具：`Thread.print`、`GC.heap_dump`、`GC.class_histogram`、`VM.flags`、`JFR.start` |
-| **JFR + JMC** | Java Flight Recorder，低開銷的持續性能記錄，正式環境可用 |
+| `jcmd <pid> ...` | 新版整合工具：`Thread.print`、`GC.heap_info`、`GC.heap_dump`、`GC.class_histogram`、`VM.flags`、`JFR.start` |
+| **JFR + JMC** | Java Flight Recorder，低開銷（通常 <1%）的持續性能記錄，正式環境可用；Java 27 起可自動遮蔽敏感的環境變數與啟動參數 |
 | **Eclipse MAT** | 分析 heap dump，找出佔用最多記憶體的物件與 GC Root 路徑 |
 | **Arthas** | 阿里巴巴開源，線上即時診斷：看方法參數與回傳值、耗時、反編譯、熱更新 |
 | VisualVM | 圖形化監控 |

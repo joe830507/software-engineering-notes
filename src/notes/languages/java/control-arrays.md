@@ -18,7 +18,7 @@ static String grade(int score) {
 ```
 
 - 條件**由上往下**判斷，第一個成立的分支執行後就結束，其餘不再判斷。所以範圍條件要由嚴格排到寬鬆（上例若先寫 `score >= 60` 就永遠到不了 `A`）。
-- 只有一行時可以省略 `{}`，但**建議永遠加大括號**，避免之後加一行卻沒被包進分支。
+- 只有一行時可以省略 `{}`，但**建議永遠加大括號**，避免之後加一行卻沒被包進分支。Apple 2014 年的 `goto fail` 漏洞就是這樣來的：兩行縮排相同的 `goto fail;` 看似都屬於 `if`，第二行其實一定會執行，TLS 簽章驗證因此被整段跳過。
 - **`else` 永遠屬於最近的 `if`**（dangling else），縮排不影響語意：
 
 ```java
@@ -55,6 +55,23 @@ String name = switch (day) {
     case 2, 3, 4, 5, 6 -> "平日";
     default -> "未知";
 };
+```
+
+分支需要多行運算時，用區塊加 `yield` 產生值：
+
+```java
+static String level(int score) {
+    return switch (score / 10) {
+        case 10, 9 -> "A";
+        case 8     -> "B";
+        case 7     -> "C";
+        case 6     -> "D";
+        default    -> {                       // 需要多行運算時用區塊 + yield
+            String note = score < 0 ? "無效分數" : "不及格";
+            yield "E（" + note + "）";
+        }
+    };
+}
 ```
 
 傳統的 `case ...:` 寫法若忘記 `break`，會**繼續執行下一個分支**（fall-through），是常見 bug 來源。
@@ -100,6 +117,8 @@ for (int i = 0; i < 10; i++) {
     }
 }
 ```
+
+多數情況把迴圈抽成方法，找到時直接 `return` 會更清楚。
 
 
 ## 陣列

@@ -50,6 +50,50 @@ s1 == s7;  // true
 
 比較字串時 `"abc".equals(str)` 比 `str.equals("abc")` 安全，因為前者不會因為 `str` 是 null 而 NPE。
 
+## Text Blocks（Java 15）
+
+多行字串，適合 SQL、JSON、HTML 範本，會自動去除共同的前置縮排：
+
+```java
+String sql = """
+        SELECT id, name, amount
+        FROM orders
+        WHERE status = ?
+        ORDER BY created_at DESC
+        """;
+```
+
+## Unicode 與字元數
+
+像 `"😀"`（U+1F600）的 `length()` 是 **2**，因為它由兩個 `char`（代理對）組成，實際的字元數（code point）是 1。處理含 emoji 或罕見漢字的截斷與計數時：
+
+```java
+String s = "a😀";
+s.length();                          // 3
+s.codePointCount(0, s.length());     // 2
+s.substring(0, 2);                   // 切在代理對中間，得到壞掉的字元
+s.substring(0, s.offsetByCodePoints(0, 2));  // "a😀"：依 code point 截斷
+```
+
+## 正規表示式
+
+- **三種量詞模式**：貪婪（Greedy：`.*`）、懶惰/非貪婪（Reluctant：`.*?`）、佔有（Possessive：`.*+`，不回溯、可防 ReDoS）。
+- 重複執行的 Regex 應預編譯為 `private static final Pattern`，並善用命名群組 `(?<name>...)` 提高可讀性；Unicode 屬性支援 `\p{IsHan}`（漢字）、`\p{L}`（任意語言字母）。
+- 跳脫使用者輸入的純文字用 `Pattern.quote(input)` 與 `Matcher.quoteReplacement(rep)`。
+
+```java
+var matcher = Pattern.compile("(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})").matcher("2026-12-25");
+if (matcher.matches()) {
+    System.out.println(matcher.group("year") + "/" + matcher.group("month"));
+}
+```
+
+Java 的正規表示式採回溯引擎，樣式寫不好會造成災難性回溯（ReDoS）。避免 `(a+)+` 這類重疊的量詞，也不要用使用者輸入組成樣式。
+
+## 國際化（i18n）
+
+以 `Locale` + `ResourceBundle`（例如 `messages_zh_TW.properties`）+ `MessageFormat`，把多語系文案和程式碼分開。
+
 ## 金額為什麼不能用 `double`
 
 `double` 是二進位浮點數，很多十進位小數無法精確表示，`0.1 + 0.2` 得到 `0.30000000000000004`。金額要用 `BigDecimal`，或用 `long` 以「分」為單位。
@@ -72,6 +116,31 @@ BigDecimal.ONE.divide(new BigDecimal("3"), 2, RoundingMode.HALF_UP);  // 0.33
 // 4. 不可變，運算結果要接回來
 BigDecimal total = BigDecimal.ZERO;
 total = total.add(amount);
+```
+
+跨系統交換或當成 Map 的鍵之前，先用 `stripTrailingZeros()` 正規化，讓 `10.00` 與 `10` 相等。更好的做法是包成值物件，把規則鎖在建構子裡，不要到處傳 `BigDecimal` 加 `String`：
+
+```java
+static final class Money {
+    private final BigDecimal amount;
+    private final String currency;
+
+    Money(String amount, String currency) {
+        // stripTrailingZeros 確保 "10.00" 與 "10" 的 equals 與 hashCode 一致！
+        this.amount = new BigDecimal(amount).stripTrailingZeros();
+        this.currency = Objects.requireNonNull(currency).toUpperCase(Locale.ROOT);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof Money m && amount.equals(m.amount) && currency.equals(m.currency);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(amount, currency);
+    }
+}
 ```
 
 捨入模式：`HALF_UP` 是一般四捨五入；`HALF_EVEN` 是銀行家捨入；`UP` 無條件進位；`DOWN` 無條件捨去。用哪一種由業務規格決定。

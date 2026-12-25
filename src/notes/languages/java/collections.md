@@ -15,6 +15,15 @@ Map（不屬於 Collection）
 └── Hashtable（舊）
 ```
 
+| 類別 | 底層資料結構 | 查詢 | 插入/刪除 | 排序/順序 | 執行緒安全 | 關鍵內部機制 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ArrayList` | 動態陣列 | 索引 O(1) | 尾端均攤 O(1)、中間 O(n) | 插入順序 | 否 | 預設擴容 1.5 倍；已知大小建議指定初始容量 |
+| `ArrayDeque` | 環形陣列 | 首尾 O(1) | 首尾 O(1) | 雙端佇列 | 否 | 全面取代 `Stack` 與多數 `LinkedList` |
+| `HashMap` | 陣列 + 鏈結串列 + 紅黑樹 | 平均 O(1) | 平均 O(1) | 無序 | 否 | 負載因子 0.75；桶長度 ≥ 8 且表容量 ≥ 64 時轉紅黑樹防碰撞退化 |
+| `LinkedHashMap` | HashMap + 雙向鏈結串列 | 平均 O(1) | 平均 O(1) | 插入或存取順序 | 否 | `accessOrder=true` 可實作 LRU 快取（見[集合進階](#/languages/java/advanced/collections-advanced)） |
+| `TreeMap` | 紅黑樹 | O(log n) | O(log n) | 鍵自然排序 / `Comparator` | 否 | 支援範圍查詢（`subMap`/`ceilingKey`） |
+| `HashSet` / `TreeSet` | 內部委派給 `HashMap` / `TreeMap` | 同對應 Map | 同對應 Map | 不重複 | 否 | 元素必須正確實作 `equals`/`hashCode` 或 `Comparable` |
+
 ## ArrayList 與 LinkedList
 
 | | ArrayList | LinkedList |
@@ -74,11 +83,69 @@ policies.sort(Comparator.comparing(Policy::getIssueDate)
         .thenComparing(Policy::getPolicyNo, Comparator.nullsLast(Comparator.naturalOrder())));
 ```
 
-不要用 `return a - b;` 寫比較，數值很大或有負數時會溢位，要用 `Integer.compare(a, b)`。
+自然順序的 `compareTo` 可以直接委派給 `Comparator`：
+
+```java
+record Version(int major, int minor) implements Comparable<Version> {
+    private static final Comparator<Version> ORDER =
+            comparingInt(Version::major).thenComparingInt(Version::minor);
+    @Override public int compareTo(Version other) { return ORDER.compare(this, other); }
+}
+```
+
+以下改寫自《現代 Java：輕鬆解決 Java 8 與 9 的難題》的高爾夫排行榜案例，`Golfer` 是 `record Golfer(String first, String last, int score)`：
+
+```java
+var golfers = List.of(
+        new Golfer("Jack", "Nicklaus", 68), new Golfer("Tiger", "Woods", 70),
+        new Golfer("Tom", "Watson", 70),    new Golfer("Ty", "Webb", 68),
+        new Golfer("Bubba", "Watson", 70));
+
+var ranking = golfers.stream()
+        .sorted(comparingInt(Golfer::score)            // 先比桿數
+                .thenComparing(Golfer::last)           // 再比姓
+                .thenComparing(Golfer::first))         // 最後比名
+        .map(Golfer::first)
+        .toList();                                     // [Jack, Ty, Bubba, Tom, Tiger]
+
+var words = Arrays.asList("B", null, "A", "C");
+words.sort(nullsFirst(reverseOrder()));                // [null, C, B, A]
+```
+
+不要用 `return a - b;` 寫比較，數值很大或有負數時會溢位，要用 `Integer.compare(a, b)`。例如 `Integer.MIN_VALUE - 1` 會變成正數，誤判 `MIN_VALUE` 比 1 大。
+
+`compareTo` 應與 `equals` 一致。`BigDecimal` 是著名的例外：`2.0` 與 `2.00` 的 `compareTo` 為 0，但 `equals` 為 `false`，所以放進 `TreeSet` 只剩一個，放進 `HashSet` 卻有兩個。
+
+## `Iterable`：支援 for-each
+
+增強型 `for` 是語法糖，編譯後就是呼叫 `iterator()`、`hasNext()`、`next()`。只要實作 `Iterable` 就能使用：
+
+```java
+record IntRange(int from, int to) implements Iterable<Integer> {
+    @Override
+    public Iterator<Integer> iterator() {
+        return new Iterator<>() {
+            private int next = from;                       // 狀態放在 Iterator，不放在 Iterable
+            @Override public boolean hasNext() { return next < to; }
+            @Override public Integer next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                return next++;
+            }
+        };
+    }
+}
+```
+
+```java
+int total = 0;
+for (int n : new IntRange(1, 5)) total += n;           // 10；for-each 會呼叫 iterator()
+```
+
+走訪狀態一定要放在 `Iterator` 物件裡。如果放在 `Iterable` 本身，兩個巢狀迴圈同時走訪同一個物件就會互相干擾。
 
 ## fail-fast 與走訪時刪除
 
-`ArrayList`、`HashMap` 有 `modCount` 記錄結構修改次數，迭代器每次 `next()` 檢查是否被改過，被改過就拋 `ConcurrentModificationException`。單執行緒也會發生。
+`ArrayList`、`HashMap` 有 `modCount` 記錄結構修改次數，迭代器每次 `next()` 檢查是否被改過，被改過就拋 `ConcurrentModificationException`。單執行緒也會發生。這是盡力而為的偵錯機制，不能當作並行保護。
 
 ```java
 List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4));
@@ -130,3 +197,27 @@ var snapshot = List.copyOf(original);
 original.clear();       // snapshot 仍有一個元素
 item.append("b");      // snapshot.get(0).toString() 變成 "ab"
 ```
+
+## `Map` 的現代操作
+
+取代繁瑣的 `if (!map.containsKey(k))`：
+
+- `map.computeIfAbsent(key, k -> new ArrayList<>()).add(val);`（分組歸類神器）
+- `map.merge(word, 1, Integer::sum);`（計數統計神器）
+- `map.getOrDefault(key, defaultVal)`、`map.putIfAbsent(k, v)`、`map.replaceAll((k, v) -> ...)`
+
+## Sequenced Collections（Java 21）
+
+**Java 21 新增 `SequencedCollection`、`SequencedSet`、`SequencedMap`**：為所有有明確順序的集合統一提供 `getFirst()`、`getLast()`、`addFirst()`、`addLast()`、`removeFirst()`、`removeLast()` 與零拷貝反序視圖 `reversed()`。
+
+## 舊版類別替代對照
+
+| 舊版 API（避免使用） | 現代標準替代品 | 原因 |
+| --- | --- | --- |
+| `Vector` / `Stack` | `ArrayList` / `ArrayDeque` | 舊版粗粒度方法同步效能差且設計老舊 |
+| `Hashtable` | `HashMap` / `ConcurrentHashMap` | `Hashtable` 全表鎖死、吞吐量極低 |
+| `StringBuffer` | `StringBuilder` | 區域字串串接幾乎無需執行緒同步 |
+| `Date` / `Calendar` / `SimpleDateFormat` | `java.time.*`（`Instant`/`LocalDate`/`DateTimeFormatter`） | 舊版可變、月份從 0 起算、`SimpleDateFormat` 非執行緒安全 |
+| `Timer` / `TimerTask` | `ScheduledExecutorService` | `Timer` 單執行緒，一個任務拋未捕獲例外會殺死整個計時器 |
+| `java.io.File` | `java.nio.file.Path` & `Files` | NIO.2 支援符號連結、屬性、例外語意清楚、支援 Stream |
+| `HttpURLConnection` | `java.net.http.HttpClient`（Java 11+） | 支援 HTTP/2、非同步 `CompletableFuture`、Java 26 支援 HTTP/3 |
