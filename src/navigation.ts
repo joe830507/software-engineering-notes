@@ -90,6 +90,72 @@ export const navigation: NavGroup[] = [
           { slug: 'rpg/study-plan-cheatsheet', title: '學習計畫、資源與速查' },
         ],
       },
+      {
+        title: 'Go',
+        children: [
+          { slug: 'go/overview', title: '總覽與環境準備' },
+          {
+            title: '一、語法',
+            children: [
+              { slug: 'go/variables-operators', title: '1. 變數與算符' },
+              { slug: 'go/control-flow', title: '2. 條件判斷與迴圈' },
+              { slug: 'go/core-types', title: '3. 核心型別' },
+              { slug: 'go/composite-types', title: '4. 複合型別' },
+              { slug: 'go/functions', title: '5. 函式' },
+            ],
+          },
+          {
+            title: '二、Go 的思維',
+            children: [
+              { slug: 'go/errors', title: '6. 錯誤處理' },
+              { slug: 'go/interfaces', title: '7. 介面' },
+              { slug: 'go/generics-iterators', title: '20. 泛型與迭代器' },
+            ],
+          },
+          {
+            title: '三、工程能力',
+            children: [
+              { slug: 'go/packages-modules', title: '8. 套件與模組' },
+              { slug: 'go/debugging-testing', title: '9. 除錯：格式化、日誌與測試' },
+              { slug: 'go/time', title: '10. 時間處理' },
+              { slug: 'go/json', title: '11. JSON' },
+              { slug: 'go/cli-signals-files', title: '12. 命令列、訊號與檔案' },
+              { slug: 'go/tools', title: '17. Go 工具' },
+            ],
+          },
+          {
+            title: '四、後端實戰',
+            children: [
+              { slug: 'go/sql-database', title: '13. SQL 與資料庫' },
+              { slug: 'go/http-client', title: '14. HTTP 客戶端' },
+              { slug: 'go/http-server', title: '15. HTTP 伺服器' },
+              { slug: 'go/concurrency', title: '16. 並行性運算' },
+              { slug: 'go/rest-service', title: '21. 綜合實作：REST 服務' },
+            ],
+          },
+          {
+            title: '五、效能',
+            children: [{ slug: 'go/performance', title: '22. 效能：先測量再優化' }],
+          },
+          {
+            title: '六、進階選讀',
+            children: [
+              { slug: 'go/crypto', title: '18. 加密安全' },
+              { slug: 'go/reflect-unsafe', title: '19. 反射與 unsafe' },
+            ],
+          },
+          {
+            title: '附錄',
+            children: [
+              { slug: 'go/appendix-errata', title: '附錄 A：原書勘誤與過時內容' },
+              { slug: 'go/appendix-java-mapping', title: '附錄 B：Java 與 Go 對照' },
+              { slug: 'go/appendix-cheatsheet', title: '附錄 C：速查表' },
+              { slug: 'go/appendix-answers', title: '附錄 D：自我檢測參考答案' },
+              { slug: 'go/appendix-references', title: '附錄 E：參考資料' },
+            ],
+          },
+        ],
+      },
     ],
   },
   {
