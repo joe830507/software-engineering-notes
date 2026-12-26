@@ -9,11 +9,17 @@
 - **客戶端（Client）**：主動發起請求的一方，例如瀏覽器、手機 App、前端 `fetch()`、Postman 或終端機的 `curl`。
 - **伺服器端（Server）**：持續監聽某個連接埠（Port），等待請求進來、處理業務邏輯（如讀寫資料庫）並回傳結果的一方——也就是我們用 Node.js 撰寫的程式。
 
-1. 先透過 DNS 將網域轉成 IP，並建立 TCP 連線（HTTPS 另加 TLS 加密）。
-2. 客戶端（瀏覽器 / App / curl）發送 **HTTP Request**：方法 + 路徑 + Headers + Body。
-3. Node.js 伺服器（例如 Port 3000）解析請求、執行路由邏輯、存取資料。
-4. 伺服器回傳 **HTTP Response**：狀態碼 + Headers + Body。
-5. 客戶端渲染畫面或解析 JSON 資料。
+```mermaid
+sequenceDiagram
+    participant C as 客戶端 (瀏覽器 / App / curl)
+    participant S as Node.js HTTP 伺服器 (Port 3000)
+
+    Note over C,S: 1. 先透過 DNS 將網域轉成 IP，並建立 TCP 連線 (HTTPS 另加 TLS 加密)
+    C->>S: 2. 發送 HTTP Request (方法 + 路徑 + Headers + Body)
+    Note over S: 3. 解析請求、執行路由邏輯、存取資料
+    S-->>C: 4. 回傳 HTTP Response (狀態碼 + Headers + Body)
+    Note over C: 5. 渲染畫面或解析 JSON 資料
+```
 
 ### 三個新手必懂的網路基礎名詞
 

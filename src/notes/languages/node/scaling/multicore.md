@@ -23,19 +23,30 @@ Node.js 靠著「單執行緒 + 非阻塞 I/O」就能同時處理上萬條網�
 
 在動手寫程式前，先分清楚這三個常被混淆的名詞：
 
-```text
-作業系統與多核心 CPU
-├─ 行程 A（例如 Cluster Primary 或獨立 Node 行程）
-│    ├─ 主執行緒：V8 + Event Loop
-│    ├─ libuv Thread Pool（預設 4 條）
-│    ├─ Worker Thread 1（獨立 V8 + Event Loop）
-│    ├─ Worker Thread 2（獨立 V8 + Event Loop）
-│    └─ 行程 A 專屬記憶體空間（Worker Threads 可透過 SharedArrayBuffer 共享）
-│
-└─ 行程 B（例如 Cluster Worker 或 child_process）
-     ├─ 主執行緒：V8 + Event Loop
-     ├─ libuv Thread Pool（預設 4 條）
-     └─ 行程 B 專屬記憶體空間（與行程 A 完全隔離）
+```mermaid
+flowchart TB
+    OS["作業系統與多核心 CPU"]
+
+    subgraph P1["行程 A（例如 Cluster Primary 或獨立 Node 行程）"]
+        direction TB
+        M1["主執行緒：V8 + Event Loop"]
+        LP1["libuv Thread Pool（預設 4 條）"]
+        WT1["Worker Thread 1（獨立 V8 + Event Loop）"]
+        WT2["Worker Thread 2（獨立 V8 + Event Loop）"]
+        MEM1["行程 A 專屬記憶體空間（Worker Threads 可透過 SharedArrayBuffer 共享）"]
+        M1 ~~~ LP1 ~~~ WT1 ~~~ WT2 ~~~ MEM1
+    end
+
+    subgraph P2["行程 B（例如 Cluster Worker 或 child_process）"]
+        direction TB
+        M2["主執行緒：V8 + Event Loop"]
+        LP2["libuv Thread Pool（預設 4 條）"]
+        MEM2["行程 B 專屬記憶體空間（與行程 A 完全隔離）"]
+        M2 ~~~ LP2 ~~~ MEM2
+    end
+
+    OS --> P1
+    OS --> P2
 ```
 
 | 比較項目 | 行程（Process） | 執行緒（Worker Thread） | libuv Thread Pool |
@@ -402,14 +413,22 @@ if (isMainThread) {
 
 ### 運作架構圖
 
-```text
-大量用戶端請求
-  → 共享監聽連接埠 :3000
-  → Primary 主行程（負責啟動、監控、重啟與分配連線）
-       ├─→ Worker 行程 #1（獨立 V8 + Event Loop）
-       ├─→ Worker 行程 #2（獨立 V8 + Event Loop）
-       ├─→ Worker 行程 #3（獨立 V8 + Event Loop）
-       └─→ Worker 行程 #4（獨立 V8 + Event Loop）
+```mermaid
+flowchart TB
+    CLIENT["大量用戶端請求"]
+    PRIMARY["Primary 主行程（負責啟動、監控、重啟與分配連線）"]
+    PORT["共享監聽連接埠 :3000"]
+    W1["Worker 行程 #1（獨立 V8 + Event Loop）"]
+    W2["Worker 行程 #2（獨立 V8 + Event Loop）"]
+    W3["Worker 行程 #3（獨立 V8 + Event Loop）"]
+    W4["Worker 行程 #4（獨立 V8 + Event Loop）"]
+
+    CLIENT --> PORT
+    PORT --> PRIMARY
+    PRIMARY --> W1
+    PRIMARY --> W2
+    PRIMARY --> W3
+    PRIMARY --> W4
 ```
 
 - **Primary 主行程**（舊版 API 叫 `cluster.isMaster`，Node.js v16+ 已改推薦 **`cluster.isPrimary`**）：通常**不親自處理 HTTP 請求**，專責管理 Worker 生命週期（啟動、偵測崩潰並自動重啟）。

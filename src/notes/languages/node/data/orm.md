@@ -69,6 +69,16 @@ const { rows } = await pool.query(sql, [limit]);
 
 在 Node.js 生態系中，操作資料庫主要有三種抽象層級：
 
+```mermaid
+flowchart TB
+    L1["1. 原生驅動（Native Driver）<br/>pg / mysql2 / mongodb<br/>手寫 SQL + 參數陣列，掌控度最高、零額外抽象"]
+    L2["2. 查詢建構器（Query Builder）<br/>Knex.js<br/>用鏈式 JS 方法組出安全參數化 SQL"]
+    L3["3. ORM / ODM（物件關聯／文件對應）<br/>Prisma / Drizzle / Mongoose<br/>用物件與 Schema 操作資料、型別安全與遷移工具"]
+
+    L1 -->|"增加可讀性與動態組查詢便利性"| L2
+    L2 -->|"增加 Schema 管理、型別推導與關聯操作"| L3
+```
+
 | 層級 | 代表工具 | 特色 |
 | :--- | :--- | :--- |
 | **1. 原生驅動（Native Driver）** | `pg` / `mysql2` / `mongodb` | 手寫 SQL + 參數陣列，掌控度最高、零額外抽象 |
@@ -353,17 +363,15 @@ await prisma.post.delete({ where: { id: postId } });
 
 把 [HTTP 伺服器](#/languages/node/http/server) 與資料庫串起來，一個標準的 Node.js 後端 API 資料流會長這樣（這也是[專案分層架構](#/languages/node/scaling/layered-architecture)的基礎）：
 
-```text
-前端 / App 發出 HTTP Request
-  → Middleware 與輸入驗證（例如檢查型別 / Zod）
-  → Route / Controller（解析 params / query / body）
-  → Service（商業邏輯：權限判斷、交易協調）
-  → DB Client / Repository（ORM / Query Builder / Driver）
-  → Connection Pool（重用長連線）
-  → PostgreSQL / MySQL 或 MongoDB
-
-查詢結果再沿原路逐層返回：
-  資料庫 → Pool → Repository → Service → Controller → 前端 / App
+```mermaid
+flowchart LR
+    Client["前端 / App<br/>HTTP Request"] --> MW["Middleware 與輸入驗證<br/>(例如檢查型別 / Zod)"]
+    MW --> Ctrl["Route / Controller<br/>解析 params / query / body"]
+    Ctrl --> Svc["Service（商業邏輯）<br/>權限判斷、交易協調"]
+    Svc --> Repo["DB Client / Repository<br/>ORM / Query Builder / Driver"]
+    Repo --> Pool["Connection Pool<br/>重用長連線"]
+    Pool --> DB[("PostgreSQL / MySQL<br/>或 MongoDB")]
+    DB --> Pool --> Repo --> Svc --> Ctrl --> Client
 ```
 
 ## 資料庫遷移（Schema Migration）

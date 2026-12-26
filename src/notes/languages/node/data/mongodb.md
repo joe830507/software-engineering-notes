@@ -47,16 +47,21 @@
 
 MongoDB 設計資料時最關鍵的抉擇，就是**要把相關資料「直接塞進同一份文件」，還是「分開存再記對方的 `_id`」**：
 
-```text
-嵌入式 Embedding（反正規化）：相關資料放在同一份文件
-  Order { _id: o1,
-          items: [ { name: '書', price: 350, qty: 2 } ],
-          shippingAddress: { city: '台北', street: '...' } }
+```mermaid
+flowchart LR
+    subgraph EMB["嵌入式 Embedding（反正規化）"]
+        direction TB
+        O1["Order 文件<br/>_id: o1<br/>items: [ { name: '書', price: 350, qty: 2 } ]<br/>shippingAddress: { city: '台北', street: '...' }"]
+    end
 
-參考式 Referencing（正規化）：分開存，只記對方的 _id
-  User { _id: u1, name: 'Alice' }
-  Post { _id: p1, author: u1, title: '...' }   → 指向 User u1
-  Post { _id: p2, author: u1, title: '...' }   → 指向 User u1
+    subgraph REF["參考式 Referencing（正規化）"]
+        direction TB
+        U1["User 文件<br/>_id: u1, name: 'Alice'"]
+        P1["Post 文件<br/>_id: p1, author: u1, title: '...'"]
+        P2["Post 文件<br/>_id: p2, author: u1, title: '...'"]
+        P1 --> U1
+        P2 --> U1
+    end
 ```
 
 | 判斷面向 | 嵌入式（Embedding） | 參考式（Referencing） |

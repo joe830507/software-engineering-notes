@@ -14,21 +14,24 @@ HTTP 協定本質上是**無狀態**（Stateless）的——伺服器收到第 2
 
 ### 運作流程圖
 
-```text
- 1. 瀏覽器 → 伺服器：POST /api/auth/login（帳密）
- 2. 伺服器 → 自己：驗證密碼雜湊（argon2 / bcrypt）
- 3. 伺服器 → Session Store：建立 Session 資料（sid -> userId, role）
- 4. 伺服器 → 瀏覽器：200 OK + Set-Cookie: sid=隨機長字串; HttpOnly; Secure; SameSite=Lax
-    ※ 瀏覽器自動保存 Cookie
- 5. 瀏覽器 → 伺服器：GET /api/profile（自動帶上 Cookie: sid=...）
- 6. 伺服器 → Session Store：用 sid 查詢 Session 資料
- 7. Session Store → 伺服器：回傳 userId, role
- 8. 伺服器 → 瀏覽器：200 OK（回傳個人資料）
- 9. 瀏覽器 → 伺服器：POST /api/auth/logout
-10. 伺服器 → Session Store：刪除該筆 Session
-11. 伺服器 → 瀏覽器：清除 Cookie，登出立刻生效
+```mermaid
+sequenceDiagram
+    participant B as 瀏覽器 (Client)
+    participant S as Node.js 伺服器
+    participant Store as Session Store (Redis / DB)
 
-（Session Store ＝ Redis 或資料庫）
+    B->>S: 1. POST /api/auth/login (帳密)
+    S->>S: 2. 驗證密碼雜湊 (argon2 / bcrypt)
+    S->>Store: 3. 建立 Session 資料 (sid -> userId, role)
+    S-->>B: 4. 200 OK + Set-Cookie: sid=隨機長字串#59; HttpOnly#59; Secure#59; SameSite=Lax
+    Note over B: 瀏覽器自動保存 Cookie
+    B->>S: 5. GET /api/profile (瀏覽器自動帶上 Cookie: sid=...)
+    S->>Store: 6. 用 sid 查詢 Session 資料
+    Store-->>S: 7. 回傳 userId, role
+    S-->>B: 8. 200 OK (回傳個人資料)
+    B->>S: 9. POST /api/auth/logout
+    S->>Store: 10. 刪除該筆 Session
+    S-->>B: 11. 清除 Cookie，登出立刻生效
 ```
 
 > **關鍵觀念**：**絕對不要**直接把 `userId=42` 或 `role=admin` 放進普通未簽章的 Cookie 當成身分證明！使用者打開開發者工具一改就變成管理員了。Cookie 裡只該存伺服器隨機產生、無法預測的 Session ID（例如至少 128 bits 的隨機值）。
@@ -288,16 +291,21 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 > **為什麼 Refresh Token 存入資料庫時可以用快速的 SHA-256 雜湊？**
 > 因為高強度隨機 Refresh Token（如 `crypto.randomBytes(32)`）擁有 256 bits 的隨機熵，不可能被字典檔暴力破解；這和人類容易設定短弱密碼完全不同。**記住原則：人類密碼用 `argon2`/`bcrypt`/`scrypt`，高隨機 Token 才用 `SHA-256`！**
 
-```text
- 1. 前端 App → Auth API：POST /api/auth/login（帳密）
- 2. Auth API → 資料庫：存入 Refresh Token 雜湊（RT1）
- 3. Auth API → 前端 App：回傳 Access Token（15m）+ Set-Cookie: RT1（HttpOnly）
- 4. 前端 App → Auth API：攜帶 Authorization: Bearer AT1 呼叫 API
-    ※ 15 分鐘後，AT1 過期回傳 401
- 5. 前端 App → Auth API：POST /api/auth/refresh（自動帶上 Cookie: RT1）
- 6. Auth API → 資料庫：用單一 UPDATE 查驗 RT1 雜湊，同時換成 RT2 雜湊（Refresh Token Rotation 輪替）
- 7. Auth API → 前端 App：回傳新 AT2（15m）+ Set-Cookie: RT2（HttpOnly）
-    ※ 登出或改密碼時，直接刪除資料庫中的 Refresh Token
+```mermaid
+sequenceDiagram
+    participant C as 前端 App
+    participant A as Auth API
+    participant DB as 資料庫 / Redis
+
+    C->>A: 1. POST /api/auth/login (帳密)
+    A->>DB: 2. 存入 Refresh Token 雜湊 (RT1)
+    A-->>C: 3. 回傳 Access Token (15m) + Set-Cookie: RT1 (HttpOnly)
+    C->>A: 4. 攜帶 Authorization: Bearer AT1 呼叫 API
+    Note over C,A: 15 分鐘後，AT1 過期回傳 401
+    C->>A: 5. POST /api/auth/refresh (自動帶上 Cookie: RT1)
+    A->>DB: 6. 用單一 UPDATE 查驗 RT1 雜湊，同時換成 RT2 雜湊 (Refresh Token Rotation 輪替)
+    A-->>C: 7. 回傳新 AT2 (15m) + Set-Cookie: RT2 (HttpOnly)
+    Note over A,DB: 登出或改密碼時，直接刪除資料庫中的 Refresh Token
 ```
 
 **進階安全加分：Refresh Token Rotation（輪替）與重放偵測**

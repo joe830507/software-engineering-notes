@@ -4,15 +4,23 @@
 
 ## 整體架構圖
 
-```text
-你的 JavaScript 程式碼
-  ├─→ V8 引擎（C++）：解析、編譯、執行 JS 與垃圾回收
-  └─→ Node.js 標準函式庫 API（fs / http / path / crypto / os）
-        └─→ Node.js Bindings（C++）：橋接 JS 與底層 C/C++
-              ├─→ V8 引擎
-              ├─→ libuv（C）：Event Loop + 非同步 I/O + Thread Pool
-              │     └─→ 作業系統核心：Linux epoll / macOS kqueue / Windows IOCP
-              └─→ 其他輔助函式庫：llhttp / OpenSSL / zlib / c-ares
+```mermaid
+flowchart TB
+    JS["你的 JavaScript 程式碼"]
+    API["Node.js 標準函式庫 API<br/>(fs / http / path / crypto / os)"]
+    BIND["Node.js Bindings (C++)<br/>負責橋接 JS 與底層 C/C++"]
+    V8["V8 引擎 (C++)<br/>解析、編譯、執行 JS 與垃圾回收"]
+    UV["libuv (C)<br/>Event Loop + 非同步 I/O + Thread Pool"]
+    OTHERS["其他輔助函式庫<br/>(llhttp / OpenSSL / zlib / c-ares)"]
+    OS["作業系統核心 (OS Kernel)<br/>Linux epoll / macOS kqueue / Windows IOCP"]
+
+    JS --> API
+    JS --> V8
+    API --> BIND
+    BIND --> V8
+    BIND --> UV
+    BIND --> OTHERS
+    UV --> OS
 ```
 
 ## V8：編譯成機器碼
@@ -21,14 +29,19 @@
 
 過去大家常把 JavaScript 歸類為「直譯式語言」，但現代的 V8 其實採用了 **即時編譯（JIT, Just-In-Time Compilation）** 技術，結合了直譯器與編譯器的優點：
 
-```text
-JavaScript 原始碼
-  → Parser（詞法與語法分析）
-  → AST（抽象語法樹）
-  → Ignition 直譯器（快速產生並執行 Bytecode）
-  → 執行熱點蒐集（Hot Code 偵測）
-  → 反覆執行的熱點函式：交給最佳化編譯器，編譯為高效能機器碼
-       └─ 型別變化、假設失效時：Deopt，退回 Ignition 執行 Bytecode
+```mermaid
+flowchart LR
+    SRC["JavaScript 原始碼"]
+    PARSE["Parser<br/>詞法與語法分析"]
+    AST["AST<br/>抽象語法樹"]
+    IGN["Ignition 直譯器<br/>快速產生並執行 Bytecode"]
+    PROF["執行熱點蒐集<br/>(Hot Code 偵測)"]
+    TURBO["最佳化編譯器<br/>編譯為高效能機器碼"]
+    DEOPT["型別變化時<br/>退回 Bytecode (Deopt)"]
+
+    SRC --> PARSE --> AST --> IGN --> PROF
+    PROF -->|"反覆執行的熱點函式"| TURBO
+    TURBO -->|"假設失效時"| DEOPT --> IGN
 ```
 
 1. **快速啟動**：程式碼交給 V8 後，先解析成抽象語法樹（AST），再由 **Ignition** 直譯器轉成位元組碼（Bytecode）立刻執行，不用像 C/C++ 那樣先花時間整包編譯。

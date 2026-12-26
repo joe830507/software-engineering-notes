@@ -8,10 +8,22 @@
 
 在安裝 Express、Fastify 或任何第三方框架之前，**你其實已經擁有打造後端服務的所有底層積木**。而且這些核心模組彼此並不是獨立存在的，它們的底層設計有著非常漂亮的「層層堆疊」關係：
 
-```text
-Streams（node:stream）     ＝ 繼承 EventEmitter 的事件機制，以 Buffer 作為資料傳輸單位
-node:fs / node:fs/promises ＝ 以 Buffer 讀寫二進位、以 Streams 處理大檔案，搭配 node:path / node:os 組合路徑
-node:net / node:http       ＝ 繼承 EventEmitter，req / res 就是請求與回應的 Streams
+```mermaid
+flowchart TD
+    Base["作業系統與路徑工具：node:path / node:os"]
+    EE["事件驅動地基：EventEmitter (node:events)"]
+    Buf["二進位資料容器：Buffer"]
+    Str["串流抽象層：Streams (node:stream)"]
+    FS["檔案系統：node:fs / node:fs/promises"]
+    Net["網路通訊：node:net / node:http"]
+
+    EE -->|"繼承事件機制"| Str
+    EE -->|"繼承事件機制"| Net
+    Buf -->|"作為資料傳輸單位"| Str
+    Buf -->|"二進位讀寫"| FS
+    Str -->|"檔案讀寫串流"| FS
+    Str -->|"req / res 請求回應串流"| Net
+    Base -->|"組合路徑與讀取系統狀態"| FS
 ```
 
 換句話說，只要讀通 `EventEmitter`、`Buffer` 與 `Streams`，學習 HTTP 伺服器時（請求 `req` 本質上是可讀串流、回應 `res` 本質上是可寫串流，而且都繼承自 `EventEmitter`），你會覺得一切都豁然開朗！

@@ -91,16 +91,40 @@ const users = [];
 
 關聯式資料庫之所以強大，是因為能避免資料重複儲存（正規化），透過**主鍵**（PK）＋**外鍵**（FK）表達實體之間的關係：
 
-```text
-users ─────── 1:1 ─── user_profiles   （user_profiles.user_id → users.id）
-users ─────── 1:N ─── posts           （posts.author_id → users.id）
-posts ─ 1:N ─ post_tags ─ N:1 ─ tags  （post_tags 是多對多的中介表）
+```mermaid
+erDiagram
+    USERS ||--o| USER_PROFILES : "一對一 (1:1)"
+    USERS ||--o{ POSTS : "一對多 (1:N)"
+    POSTS ||--o{ POST_TAGS : "多對多中介"
+    TAGS  ||--o{ POST_TAGS : "多對多中介"
 
-users         id PK、email UK、name、created_at
-user_profiles id PK、user_id FK + UK、bio、avatar_url
-posts         id PK、author_id FK、title、content、published
-post_tags     post_id PK + FK、tag_id PK + FK
-tags          id PK、name UK
+    USERS {
+        int id PK
+        varchar email UK
+        varchar name
+        timestamptz created_at
+    }
+    USER_PROFILES {
+        int id PK
+        int user_id FK, UK
+        text bio
+        varchar avatar_url
+    }
+    POSTS {
+        int id PK
+        int author_id FK
+        varchar title
+        text content
+        boolean published
+    }
+    POST_TAGS {
+        int post_id PK, FK
+        int tag_id PK, FK
+    }
+    TAGS {
+        int id PK
+        varchar name UK
+    }
 ```
 
 | 關聯類型 | 實務範例 | 外鍵（FK）該放哪裡？ |

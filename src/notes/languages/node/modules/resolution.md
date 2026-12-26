@@ -2,19 +2,16 @@
 
 當你在程式裡寫下 `require(specifier)` 或 `import ... from specifier` 時，這個字串 `specifier`（模組指定符）決定了 Node.js 要去哪裡找程式碼。Node.js 會將它分為三大類：
 
-```text
-收到模組指定符 specifier
-  │
-  ├─ 是內建模組（例如 node:fs 或 fs）？
-  │    └─→ 直接載入 Node.js 核心內建模組（最優先，不查 node_modules）
-  │
-  ├─ 以 ./、../ 或 / 開頭？
-  │    └─→ 本地檔案模組：依目前檔案位置解析相對／絕對路徑
-  │
-  └─ 其他：第三方套件（Bare Specifier）
-       └─→ 從目前目錄逐層往上搜尋 node_modules
-             ├─ 找到   → 讀取套件的 package.json：優先看 exports，否則看 main / index.js
-             └─ 找不到 → 拋出 MODULE_NOT_FOUND / ERR_MODULE_NOT_FOUND
+```mermaid
+flowchart TD
+    A["收到模組指定符 specifier"] --> B{"是否為內建模組<br/>(例如 node:fs 或 fs)？"}
+    B -- 是 --> C["直接載入 Node.js 核心內建模組<br/>(最優先、不查硬碟 node_modules)"]
+    B -- 否 --> D{"是否以 ./  ../  / 開頭？"}
+    D -- 是 --> E["本地檔案模組<br/>依目前檔案位置解析相對／絕對路徑"]
+    D -- 否 --> F["第三方套件 (Bare Specifier)<br/>從目前目錄逐層往上搜尋 node_modules"]
+    F --> G{"找到套件資料夾？"}
+    G -- 是 --> H["讀取套件 package.json<br/>優先看 exports，否則看 main / index.js"]
+    G -- 否 --> I["拋出 MODULE_NOT_FOUND /<br/>ERR_MODULE_NOT_FOUND"]
 ```
 
 打包工具與 TypeScript 的模組設定另見 JavaScript 的[模組與 TypeScript](#/languages/javascript/advanced/modules-typescript)。

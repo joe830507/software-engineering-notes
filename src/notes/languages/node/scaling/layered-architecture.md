@@ -17,16 +17,21 @@
 
 業界最經典、最容易上手的後端架構就是**分層架構（Layered Architecture）**，核心精神是**關注點分離**（Separation of Concerns）——每一層只管好自己份內的事，而且**請求單向往下流**：
 
-```text
-HTTP 請求
-  → Middlewares（驗證、限流、日誌）
-  → Routes 路由層（URL 與方法對應）
-  → Controllers 控制層（解析 req、組裝 res）
-  → Services 服務層（核心商業邏輯）
-  → Models / Repositories 資料層（SQL / ORM 存取）
-  → 資料庫
+```mermaid
+flowchart LR
+    REQ["HTTP 請求"]
+    MW["Middlewares（驗證、限流、日誌）"]
+    ROUTE["Routes 路由層（URL 與方法對應）"]
+    CTRL["Controllers 控制層（解析 req、組裝 res）"]
+    SVC["Services 服務層（核心商業邏輯）"]
+    MODEL["Models / Repositories 資料層（SQL / ORM 存取）"]
+    DB["資料庫"]
+    ERR["集中式 Error Handler"]
 
-Controller、Service、Model 任一層拋錯 → 集中式 Error Handler
+    REQ --> MW --> ROUTE --> CTRL --> SVC --> MODEL --> DB
+    CTRL -.->|"拋錯"| ERR
+    SVC -.->|"拋錯"| ERR
+    MODEL -.->|"拋錯"| ERR
 ```
 
 一張表看懂每一層的**明確邊界**：

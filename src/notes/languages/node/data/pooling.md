@@ -37,17 +37,25 @@ app.get('/users/:id', async (req, res) => {
 
 ## 運作流程
 
-```text
-請求 A → 連線池：執行查詢 A，取出閒置連線 #1
-連線池 → 資料庫：透過連線 #1 發送 SQL A
-請求 B → 連線池：執行查詢 B，取出閒置連線 #2
-連線池 → 資料庫：透過連線 #2 發送 SQL B
-資料庫 → 連線池：回傳 SQL A 結果
-連線池 → 請求 A：歸還連線 #1（保持開啟、供下次重用），回傳資料 A
-資料庫 → 連線池：回傳 SQL B 結果
-連線池 → 請求 B：歸還連線 #2，回傳資料 B
+```mermaid
+sequenceDiagram
+    participant R1 as HTTP 請求 A
+    participant R2 as HTTP 請求 B
+    participant Pool as Node.js 連線池 (Pool, max=10)
+    participant DB as 資料庫伺服器 (10 條長連線)
 
-（連線池 Pool 設定 max=10，與資料庫維持最多 10 條長連線）
+    R1->>Pool: 執行查詢 A
+    Pool-->>Pool: 取出閒置連線 #1
+    Pool->>DB: 透過連線 #1 發送 SQL A
+    R2->>Pool: 執行查詢 B
+    Pool-->>Pool: 取出閒置連線 #2
+    Pool->>DB: 透過連線 #2 發送 SQL B
+    DB-->>Pool: 回傳 SQL A 結果
+    Pool-->>Pool: 歸還連線 #1（保持開啟、供下次重用）
+    Pool-->>R1: 回傳資料 A
+    DB-->>Pool: 回傳 SQL B 結果
+    Pool-->>Pool: 歸還連線 #2
+    Pool-->>R2: 回傳資料 B
 ```
 
 如此一來，**即使同時湧入 1,000 個 HTTP 請求，後端也只會透過少量、已建立好且可重複使用的長連線（例如 10～20 條）依序消化查詢**，延遲大幅下降、資料庫記憶體也保持穩定。

@@ -16,12 +16,15 @@
 
 在一個真實的 Node.js API 伺服器中，一個請求會依序通過以下防線：
 
-1. **安全標頭與來源檢查**：`helmet` / CORS。
-2. **Rate Limiting**：限流防暴力破解。
-3. **身分驗證（Authentication）**：你是誰，失敗回 `401`。
-4. **權限控制（Authorization）**：你能做什麼，失敗回 `403`。
-5. **業務邏輯**：密碼雜湊、資料驗證。
-6. **資料庫**：機密金鑰由 `.env` 注入。
+```mermaid
+flowchart LR
+    REQ["外部 HTTP 請求"] --> ENV["安全標頭與來源檢查 (helmet / CORS)"]
+    ENV --> RL["Rate Limiting (限流防暴力破解)"]
+    RL --> AUTHN["身分驗證 Authentication (你是誰 -> 401)"]
+    AUTHN --> AUTHZ["權限控制 Authorization (你能做什麼 -> 403)"]
+    AUTHZ --> LOGIC["業務邏輯 (密碼雜湊 / 資料驗證)"]
+    LOGIC --> DB["資料庫 (機密金鑰由 .env 注入)"]
+```
 
 ## 不能明文或加密存密碼
 

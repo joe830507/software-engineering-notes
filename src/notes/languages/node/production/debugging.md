@@ -24,10 +24,10 @@ Node.js 原生內建與 V8 引擎整合的 **Inspector 協定**（與 Chrome Dev
 | `node --inspect-wait app.js` | 等待 Debugger 連線成功後才開始執行程式碼 | 需要從頭攔截但不想自動停在第一行（搭配已設好的中斷點） |
 | `node --inspect=127.0.0.1:9230 app.js` | 自訂監聽位址與 Port（避開 `9229` 衝突） | 同時除錯多個 Node.js 服務 |
 
-```text
-Node.js 行程（--inspect）
-  ←─ WebSocket（127.0.0.1:9229）─→ 除錯用戶端（VS Code Debugger / Chrome DevTools）
-                                     └─→ 設定中斷點 / 單步執行 / 檢視變數與 Call Stack
+```mermaid
+flowchart LR
+    Node["Node.js 行程 (--inspect)"] <-->|"WebSocket (127.0.0.1:9229)"| Client["除錯用戶端<br/>(VS Code Debugger / Chrome DevTools)"]
+    Client --> Actions["設定中斷點 / 單步執行 / 檢視變數與 Call Stack"]
 ```
 
 ### 用 Chrome DevTools 連線除錯

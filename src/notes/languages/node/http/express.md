@@ -117,14 +117,14 @@ function myMiddleware(req, res, next) {
 
 把多個 Middleware 想像成一層層包住「核心路由邏輯」的洋蔥。請求從外層逐層往內穿入，處理完核心業務邏輯後，再由內而外逐層返回：
 
-```text
-HTTP 請求
-  → Logger（進入：記下開始時間）
-      → Auth（進入：驗證 Token）
-          → Route Handler（查詢資料並回應）
-      ← Auth（返回：收尾邏輯）
-  ← Logger（返回：計算耗時並寫日誌）
-HTTP 回應
+```mermaid
+flowchart LR
+    REQ["HTTP 請求"] --> MW1_IN["Logger<br/>(進入: 記下開始時間)"]
+    MW1_IN --> MW2_IN["Auth<br/>(進入: 驗證 Token)"]
+    MW2_IN --> ROUTE["Route Handler<br/>(查詢資料並回應)"]
+    ROUTE --> MW2_OUT["Auth<br/>(返回: 收尾邏輯)"]
+    MW2_OUT --> MW1_OUT["Logger<br/>(返回: 計算耗時並寫日誌)"]
+    MW1_OUT --> RES["HTTP 回應"]
 ```
 
 **非常重要！Express 的 `next()` 與 Koa / Hono 的 `await next()` 關鍵差異**
