@@ -533,7 +533,48 @@ export const navigation: NavGroup[] = [
         title: 'Oracle',
         children: [{ slug: 'oracle/full-text-search', title: '全文檢索（Oracle 19c）' }],
       },
-      { slug: 'postgresql', title: 'PostgreSQL' },
+      {
+        title: 'PostgreSQL',
+        children: [
+          { slug: 'postgresql/overview', title: '總覽與學習環境' },
+          { slug: 'postgresql/syllabus', title: '教材總大綱' },
+          {
+            title: '核心章節',
+            children: [
+              { slug: 'postgresql/chapters/00-learning-map', title: '第 0 章：學習地圖與免安裝暖身' },
+              { slug: 'postgresql/chapters/01-basics-and-types', title: '第 1 章：基礎語法與核心型別' },
+              { slug: 'postgresql/chapters/02-query-and-analytics', title: '第 2 章：實戰查詢與報表分析' },
+              { slug: 'postgresql/chapters/03-jsonb-and-plpgsql', title: '第 3 章：JSONB、交易與 PL/pgSQL' },
+              { slug: 'postgresql/chapters/04-indexing-and-tuning', title: '第 4 章：索引策略與查詢效能調校' },
+              { slug: 'postgresql/chapters/05-dba-and-operations', title: '第 5 章：資料庫管理與日常維運' },
+              { slug: 'postgresql/chapters/06-internals-and-features', title: '第 6 章：底層核心架構與新特性' },
+            ],
+          },
+          {
+            title: '速查表',
+            children: [
+              { slug: 'postgresql/cheatsheets/psql-commands', title: 'psql 指令與備份還原' },
+              { slug: 'postgresql/cheatsheets/data-types-and-gotchas', title: '資料型別與避坑清單' },
+              { slug: 'postgresql/cheatsheets/explain-analyze-guide', title: 'EXPLAIN ANALYZE 調校指南' },
+              { slug: 'postgresql/cheatsheets/oracle-to-postgresql', title: 'Oracle 轉 PostgreSQL 對照' },
+            ],
+          },
+          {
+            title: '練習資料庫與 SQL 腳本',
+            children: [
+              { slug: 'postgresql/sql/00-sample-schema', title: '00_sample_schema.sql（建表）' },
+              { slug: 'postgresql/sql/01-sample-data', title: '01_sample_data.sql（測試資料）' },
+              { slug: 'postgresql/sql/ch00-practice', title: 'ch00_practice.sql（第 0 章）' },
+              { slug: 'postgresql/sql/ch01-practice', title: 'ch01_practice.sql（第 1 章）' },
+              { slug: 'postgresql/sql/ch02-practice', title: 'ch02_practice.sql（第 2 章）' },
+              { slug: 'postgresql/sql/ch03-practice', title: 'ch03_practice.sql（第 3 章）' },
+              { slug: 'postgresql/sql/ch04-practice', title: 'ch04_practice.sql（第 4 章）' },
+              { slug: 'postgresql/sql/ch05-practice', title: 'ch05_practice.sql（第 5 章）' },
+              { slug: 'postgresql/sql/ch06-practice', title: 'ch06_practice.sql（第 6 章）' },
+            ],
+          },
+        ],
+      },
       { slug: 'mysql', title: 'MySQL' },
       {
         title: '效能最佳化',

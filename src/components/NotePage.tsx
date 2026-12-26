@@ -17,14 +17,17 @@ function Md({ children }: { children: string }) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[[rehypeHighlight, { aliases: { xml: ['jsp'] }, plainText: ['mermaid'] }]]}
       components={{
-        // 外部連結（如 LeetCode 官方題目）另開新分頁
+        // 外部連結（如 LeetCode 官方題目）另開新分頁；本地靜態 SQL 檔加上 download 避免離開單頁應用
         a: ({ node: _node, href, ...props }) => {
           const external = !!href && /^https?:\/\//.test(href)
-          return external ? (
-            <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
-          ) : (
-            <a href={href} {...props} />
-          )
+          const isSqlAsset = !!href && !external && !href.startsWith('#') && /\.sql$/i.test(href)
+          if (external) {
+            return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
+          }
+          if (isSqlAsset) {
+            return <a href={href} download {...props} />
+          }
+          return <a href={href} {...props} />
         },
         // 表格外包一層，窄螢幕可橫向捲動
         table: ({ node: _node, ...props }) => (
