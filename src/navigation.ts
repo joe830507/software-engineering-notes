@@ -718,7 +718,21 @@ export const navigation: NavGroup[] = [
           },
         ],
       },
-      { slug: 'agile', title: '敏捷開發' },
+      {
+        title: '敏捷開發',
+        children: [
+          { slug: 'agile/overview', title: '總覽與學習路線' },
+          { slug: 'agile/syllabus', title: '教材總大綱' },
+          { slug: 'agile/00-agile-mindset', title: '第 0 章：敏捷心態與經驗主義' },
+          { slug: 'agile/01-scrum-basics', title: '第 1 章：Scrum 基礎框架' },
+          { slug: 'agile/02-kanban-and-flow', title: '第 2 章：Kanban 看板與流動' },
+          { slug: 'agile/03-backlog-slicing-and-estimation', title: '第 3 章：需求拆解與相對估算' },
+          { slug: 'agile/04-engineering-practices-and-devops', title: '第 4 章：工程實踐與 DevOps' },
+          { slug: 'agile/05-metrics-and-scaling', title: '第 5 章：度量指標與大規模敏捷' },
+          { slug: 'agile/06-assessments-and-ai-collaboration', title: '第 6 章：刷題檢驗與 AI 協作' },
+          { slug: 'agile/glossary', title: '核心術語表' },
+        ],
+      },
     ],
   },
   {
