@@ -575,7 +575,47 @@ export const navigation: NavGroup[] = [
           },
         ],
       },
-      { slug: 'mysql', title: 'MySQL' },
+      {
+        title: 'MySQL',
+        children: [
+          { slug: 'mysql/overview', title: '總覽與學習路線' },
+          { slug: 'mysql/syllabus', title: '教材總大綱' },
+          { slug: 'mysql/qa-report', title: '品質驗收與實測紀錄' },
+          {
+            title: '核心章節',
+            children: [
+              { slug: 'mysql/chapters/00-environment-setup', title: '第 0 章：環境準備與起手式' },
+              { slug: 'mysql/chapters/01-sql-basics-and-dml', title: '第 1 章：SQL 查詢與 DML' },
+              { slug: 'mysql/chapters/02-schema-design-and-types', title: '第 2 章：資料表設計與型態' },
+              { slug: 'mysql/chapters/03-advanced-sql-and-objects', title: '第 3 章：進階語法與物件' },
+              { slug: 'mysql/chapters/04-indexing-and-performance', title: '第 4 章：索引原理與效能調校' },
+              { slug: 'mysql/chapters/05-innodb-transactions-and-locks', title: '第 5 章：InnoDB、交易與鎖' },
+              { slug: 'mysql/chapters/06-operations-and-architecture', title: '第 6 章：維運管理與架構進階' },
+            ],
+          },
+          {
+            title: '速查表',
+            children: [
+              { slug: 'mysql/cheatsheets/sql-syntax', title: 'SQL 語法速查表' },
+              { slug: 'mysql/cheatsheets/explain-and-indexing', title: '索引設計與 EXPLAIN 判讀' },
+              { slug: 'mysql/cheatsheets/mysql-pitfalls', title: '版本避坑與常見踩雷' },
+            ],
+          },
+          {
+            title: '實作練習庫（Labs）',
+            children: [
+              { slug: 'mysql/labs/overview', title: '實作練習庫總覽' },
+              { slug: 'mysql/labs/00-setup-verify', title: '第 0 章環境驗證 SQL' },
+              { slug: 'mysql/labs/01-sql-basics-and-dml', title: '第 1 章練習 SQL' },
+              { slug: 'mysql/labs/02-schema-design-and-types', title: '第 2 章練習 SQL' },
+              { slug: 'mysql/labs/03-advanced-sql-and-objects', title: '第 3 章練習 SQL' },
+              { slug: 'mysql/labs/04-indexing-and-performance', title: '第 4 章練習 SQL' },
+              { slug: 'mysql/labs/05-innodb-transactions-and-locks', title: '第 5 章練習 SQL' },
+              { slug: 'mysql/labs/06-operations-and-architecture', title: '第 6 章練習 SQL' },
+            ],
+          },
+        ],
+      },
       {
         title: '效能最佳化',
         children: [
