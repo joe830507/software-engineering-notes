@@ -110,7 +110,7 @@ function NoteView({ md }: { md: string }) {
           // 只有 0 或 1 個 ### 時不用 pills，保留原本的小標題直接顯示
           section.subs.map((s) => (
             <div key={s.title}>
-              <h3>{s.title}</h3>
+              <h3>{plainTitle(s.title)}</h3>
               <Md>{s.body}</Md>
             </div>
           ))

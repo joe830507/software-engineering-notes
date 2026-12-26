@@ -125,6 +125,113 @@ export const navigation: NavGroup[] = [
         ],
       },
       {
+        title: 'Node.js',
+        children: [
+          { slug: 'node/overview', title: '總覽與學習地圖' },
+          {
+            title: '執行環境與架構',
+            children: [
+              { slug: 'node/runtime/concept', title: '執行環境的概念' },
+              { slug: 'node/runtime/architecture', title: 'V8 引擎與 libuv' },
+              { slug: 'node/runtime/single-thread', title: '單執行緒與非阻塞 I/O' },
+              { slug: 'node/runtime/install-repl', title: '安裝、版本管理與 REPL' },
+              { slug: 'node/runtime/globals', title: '全域物件' },
+              { slug: 'node/runtime/exercises', title: '執行環境練習' },
+            ],
+          },
+          {
+            title: '模組與 npm',
+            children: [
+              { slug: 'node/modules/commonjs', title: 'CommonJS 模組' },
+              { slug: 'node/modules/esm', title: 'ES Modules' },
+              { slug: 'node/modules/resolution', title: 'CJS 與 ESM 互通、模組解析' },
+              { slug: 'node/modules/npm', title: 'npm 與套件管理' },
+              { slug: 'node/modules/scripts-npx', title: 'npm scripts 與 npx' },
+              { slug: 'node/modules/exercises', title: '模組與 npm 練習' },
+            ],
+          },
+          {
+            title: '非同步與事件迴圈',
+            children: [
+              { slug: 'node/async/blocking', title: '同步與非同步' },
+              { slug: 'node/async/callbacks', title: 'Callback 與錯誤優先慣例' },
+              { slug: 'node/async/promise', title: 'Promise' },
+              { slug: 'node/async/async-await', title: 'async / await' },
+              { slug: 'node/async/event-loop', title: 'Node.js 事件迴圈' },
+              { slug: 'node/async/exercises', title: '非同步練習' },
+            ],
+          },
+          {
+            title: '核心內建模組',
+            children: [
+              { slug: 'node/core/path-os', title: '路徑與作業系統：path、os' },
+              { slug: 'node/core/events', title: '事件驅動：EventEmitter' },
+              { slug: 'node/core/fs', title: '檔案系統：fs' },
+              { slug: 'node/core/buffer', title: 'Buffer 與二進位資料' },
+              { slug: 'node/core/streams', title: 'Streams 串流' },
+              { slug: 'node/core/exercises', title: '核心模組練習' },
+            ],
+          },
+          {
+            title: 'HTTP 與 Web 框架',
+            children: [
+              { slug: 'node/http/protocol', title: 'HTTP 協定基礎' },
+              { slug: 'node/http/server', title: '用 node:http 建立伺服器' },
+              { slug: 'node/http/frameworks', title: 'Web 框架：Express、Fastify 與 Hono' },
+              { slug: 'node/http/express', title: 'Express 路由與中介軟體' },
+              { slug: 'node/http/exercises', title: 'HTTP 練習' },
+            ],
+          },
+          {
+            title: '資料庫串接',
+            children: [
+              { slug: 'node/data/sql', title: '關聯式資料庫：pg 與 mysql2' },
+              { slug: 'node/data/mongodb', title: 'MongoDB 與 Mongoose' },
+              { slug: 'node/data/pooling', title: '連線池' },
+              { slug: 'node/data/orm', title: 'SQL Injection、Query Builder 與 ORM' },
+              { slug: 'node/data/exercises', title: '資料庫練習' },
+            ],
+          },
+          {
+            title: '驗證與資安',
+            children: [
+              { slug: 'node/security/passwords', title: '密碼雜湊與加鹽' },
+              { slug: 'node/security/session-jwt', title: 'Session 與 JWT' },
+              { slug: 'node/security/authorization', title: '權限控制' },
+              { slug: 'node/security/web-security', title: 'Web 安全防護與敏感資訊' },
+              { slug: 'node/security/exercises', title: '驗證與資安練習' },
+            ],
+          },
+          {
+            title: '效能擴展與架構',
+            children: [
+              { slug: 'node/scaling/multicore', title: '多核心擴展：child_process、worker_threads 與 cluster' },
+              { slug: 'node/scaling/layered-architecture', title: '專案分層架構' },
+              { slug: 'node/scaling/error-handling', title: '錯誤處理策略' },
+              { slug: 'node/scaling/exercises', title: '擴展與架構練習' },
+            ],
+          },
+          {
+            title: '測試與部署',
+            children: [
+              { slug: 'node/production/debugging', title: '除錯技巧' },
+              { slug: 'node/production/testing', title: '自動化測試' },
+              { slug: 'node/production/logging', title: '日誌紀錄' },
+              { slug: 'node/production/deployment', title: '上線部署與行程管理' },
+              { slug: 'node/production/exercises', title: '測試與部署練習' },
+            ],
+          },
+          {
+            title: '附錄',
+            children: [
+              { slug: 'node/appendix/errors', title: '常見錯誤速查' },
+              { slug: 'node/appendix/checklist', title: '自我檢核清單' },
+              { slug: 'node/appendix/references', title: '官方文件與延伸閱讀' },
+            ],
+          },
+        ],
+      },
+      {
         title: 'Python',
         children: [
           { slug: 'python/overview', title: '總覽與學習地圖' },
