@@ -4,7 +4,7 @@
 
 ### 結構
 
-節點散落在記憶體各處，靠每個節點內的**指標（參考）**串起來。
+節點散落在記憶體各處，靠每個節點內的**指標**（參考）串起來。
 
 ```text
 單向： head → [1|•] → [2|•] → [3|•] → null
@@ -79,6 +79,24 @@ static boolean hasCycle(ListNode head) {
     return false;
 }
 ```
+
+**找環的入口（Floyd）**：快慢指標相遇後，讓一個指標回到開頭，兩個都改成每次一步，再次相遇的位置就是入口。
+
+```java
+static ListNode cycleEntry(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next; fast = fast.next.next;
+        if (slow == fast) {
+            for (slow = head; slow != fast; slow = slow.next) fast = fast.next;
+            return slow;
+        }
+    }
+    return null;
+}
+```
+
+原因：設開頭到入口 a 步、入口到相遇點 b 步、環長 L。慢指標走了 `a + b`，快指標走兩倍，差距必為整數圈，所以 `a + b = kL`，即 `a = kL − b`。從相遇點再走 a 步，等於繞 k 圈後退回 b 步——正好是入口。
 
 ### 實務對照與陷阱
 
@@ -155,6 +173,32 @@ static int[] nextGreater(int[] a) {
 佇列的價值是**緩衝**：生產者速度不固定，消費者速度固定，佇列吸收落差（**削峰填谷**），這是 Kafka、RabbitMQ 存在的理由。
 
 **Deque（雙端佇列）**：兩端都能進出，同時具備堆疊與佇列的能力，是目前 Java 推薦取代 `Stack` 與傳統 `Queue` 實作的容器。
+
+### 環狀佇列
+
+用普通陣列做佇列時，`head` 一路右移，前面空出來的格子就浪費了（假性溢出）。環狀佇列用取模讓索引繞回開頭，進出都是 O(1) 且不搬移：
+
+```java
+static class CircularQueue {
+    private final int[] a; private int head, size;
+    CircularQueue(int cap) { a = new int[cap]; }
+    boolean offer(int x) {
+        if (size == a.length) return false;
+        a[(head + size++) % a.length] = x;            // 尾端位置由 head + size 推出
+        return true;
+    }
+    int poll() {
+        if (size == 0) throw new NoSuchElementException();
+        int x = a[head];
+        head = (head + 1) % a.length; size--;
+        return x;
+    }
+}
+```
+
+「空」與「滿」都可能出現 `head == tail`，兩種分辨方式：**維護 `size`**（上面的做法），或**故意留一格不用**（`(tail + 1) % cap == head` 代表滿）。索引要倒退時記得寫 `(i − 1 + cap) % cap`，因為 Java 的 `-1 % 5` 是 `-1`。
+
+`ArrayDeque`、`ArrayBlockingQueue`、LMAX Disruptor 的 ring buffer 都是這個結構。
 
 ### BFS 層序走訪
 

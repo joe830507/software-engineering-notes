@@ -86,6 +86,31 @@ static List<Integer> inorderIter(TreeNode root) {
 }
 ```
 
+### 序列化與還原
+
+只存前序走訪結果無法還原一棵樹（分不出哪裡是空子樹），但只要**把每個 null 也記下來**就完全無損：
+
+```java
+static String serialize(TreeNode r) {
+    return r == null ? "#" : r.val + "," + serialize(r.left) + "," + serialize(r.right);
+}
+static TreeNode deserialize(String s) {
+    return build(new ArrayDeque<>(Arrays.asList(s.split(","))));
+}
+private static TreeNode build(Deque<String> q) {
+    String x = q.poll();
+    if (x.equals("#")) return null;
+    TreeNode n = new TreeNode(Integer.parseInt(x));
+    n.left = build(q);                                // 順序必須與序列化一致：根、左、右
+    n.right = build(q);
+    return n;
+}
+```
+
+不記 null 的話，要靠「前序＋中序」或「後序＋中序」兩份走訪才能還原（且值不可重複）；BST 是例外，單靠前序就夠，因為大小關係已經隱含了中序。
+
+`serialize` 用字串相加，極度傾斜的樹會是 O(n²)，正式程式改用同一個 `StringBuilder`。
+
 ## 二元搜尋樹 BST
 
 ### 定義
@@ -145,6 +170,8 @@ static TreeNode delete(TreeNode r, int v) {
 | 找最小 / 最大 | O(log n) | O(n) |
 | 走訪全部 | O(n) | O(n) |
 | 空間 | O(n)，遞迴堆疊 O(h) | |
+
+即使一開始是隨機建的樹，長期「隨機插入＋刪除」也會慢慢變歪：刪除有兩個子節點的節點時，**總是**拿右子樹最小值來補（Hibbard 刪除），右邊會一直被削薄，平均深度會惡化到約 √n。這也是正式環境不用裸 BST 的原因。
 
 ### ⚠️ 驗證 BST：不能只比父子
 
@@ -223,9 +250,62 @@ static AVL insert(AVL n, int k) {
 - 刪除之後可能要沿路徑往上做多次旋轉，最壞 O(log n)。
 - AVL 高度嚴格 ≤ 約 1.44 log₂n，查詢比紅黑樹略快；紅黑樹旋轉次數較少、寫入較快。**Java 的 `TreeMap` 與 `HashMap` 的樹化用紅黑樹**。
 
+### AVL 刪除
+
+先照 BST 的方式刪，回溯時一路更新高度並修復。和插入不同的是，判斷型態要看**子節點的平衡因子**，而不是比較插入的 key；子節點 BF 為 0 時要歸到單旋轉那一類：
+
+```java
+static AVL delete(AVL n, int k) {
+    if (n == null) return null;
+    if (k < n.key) n.l = delete(n.l, k);
+    else if (k > n.key) n.r = delete(n.r, k);
+    else if (n.l == null) return n.r;
+    else if (n.r == null) return n.l;
+    else {
+        AVL s = n.r;
+        while (s.l != null) s = s.l;                  // 中序後繼
+        n.key = s.key;
+        n.r = delete(n.r, s.key);
+    }
+    upd(n);
+    int bf = h(n.l) - h(n.r);
+    if (bf > 1) {
+        if (h(n.l.l) < h(n.l.r)) n.l = rotL(n.l);     // LR 先轉成 LL
+        return rotR(n);
+    }
+    if (bf < -1) {
+        if (h(n.r.r) < h(n.r.l)) n.r = rotR(n.r);     // RL 先轉成 RR
+        return rotL(n);
+    }
+    return n;
+}
+```
+
+### AVL 為什麼一定夠矮
+
+設高度 h（以邊數計）的 AVL 樹**最少**要 N(h) 個節點。最省的情況是一邊高 h − 1、另一邊高 h − 2：
+
+```text
+N(h) = N(h−1) + N(h−2) + 1，N(0) = 1、N(1) = 2
+```
+
+這和費氏數列同樣以 1.618ʰ 的速度成長，反過來就是 h ≤ 約 1.44 log₂ n。
+
 ### 紅黑樹（概念）
 
 紅黑樹是較寬鬆的平衡：每個節點紅或黑，根與 NIL 空葉為黑（有值的葉節點可以是紅色）、**紅節點不能有紅子節點**、**每條根到葉的路徑黑節點數相同**。這保證最長路徑不超過最短路徑的 2 倍，高度 O(log n)。不需要背規則，記得：用旋轉與變色，換「插入順序不會讓樹退化」的保證。
+
+**用 2-3 樹理解它最快**：把 3-node 的兩個 key 拆成兩個節點，用一條「紅色連結」黏在一起，就得到紅黑樹。紅色代表「我和父節點其實屬於同一個多路節點」，不增加高度；黑色連結才是真正往下一層。所以「每條路徑黑節點數相同」就是「2-3 樹所有葉子同層」，「不能連續兩個紅」就是「一個節點最多塞兩個 key」。只允許紅色在左邊的簡化版叫左傾紅黑樹（LLRB）；標準紅黑樹左右都可以紅，對應的是 2-3-4 樹。
+
+設黑高為 bh：最短路徑全黑、長 bh，最長路徑紅黑相間、長 2bh，因此高度 ≤ 2 log₂(n + 1)。
+
+| | AVL | 紅黑樹 |
+|---|---|---|
+| 平衡條件 | 左右高度差 ≤ 1 | 最長路徑 ≤ 最短的 2 倍 |
+| 高度上限 | 約 1.44 log₂ n | 2 log₂(n + 1) |
+| 插入的旋轉 | 最多 2 次 | 最多 2 次 |
+| 刪除的旋轉 | 最壞 O(log n) 次 | 最多 3 次 |
+| 適合 | 讀多寫少 | 讀寫混合（函式庫的一般選擇） |
 
 ## 多路搜尋樹與 B-Tree
 

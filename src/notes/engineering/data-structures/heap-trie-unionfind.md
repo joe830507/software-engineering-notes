@@ -126,7 +126,35 @@ double median() {
 ```
 
 - **合併 K 個有序串列**：把每個串列的第一個元素放進最小堆積，每次取出最小的，再把它所在串列的下一個放進去，O(N log K)。
-- **堆積排序**：建堆 O(n) + 反覆取極值 O(n log n)，原地、不穩定。
+
+### 建堆 O(n) 與堆積排序
+
+把 n 個元素逐一 `add` 是 O(n log n)；一次拿到整個陣列時，**從最後一個非葉節點往前逐一下沉**只要 O(n)。
+
+```java
+static void heapSort(int[] a) {                      // 用最大堆積，排成遞增
+    for (int i = a.length / 2 - 1; i >= 0; i--) sink(a, i, a.length);   // 建堆 O(n)
+    for (int end = a.length - 1; end > 0; end--) {
+        int t = a[0]; a[0] = a[end]; a[end] = t;     // 最大值換到尾端就定位
+        sink(a, 0, end);                             // 堆積縮小一格，修復堆頂
+    }
+}
+private static void sink(int[] a, int i, int n) {
+    int x = a[i];
+    for (int c; (c = 2 * i + 1) < n; i = c) {
+        if (c + 1 < n && a[c + 1] > a[c]) c++;       // 選較大的子節點
+        if (a[c] <= x) break;
+        a[i] = a[c];
+    }
+    a[i] = x;
+}
+```
+
+**為什麼建堆是 O(n)？** 越底層的節點越多，但能下沉的距離越短：高度為 h 的節點最多約 `n / 2^(h+1)` 個，每個最多下沉 h 步。總步數約 `n × Σ h / 2^(h+1)`，而 `Σ h / 2^h` 收斂到 2，所以不超過約 n 步。逐一上浮相反：最多的那一層（葉子）要走最遠的路，才會是 O(n log n)。
+
+Java 裡 `new PriorityQueue<>(collection)` 對一般集合會走 O(n) 建堆，`addAll` 則是逐一插入 O(n log n)。
+
+堆積排序最壞也是 O(n log n) 而且原地，但**不穩定**，記憶體存取跳來跳去對快取不友善，實務上多半當快速排序切太深時的保底（與其他排序的比較見〈排序〉）。
 
 ### 實務對照
 
@@ -188,7 +216,7 @@ static class Trie {
 
 ### Trie 的唯一理由是「前綴」
 
-只需要判斷「有沒有這個字」就用 `HashSet`：空間小、程式簡單。只有牽涉**前綴查詢、最長公共前綴、在矩陣中同時找多個單字（Word Search II）**時，Trie 才不可取代。選用 Trie 卻說不出為什麼不能用 HashSet，反而扣分。
+只需要判斷「有沒有這個字」就用 `HashSet`：空間小、程式簡單。只有牽涉**前綴查詢、最長公共前綴、在矩陣中同時找多個單字**（Word Search II）時，Trie 才不可取代。選用 Trie 卻說不出為什麼不能用 HashSet，反而扣分。
 
 ### 實務對照
 
@@ -236,7 +264,14 @@ static class UF {
 // UF(6)：union(0,1)、union(2,3)、union(1,3) → connected(0,2) = true，剩 3 群
 ```
 
-遞迴版 `find` 在鏈很長時可能爆堆疊，已用按大小合併就不會；也可寫成迭代版。
+遞迴版 `find` 在鏈很長時可能爆堆疊，已用按大小合併就不會。也可以寫成迭代版（路徑減半：邊走邊讓每個節點改指向祖父，攤還複雜度相同）：
+
+```java
+static int findIter(int[] p, int x) {
+    while (p[x] != x) x = p[x] = p[p[x]];
+    return x;
+}
+```
 
 ### 典型應用
 
