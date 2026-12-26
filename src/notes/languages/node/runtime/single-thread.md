@@ -29,18 +29,22 @@
 - 廚房把客人 A 的菜做好後按鈴通知（＝觸發事件/Callback），服務生再順手把菜端給客人 A。
 - 於是 1 位服務生就能流暢地同時招呼大量客人！
 
-```text
- 1. 使用者 A → 主執行緒：發送請求 A（需查資料庫 2 秒）
- 2. 主執行緒 → 底層 I/O：交辦查詢任務 A（非阻塞，立即返回）
-    ※ 主執行緒未被卡住，繼續接單
- 3. 使用者 B → 主執行緒：發送請求 B（需讀檔案 0.5 秒）
- 4. 主執行緒 → 底層 I/O：交辦讀檔任務 B（非阻塞，立即返回）
- 5. 底層 I/O → 主執行緒：任務 B 完成，通知主執行緒
- 6. 主執行緒 → 使用者 B：回傳結果給使用者 B
- 7. 底層 I/O → 主執行緒：任務 A 完成，通知主執行緒
- 8. 主執行緒 → 使用者 A：回傳結果給使用者 A
+```mermaid
+sequenceDiagram
+    participant C1 as 使用者 A
+    participant C2 as 使用者 B
+    participant Main as Node.js 主執行緒 (Event Loop)
+    participant IO as OS / libuv Thread Pool
 
-（底層 I/O ＝ 作業系統核心或 libuv Thread Pool）
+    C1->>Main: 1. 發送請求 A (需查資料庫 2 秒)
+    Main->>IO: 2. 交辦查詢任務 A (非阻塞，立即返回)
+    Note over Main: 主執行緒未被卡住，繼續接單！
+    C2->>Main: 3. 發送請求 B (需讀檔案 0.5 秒)
+    Main->>IO: 4. 交辦讀檔任務 B (非阻塞，立即返回)
+    IO-->>Main: 5. 任務 B 完成，通知主執行緒
+    Main-->>C2: 6. 回傳結果給使用者 B
+    IO-->>Main: 7. 任務 A 完成，通知主執行緒
+    Main-->>C1: 8. 回傳結果給使用者 A
 ```
 
 | 比較項目 | 傳統「一請求一執行緒」阻塞模型 | Node.js「單執行緒 + 非同步 I/O」模型 |

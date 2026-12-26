@@ -8,17 +8,15 @@
 
 ## 誰在做什麼
 
-```text
-JavaScript 程式碼（V8 Call Stack）
-  ├─ 非同步 I/O、計時器            → libuv（OS 核心 / 執行緒池）
-  │                                    └─ 完成後的回呼 → Event Loop 各階段（Timers → Poll → Check 等）
-  ├─ process.nextTick()            → nextTick Queue（最高優先權）
-  └─ Promise.then / queueMicrotask → Microtask Queue（微任務佇列）
-
-Call Stack 清空後，依序取回執行：
-  1. nextTick Queue（清空為止）
-  2. Microtask Queue（清空為止）
-  3. Event Loop 目前階段的下一個回呼
+```mermaid
+flowchart LR
+    Code["JavaScript 程式碼 (V8 Call Stack)"] -->|"非同步 I/O / 計時器"| Libuv["libuv (OS 核心 / 執行緒池)"]
+    Code -->|"process.nextTick()"| NextTick["nextTick Queue (最高優先權)"]
+    Code -->|"Promise.then / queueMicrotask"| Micro["Microtask Queue (微任務佇列)"]
+    Libuv -->|"完成後的回呼"| EL["Event Loop 各階段 (Timers → Poll → Check 等)"]
+    NextTick -->|"清空後才進入下一階段"| Code
+    Micro -->|"緊接 nextTick 清空"| Code
+    EL -->|"Call Stack 為空時取出執行"| Code
 ```
 
 簡單分工：
@@ -30,13 +28,14 @@ Call Stack 清空後，依序取回執行：
 
 Event Loop 會不斷循環經過以下 6 個固定階段，每個階段都維護著一個 FIFO（先進先出）的回呼佇列。初學者請特別牢記加粗的 **Timers、Poll、Check** 三個核心階段：
 
-```text
-   ┌─→ 1. Timers            執行到期的 setTimeout / setInterval
-   │   2. Pending Callbacks 延後到下一輪的系統 I/O 回呼
-   │   3. Idle, Prepare     libuv 內部使用
-   │   4. Poll（輪詢）      接收新 I/O 事件並執行 I/O 回呼
-   │   5. Check（檢查）     執行 setImmediate() 回呼
-   └── 6. Close Callbacks   執行關閉事件（如 socket close）
+```mermaid
+flowchart TD
+    T["1. Timers：執行到期的 setTimeout / setInterval"] --> P["2. Pending Callbacks：延後到下一輪的系統 I/O 回呼"]
+    P --> I["3. Idle, Prepare：libuv 內部使用"]
+    I --> Poll["4. Poll（輪詢）：接收新 I/O 事件並執行 I/O 回呼"]
+    Poll --> C["5. Check（檢查）：執行 setImmediate() 回呼"]
+    C --> Close["6. Close Callbacks：執行關閉事件（如 socket close）"]
+    Close --> T
 ```
 
 | 階段 | 重點說明 | 常見 API / 任務 |

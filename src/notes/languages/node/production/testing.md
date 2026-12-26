@@ -8,6 +8,14 @@
 
 實務上最常參考的分類模型是**測試金字塔（Testing Pyramid）**：
 
+```mermaid
+flowchart TB
+    E2E["端對端測試（E2E Tests）<br/>數量少・速度慢・模擬真實使用者完整操作（如 Playwright）"]
+    INT["整合測試（Integration Tests）<br/>數量適中・驗證多個模組 / API 路由 / 資料庫協作（如 Supertest）"]
+    UNIT["單元測試（Unit Tests）<br/>數量最多・速度極快・單獨測試一個函式或邏輯（如 node:test / Vitest）"]
+    E2E --- INT --- UNIT
+```
+
 | 層級（由上到下） | 數量與速度 | 驗證範圍 | 代表工具 |
 | :--- | :--- | :--- | :--- |
 | **端對端測試（E2E Tests）** | 數量少、速度慢 | 模擬真實使用者的完整操作 | Playwright |

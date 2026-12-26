@@ -10,11 +10,13 @@
 
 每個 Promise 物件在生命週期中，必定處於以下三種狀態之一：
 
-```text
-建立 Promise
-  → Pending（等待中）
-      ├─ 呼叫 resolve(value)             → Fulfilled（成功，定案）
-      └─ 呼叫 reject(reason) 或拋出錯誤  → Rejected（失敗，定案）
+```mermaid
+stateDiagram-v2
+    [*] --> Pending: 建立 Promise
+    Pending --> Fulfilled: 呼叫 resolve(value)
+    Pending --> Rejected: 呼叫 reject(reason) 或拋出錯誤
+    Fulfilled --> [*]
+    Rejected --> [*]
 ```
 
 | 狀態 | 中文意義 | 說明 |

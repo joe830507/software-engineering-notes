@@ -189,6 +189,14 @@ a { color: var(--accent); }
 }
 .note pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: .85em; }
 .note img { display: block; max-width: 100%; height: auto; margin: 1em auto; }
+.mermaid-block {
+  margin: 1em 0; padding: 18px 16px;
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+  overflow-x: auto; text-align: center;
+}
+.mermaid-block svg { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }
+.mermaid-loading { color: var(--muted); font-size: .85em; padding: 24px 16px; }
+.mermaid-error-label { color: #e0b878; font-size: .85em; margin-bottom: 6px; }
 .note pre, .note pre code { font-family: Consolas, 'Mono CJK Win', Menlo, 'Mono CJK Mac', monospace; }
 .note pre code { background: none; padding: 0; border: 0; }
 .note :not(pre) > code {

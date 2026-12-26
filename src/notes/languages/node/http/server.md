@@ -6,15 +6,13 @@
 
 ## 三大核心物件
 
-```text
-客戶端 HTTP 請求
-  → http.Server（EventEmitter）
-  → 觸發 'request' 事件
-  → callback(req, res)
-       req：http.IncomingMessage（Readable Stream）
-       res：http.ServerResponse（Writable Stream）
-  → 寫入狀態碼、Headers 與 Body
-  → 客戶端收到 HTTP 回應
+```mermaid
+flowchart LR
+    C["客戶端 HTTP 請求"] --> SRV["http.Server (EventEmitter)"]
+    SRV -->|"觸發 'request' 事件"| CB["callback(req, res)"]
+    REQ["req: http.IncomingMessage<br/>(Readable Stream)"] -.-> CB
+    RES["res: http.ServerResponse<br/>(Writable Stream)"] -.-> CB
+    CB -->|"寫入狀態碼、Headers 與 Body"| OUT["客戶端 HTTP 回應"]
 ```
 
 - **`http.createServer(requestListener)`**：建立一個 `http.Server` 實例，並自動幫它監聽 `'request'` 事件（`http.Server` 繼承自 [`EventEmitter`](#/languages/node/core/events)）。

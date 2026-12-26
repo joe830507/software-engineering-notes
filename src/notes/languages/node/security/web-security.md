@@ -23,18 +23,17 @@
 
 **CORS（Cross-Origin Resource Sharing）** 就是讓**後端伺服器透過 HTTP Response Header 明確宣告「我允許哪幾個前端網站讀取我的回應」**。
 
-```text
-前端 fetch 跨來源 API
-  │
-  ├─ 是簡單請求（例如單純 GET / POST）        → 直接發出請求
-  └─ 不是（帶 JSON Header / Authorization / PUT / DELETE）
-       → 瀏覽器先送 OPTIONS 預檢請求（Preflight）
-           ├─ 伺服器允許該 Origin / Methods / Headers → 發出實際請求
-           └─ 不允許 → 瀏覽器直接阻擋，不送出實際請求
-
-請求送出後，檢查回應是否含合法的 Access-Control-Allow-Origin
-  ├─ 有   → 前端 JS 成功讀到資料
-  └─ 沒有 → 瀏覽器隱藏回應並報 CORS Error
+```mermaid
+flowchart TD
+    REQ["前端 fetch 跨來源 API"] --> CHECK{"是否為簡單請求？"}
+    CHECK -- "是 (例如單純 GET / POST)" --> SEND["直接發出請求"]
+    CHECK -- "否 (例如帶 JSON Header / Authorization / PUT / DELETE)" --> PRE["瀏覽器先送 OPTIONS 預檢請求 (Preflight)"]
+    PRE --> ALLOW{"伺服器回應允許的 Origin / Methods / Headers？"}
+    ALLOW -- 否 --> BLOCK["瀏覽器直接阻擋，不送出實際請求"]
+    ALLOW -- 是 --> SEND
+    SEND --> RESP{"回應含合法 Access-Control-Allow-Origin？"}
+    RESP -- 是 --> OK["前端 JS 成功讀到資料"]
+    RESP -- 否 --> ERR["瀏覽器隱藏回應並報 CORS Error"]
 ```
 
 > **極重要的觀念誤區：CORS 不是你的 API 資安門禁！**
@@ -178,10 +177,18 @@ const authLimiter = rateLimit({
 
 **CSRF（Cross-Site Request Forgery）** 的攻擊原理非常狡猾：利用「**瀏覽器會自動在請求中附帶 Cookie**」這個特性，誘騙已經登入的受害者瀏覽惡意網站，讓惡意網頁在背後**借用受害者的瀏覽器與 Cookie** 向真正的網站送出操作請求（例如轉帳、改信箱、刪帳號）！
 
-1. 受害者正常登入 `bank.example.com`，瀏覽器取得 Session Cookie。
-2. 受害者不小心點開釣魚連結，進入惡意網站 `evil.example.net`。
-3. 惡意網站回傳隱藏表單，自動 `POST` 到 `bank.example.com/transfer`。
-4. 瀏覽器自動帶上合法的 Session Cookie 送出轉帳。**若沒有 CSRF 防護，銀行分不出這不是本人點的！**
+```mermaid
+sequenceDiagram
+    participant U as 受害者瀏覽器
+    participant Bank as 正常網站 (bank.example.com)
+    participant Evil as 惡意網站 (evil.example.net)
+
+    U->>Bank: 1. 正常登入，取得 Session Cookie
+    U->>Evil: 2. 不小心點開釣魚連結
+    Evil-->>U: 3. 回傳隱藏表單 (自動 POST bank.example.com/transfer)
+    U->>Bank: 4. 瀏覽器自動帶上合法的 Session Cookie 送出轉帳！
+    Note over Bank: 若沒有 CSRF 防護，銀行分不出這不是本人點的！
+```
 
 ### 哪些驗證方式要防 CSRF？
 

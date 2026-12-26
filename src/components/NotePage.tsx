@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { isValidElement, useMemo, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -8,13 +8,14 @@ import { getTool } from '../tools/registry'
 import { findItem } from '../navigation'
 import { parseNote, plainTitle } from '../markdown'
 import WordView from './WordView'
+import Mermaid from './Mermaid'
 
 function Md({ children }: { children: string }) {
   if (!children) return null
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[[rehypeHighlight, { aliases: { xml: ['jsp'] } }]]}
+      rehypePlugins={[[rehypeHighlight, { aliases: { xml: ['jsp'] }, plainText: ['mermaid'] }]]}
       components={{
         // 外部連結（如 LeetCode 官方題目）另開新分頁
         a: ({ node: _node, href, ...props }) => {
@@ -31,6 +32,18 @@ function Md({ children }: { children: string }) {
             <table {...props} />
           </div>
         ),
+        // Mermaid 圖表區塊改交給 Mermaid 元件渲染
+        pre: ({ node: _node, children, ...props }) => {
+          const child = Array.isArray(children) ? children[0] : children
+          if (
+            isValidElement<{ className?: string; children?: ReactNode }>(child) &&
+            /\blanguage-mermaid\b/.test(child.props.className ?? '')
+          ) {
+            const chart = String(child.props.children ?? '').replace(/\n$/, '')
+            return <Mermaid chart={chart} />
+          }
+          return <pre {...props}>{children}</pre>
+        },
       }}
     >
       {children}

@@ -24,16 +24,16 @@
 
 不要在每一支 Controller 裡重複寫 `res.status(500).json(...)`！正確的模式是：**下層只負責「拋出帶有語意的錯誤」，統一由最外層的集中式錯誤處理器決定怎麼記 log、怎麼回 JSON**。
 
-```text
-Controller（如 JSON 解析失敗）
-Service（如庫存不足 / 找不到商品）
-Model（如 DB 連線逾時 / 唯一鍵衝突）
-  → 統一拋出 AppError（或預期外 Bug）
-  → 集中式 Error Handler
-       ├─ 記錄日誌：Operational → warn；Unexpected → error + stack
-       └─ 是否為 isOperational？
-            ├─ 是（可預期）  → 回傳 err.statusCode + code + 友善訊息
-            └─ 否（程式 Bug）→ 正式環境回傳 500 + 通用訊息（隱藏 stack）
+```mermaid
+flowchart TB
+    E1["Controller（如 JSON 解析失敗）"] --> THROW["統一拋出 AppError（或預期外 Bug）"]
+    E2["Service（如庫存不足 / 找不到商品）"] --> THROW
+    E3["Model（如 DB 連線逾時 / 唯一鍵衝突）"] --> THROW
+    THROW --> CENTER["集中式 Error Handler"]
+    CENTER --> LOG["記錄日誌（Operational -> warn；Unexpected -> error + stack）"]
+    CENTER --> CHECK{"是否為 isOperational？"}
+    CHECK -->|"是（可預期）"| RES_OP["回傳 err.statusCode + code + 友善訊息"]
+    CHECK -->|"否（程式 Bug）"| RES_BUG["正式環境回傳 500 + 通用訊息（隱藏 stack）"]
 ```
 
 ### Express 中的寫法

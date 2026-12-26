@@ -319,12 +319,14 @@ docker stop -t 10 my-api
 
 當專案上軌道後，就不需要手動 SSH 連上伺服器拉程式碼了。搭配 GitHub Actions 等 CI/CD 工具，可以做到「推送到 `main` 分支 → 全自動測試、打包、部署」：
 
-1. 開發者 `git push`。
-2. CI 流程執行 `npm ci` + Lint + `npm test`。
-3. 測試全部通過後，建置 Docker Image 並加上版本標籤。
-4. 推送至 Image Registry（GHCR / ECR / Artifact Registry）。
-5. 雲端平台滾動部署：啟動新容器並確認 `/health`。
-6. 健康檢查通過後切換流量，並發送 `SIGTERM` 優雅關閉舊容器。
+```mermaid
+flowchart LR
+    DEV["開發者 git push"] --> CI["CI 流程<br/>npm ci + Lint + npm test"]
+    CI -->|"測試全部通過"| BUILD["建置 Docker Image<br/>並加上版本標籤"]
+    BUILD --> REG["推送至 Image Registry<br/>(GHCR / ECR / Artifact Registry)"]
+    REG --> DEPLOY["雲端平台滾動部署<br/>啟動新容器並確認 /health"]
+    DEPLOY -->|"健康檢查通過"| LIVE["切換流量並發送 SIGTERM<br/>優雅關閉舊容器"]
+```
 
 ### 上線前最後 8 項安全確認清單
 
