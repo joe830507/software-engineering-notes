@@ -594,7 +594,25 @@ export const navigation: NavGroup[] = [
           { slug: 'data-structures/advanced-selection', title: '進階結構、集合選型與後端對照' },
         ],
       },
-      { slug: 'algorithms', title: '演算法' },
+      {
+        title: '演算法',
+        children: [
+          { slug: 'algorithms/overview', title: '總覽與學習地圖' },
+          { slug: 'algorithms/complexity-analysis', title: '漸進分析、攤還分析與主定理' },
+          { slug: 'algorithms/two-pointers', title: '雙指標、滑動視窗與單調結構' },
+          { slug: 'algorithms/sorting', title: '排序' },
+          { slug: 'algorithms/binary-search', title: '二分搜尋' },
+          { slug: 'algorithms/divide-conquer', title: '分治法' },
+          { slug: 'algorithms/backtracking', title: '回溯法' },
+          { slug: 'algorithms/greedy', title: '貪婪法' },
+          { slug: 'algorithms/dynamic-programming', title: '動態規劃：基礎、線性與雙序列' },
+          { slug: 'algorithms/dynamic-programming-advanced', title: '動態規劃：區間、背包、狀態壓縮與樹形' },
+          { slug: 'algorithms/graph-algorithms', title: '圖演算法' },
+          { slug: 'algorithms/range-query', title: '前綴和、樹狀陣列與線段樹' },
+          { slug: 'algorithms/string-matching', title: '字串匹配' },
+          { slug: 'algorithms/np-completeness', title: 'NP 完備性與近似解' },
+        ],
+      },
       {
         title: '設計模式',
         children: [

@@ -18,7 +18,7 @@
 | 密度 | 稀疏圖（E 遠小於 V²，社群、路網）／ 稠密圖（E 接近 V²） |
 | 連通 | 連通圖／ 非連通（有多個連通分量）；有向圖有強連通分量 |
 
-另外：**度（degree）**是與節點相連的邊數；有向圖分入度（indegree）與出度（outdegree）。
+另外：**度**（degree）是與節點相連的邊數；有向圖分入度（indegree）與出度（outdegree）。
 
 ### 兩種表示法
 
@@ -190,7 +190,7 @@ static long[] dijkstra(List<int[]>[] g, int s) {          // g[u] 的元素是 {
 // 邊 0-1(4)、0-2(1)、2-1(2)、1-3(1)、2-3(5)、3-4(3)（無向）：從 0 出發 → [0, 3, 1, 4, 7]
 ```
 
-⚠️ 有負權重邊時 Dijkstra 會算錯，要用 Bellman-Ford。
+⚠️ 有負權重邊時不能用 Dijkstra，要用 Bellman-Ford。Bellman-Ford、Floyd-Warshall、A\*、Prim 的實作，以及強連通分量與最大流，見〈圖演算法〉。
 
 ### 最小生成樹（MST）
 
