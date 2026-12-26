@@ -1,6 +1,7 @@
 # 易混淆比較與情境關鍵字速查
 
 > 考前或面試前最後一眼看這頁。左欄是題目或需求裡的字眼，右欄是優先想到的服務；用其他條件排除後再決定。
+> 準備 **SAP-C03** 長題幹衝刺或進階服務邊界（如 `RCP`、`VPC Lattice`、`Lakehouse`、`ML-DSA`/`ML-KEM`、`ARC`/`FIS`）請搭配 [SAP-C03 第 8 章：考前衝刺與高混淆服務矩陣](#/cloud/aws/sap-c03/ch08-exam-sprint-review)。
 
 ## 通用限定詞
 

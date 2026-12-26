@@ -1,32 +1,39 @@
 # AWS 總覽、全球基礎設施與認證地圖
 
-> 內容整理自個人的 SAA-C03 與 AIF-C01 學習筆記，並對照 AWS 官方文件查證與更新（來源列在頁尾）。
+> 內容整理自個人的 SAA-C03、AIF-C01 與 SAP-C03 學習筆記，並對照 AWS 官方文件查證與更新（來源列在頁尾）。
 > 服務的數字（配額、折扣、可用區域）會隨時間調整，**正式設計前請以官方文件與 Service Quotas 主控台為準**。
 
 ## 學習地圖
 
-AWS 服務上百個，但可以收斂成「身分、網路、運算、儲存、資料庫、整合、維運、成本、AI」九個問題域。每個問題域在筆記裡對應一到兩頁，最後有一頁彙整易混淆的比較與情境關鍵字。
+AWS 服務上百個，但可以收斂成「身分、網路、運算、儲存、資料庫、整合、維運、成本、AI」九個問題域。本站分成**三層互補內容**：
 
-| 問題域 | 要回答的問題 | 頁面 |
-| --- | --- | --- |
-| 身分與權限 | 誰能對哪個資源做什麼？多帳號怎麼管？ | IAM、Organizations 與身分整合 |
-| 資料保護與偵測 | 資料怎麼加密？怎麼知道被入侵？ | 加密、機密與偵測 |
-| 網路 | 流量怎麼進、怎麼出、怎麼互連？ | VPC 與網路連線、DNS、負載平衡與邊緣 |
-| 運算 | 程式跑在哪裡？ | 運算 |
-| 儲存 | 資料放哪裡、多快、多貴？ | 儲存 |
-| 資料庫 | 選哪種資料庫、怎麼備援？ | 資料庫 |
-| 整合與分析 | 服務之間怎麼解耦？資料怎麼分析？ | 整合與分析 |
-| 韌性與成本 | 壞掉怎麼辦？怎麼省錢？ | 韌性與災難復原、成本與維運 |
-| 生成式 AI | 怎麼用 Bedrock 建應用、怎麼負責任地用？ | 生成式 AI 兩頁 |
+- **核心服務（SAA-C03）**：精簡的主題式速查（各頁 70–130 行），適合打基礎與快速回查元件選型。
+- **進階架構（SAP-C03）**：依官方考綱編排的企業級章節教材（`ch00`–`ch08` + `附錄 A`），含架構權衡表、Mermaid 圖與情境判斷題；總入口見 [SAP-C03 總覽與章節導覽](#/cloud/aws/sap-c03/overview)。
+- **生成式 AI（AIF-C01）**：AI／ML 基礎與負責任 AI 概念，可與 SAP-C03 第 4 章搭配閱讀。
+
+| 問題域 | 要回答的問題 | SAA-C03／AIF-C01 主題頁 | SAP-C03 進階章節 |
+| --- | --- | --- | --- |
+| 身分與權限 | 誰能對哪個資源做什麼？多帳號怎麼管？ | [IAM、Organizations 與身分整合](#/cloud/aws/iam-organizations) | [第 1 章（上）：多帳戶治理、IAM 與 SCP](#/cloud/aws/sap-c03/ch01a-multi-account-governance) |
+| 資料保護與偵測 | 資料怎麼加密？怎麼知道被入侵？ | [加密、機密與偵測](#/cloud/aws/data-protection) | [第 1 章（下）：合規、資料駐留、威脅建模與 PQC](#/cloud/aws/sap-c03/ch01b-security-compliance-pqc) |
+| 網路 | 流量怎麼進、怎麼出、怎麼互連？ | [VPC 與網路連線](#/cloud/aws/vpc-networking)、[DNS、負載平衡與邊緣](#/cloud/aws/dns-delivery-lb) | [第 2 章：進階網路與混合雲連線](#/cloud/aws/sap-c03/ch02-networking-hybrid-connectivity) |
+| 運算 | 程式跑在哪裡？ | [運算](#/cloud/aws/compute) | [第 3 章：雲端原生與資料湖倉](#/cloud/aws/sap-c03/ch03-cloud-native-lakehouse) |
+| 儲存 | 資料放哪裡、多快、多貴？ | [儲存](#/cloud/aws/storage) | [第 3 章：雲端原生與資料湖倉](#/cloud/aws/sap-c03/ch03-cloud-native-lakehouse)、[第 7 章：成本最佳化](#/cloud/aws/sap-c03/ch07-cost-optimization) |
+| 資料庫 | 選哪種資料庫、怎麼備援？ | [資料庫](#/cloud/aws/database) | [第 3 章：雲端原生與資料湖倉](#/cloud/aws/sap-c03/ch03-cloud-native-lakehouse) |
+| 整合與分析 | 服務之間怎麼解耦？資料怎麼分析？ | [整合與分析](#/cloud/aws/integration-analytics) | [第 3 章：雲端原生與資料湖倉](#/cloud/aws/sap-c03/ch03-cloud-native-lakehouse) |
+| 韌性與遷移 | 壞掉怎麼辦？怎麼搬上雲？ | [韌性與災難復原](#/cloud/aws/resilience-dr) | [第 5 章：韌性、DR 與大規模遷移](#/cloud/aws/sap-c03/ch05-resilience-dr-migration) |
+| 成本與維運 | 怎麼省錢？怎麼自動化與監控？ | [成本與維運](#/cloud/aws/cost-operations) | [第 6 章：營運卓越與可觀測性](#/cloud/aws/sap-c03/ch06-operational-excellence-observability)、[第 7 章：成本最佳化](#/cloud/aws/sap-c03/ch07-cost-optimization) |
+| 生成式 AI | 怎麼用 Bedrock 建應用、怎麼控制成本與風險？ | [AI／ML 基礎](#/cloud/aws/ai-ml-foundations)、[FM 應用與安全治理](#/cloud/aws/genai-apps-responsible) | [第 4 章：GenAI 與 Agentic AI 治理](#/cloud/aws/sap-c03/ch04-genai-agentic-ai) |
 
 ### 建議閱讀順序
 
 | 階段 | 頁面 | 目標 |
 | --- | --- | --- |
-| 1. 打底 | 本頁、IAM | 看得懂 Region／AZ、共同責任、權限評估 |
-| 2. 基礎建設 | VPC、運算、儲存、資料庫 | 能為工作負載選對元件 |
-| 3. 架構品質 | 整合與分析、韌性、成本與維運 | 能回答「壞了怎麼辦、貴了怎麼辦」 |
-| 4. 延伸 | 生成式 AI、速查表 | 補 AI 服務與考前複習 |
+| 1. 打底 | 本頁、IAM（SAA-C03） | 看得懂 Region／AZ、共同責任、權限評估 |
+| 2. 基礎建設 | VPC、運算、儲存、資料庫（SAA-C03） | 能為工作負載選對元件 |
+| 3. 架構品質 | 整合與分析、韌性、成本與維運（SAA-C03） | 能回答「壞了怎麼辦、貴了怎麼辦」 |
+| 4. AI 基礎 | 生成式 AI（AIF-C01）兩頁 | 補 Bedrock、RAG、負責任 AI 與 AI 治理基礎 |
+| 5. 進階架構 | [進階架構（SAP-C03）](#/cloud/aws/sap-c03/overview) `ch00`–`ch08` + 附錄 A | 升級為企業多帳戶、混合雲、Lakehouse、AgentCore 與 FinOps 決策思維 |
+| 6. 考前複習 | [速查表](#/cloud/aws/cheat-sheet)、[SAP-C03 第 8 章衝刺](#/cloud/aws/sap-c03/ch08-exam-sprint-review) | 快速辨識混淆服務與長題幹關鍵字 |
 
 ## 全球基礎設施
 
@@ -76,22 +83,23 @@ Well-Architected Tool 可以依這個框架對工作負載做自我審視。
 
 ## 認證路線與作答原則
 
-| 項目 | SAA-C03（Solutions Architect Associate） | AIF-C01（AI Practitioner） |
-| --- | --- | --- |
-| 層級 | 助理級，考「設計與選型」 | 基礎級，考「看得懂、會選擇」 |
-| 題數與時間 | 65 題（50 題計分）、130 分鐘 | 65 題（50 題計分）、90 分鐘 |
-| 通過門檻 | 720／1000 | 700／1000（總分制） |
-| 範疇配分 | 安全 30%、韌性 26%、高效能 24%、成本 20% | AI/ML 基礎 20%、GenAI 基礎 24%、FM 應用 28%、負責任 AI 14%、安全與治理 14% |
+| 項目 | AIF-C01（AI Practitioner） | SAA-C03（Solutions Architect Associate） | SAP-C03（Solutions Architect Professional） |
+| --- | --- | --- | --- |
+| 層級 | 基礎級，考「看得懂、會選擇」 | 助理級，考「設計與選型」 | 專業級，考「企業級多帳戶與權衡」 |
+| 題數與時間 | 65 題（50 題計分）、90 分鐘 | 65 題（50 題計分）、130 分鐘 | 75 題（65 題計分）、180 分鐘 |
+| 通過門檻 | 700／1000（總分制） | 720／1000 | 750／1000 |
+| 範疇配分 | AI/ML 基礎 20%、GenAI 基礎 24%、FM 應用 28%、負責任 AI 14%、安全與治理 14% | 安全 30%、韌性 26%、高效能 24%、成本 20% | 雲端原生 25%、安全合規治理 25%、營運卓越 20%、成本最佳化 15%、韌性與遷移 15% |
 
-作答原則（兩張證照共通）：
+作答原則（三張證照共通）：
 
 1. **只根據題目寫出的條件判斷**，不自行補上題目沒提的需求（沒說全球使用者，就不要拿「全球分佈」當理由）。
 2. 先分清楚題目要的是高可用（撐過 AZ 故障）、災難復原（撐過 Region 故障）還是解耦（撐過下游變慢），三者答案不同。
 3. 「最少營運負擔」優先選受管或無伺服器；「最具成本效益」要在**滿足所有限制**後挑最便宜的。
-4. 選項都能達成需求時，用題目的限定詞（最快、最省、不改程式）排除。
+4. 選項都能達成需求時，用題目的限定詞（最快、最省、不改程式、資料駐留）排除。
 
 ## 資料來源
 
 - [AWS Well-Architected Framework](https://wa.aws.amazon.com/index.en.html)：六大支柱
 - [AWS Certified AI Practitioner (AIF-C01) 考試指南](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html)：考試形式、範疇與配分
+- [AWS Certified Solutions Architect - Professional (SAP-C03) 官方考綱](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html)（2026-11-17 起實施）與 [SAP-C02／SAP-C03 差異比較](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html)
 - SAA-C03 的題數、時間與配分來自個人學習紀錄，報考前請再對照 [AWS 認證頁](https://aws.amazon.com/certification/certified-solutions-architect-associate/)
