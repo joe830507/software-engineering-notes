@@ -382,6 +382,20 @@ export const navigation: NavGroup[] = [
         ],
       },
       {
+        title: 'Rust',
+        children: [
+          { slug: 'rust/overview', title: '總覽與學習大綱' },
+          { slug: 'rust/ch01-basics', title: '第 1 章：環境建置與基本語法' },
+          { slug: 'rust/ch02-ownership', title: '第 2 章：所有權、借用與切片' },
+          { slug: 'rust/ch03-structs-enums', title: '第 3 章：結構、列舉與模式匹配' },
+          { slug: 'rust/ch04-errors-modules', title: '第 4 章：錯誤處理與模組架構' },
+          { slug: 'rust/ch05-generics-traits-lifetimes', title: '第 5 章：泛型、Trait 與生命週期' },
+          { slug: 'rust/ch06-collections-iterators', title: '第 6 章：集合、閉包與迭代器' },
+          { slug: 'rust/ch07-smart-pointers-concurrency', title: '第 7 章：智慧指標與無懼並行' },
+          { slug: 'rust/ch08-async-testing-projects', title: '第 8 章：非同步、測試與專案實戰' },
+        ],
+      },
+      {
         title: 'Report Program Generator',
         children: [
           { slug: 'rpg/overview', title: '總覽、平台與版本演進' },
